@@ -87874,7 +87874,7 @@
         "name": "DistanceFeatureQuery",
         "namespace": "_types.query_dsl"
       },
-      "specLocation": "_types/query_dsl/specialized.ts#L75-L84",
+      "specLocation": "_types/query_dsl/specialized.ts#L74-L83",
       "type": {
         "items": [
           {
@@ -87930,7 +87930,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L60-L63"
+      "specLocation": "_types/query_dsl/specialized.ts#L59-L62"
     },
     {
       "generics": [
@@ -87992,7 +87992,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L38-L58"
+      "specLocation": "_types/query_dsl/specialized.ts#L37-L57"
     },
     {
       "inherits": {
@@ -88023,7 +88023,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L65-L68"
+      "specLocation": "_types/query_dsl/specialized.ts#L64-L67"
     },
     {
       "inherits": {
@@ -88054,7 +88054,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L70-L73"
+      "specLocation": "_types/query_dsl/specialized.ts#L69-L72"
     },
     {
       "extDocId": "query-dsl-exists-query",
@@ -94161,14 +94161,17 @@
           }
         },
         {
-          "description": "An array of stop words.\nAny word in this set is ignored.",
+          "description": "An array of stop words.\nAny word in this set is ignored.\nPredefined stop word lists such as `_english_` aren't expanded.",
           "name": "stop_words",
           "required": false,
           "type": {
-            "kind": "instance_of",
-            "type": {
-              "name": "StopWords",
-              "namespace": "_types.analysis"
+            "kind": "array_of",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
             }
           }
         },
@@ -94200,7 +94203,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L86-L166"
+      "specLocation": "_types/query_dsl/specialized.ts#L85-L166"
     },
     {
       "codegenNames": [
@@ -94370,158 +94373,6 @@
         "namespace": "_types"
       },
       "specLocation": "_types/common.ts#L109-L124"
-    },
-    {
-      "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts an array of stop words.",
-      "kind": "type_alias",
-      "name": {
-        "name": "StopWords",
-        "namespace": "_types.analysis"
-      },
-      "specLocation": "_types/analysis/StopWords.ts#L60-L67",
-      "type": {
-        "items": [
-          {
-            "kind": "instance_of",
-            "type": {
-              "name": "StopWordLanguage",
-              "namespace": "_types.analysis"
-            }
-          },
-          {
-            "kind": "array_of",
-            "value": {
-              "kind": "instance_of",
-              "type": {
-                "name": "string",
-                "namespace": "_builtins"
-              }
-            }
-          }
-        ],
-        "kind": "union_of"
-      }
-    },
-    {
-      "kind": "enum",
-      "members": [
-        {
-          "name": "_arabic_"
-        },
-        {
-          "name": "_armenian_"
-        },
-        {
-          "name": "_basque_"
-        },
-        {
-          "name": "_bengali_"
-        },
-        {
-          "name": "_brazilian_"
-        },
-        {
-          "name": "_bulgarian_"
-        },
-        {
-          "name": "_catalan_"
-        },
-        {
-          "name": "_cjk_"
-        },
-        {
-          "name": "_czech_"
-        },
-        {
-          "name": "_danish_"
-        },
-        {
-          "name": "_dutch_"
-        },
-        {
-          "name": "_english_"
-        },
-        {
-          "name": "_estonian_"
-        },
-        {
-          "name": "_finnish_"
-        },
-        {
-          "name": "_french_"
-        },
-        {
-          "name": "_galician_"
-        },
-        {
-          "name": "_german_"
-        },
-        {
-          "name": "_greek_"
-        },
-        {
-          "name": "_hindi_"
-        },
-        {
-          "name": "_hungarian_"
-        },
-        {
-          "name": "_indonesian_"
-        },
-        {
-          "name": "_irish_"
-        },
-        {
-          "name": "_italian_"
-        },
-        {
-          "name": "_latvian_"
-        },
-        {
-          "name": "_lithuanian_"
-        },
-        {
-          "name": "_norwegian_"
-        },
-        {
-          "name": "_persian_"
-        },
-        {
-          "name": "_portuguese_"
-        },
-        {
-          "name": "_romanian_"
-        },
-        {
-          "name": "_russian_"
-        },
-        {
-          "name": "_serbian_"
-        },
-        {
-          "name": "_sorani_"
-        },
-        {
-          "name": "_spanish_"
-        },
-        {
-          "name": "_swedish_"
-        },
-        {
-          "name": "_thai_"
-        },
-        {
-          "name": "_turkish_"
-        },
-        {
-          "name": "_none_"
-        }
-      ],
-      "name": {
-        "name": "StopWordLanguage",
-        "namespace": "_types.analysis"
-      },
-      "specLocation": "_types/analysis/StopWords.ts#L20-L58"
     },
     {
       "extDocId": "query-dsl-multi-match-query",
@@ -121632,6 +121483,156 @@
         }
       ],
       "specLocation": "_types/analysis/analyzers.ts#L37-L64"
+    },
+    {
+      "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts a single custom stop word, or an array of stop words that can include predefined lists.",
+      "kind": "type_alias",
+      "name": {
+        "name": "StopWords",
+        "namespace": "_types.analysis"
+      },
+      "specLocation": "_types/analysis/StopWords.ts#L65-L72",
+      "type": {
+        "items": [
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "StopWordLanguage",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "array_of",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
+            }
+          }
+        ],
+        "kind": "union_of"
+      }
+    },
+    {
+      "isOpen": true,
+      "kind": "enum",
+      "members": [
+        {
+          "name": "_arabic_"
+        },
+        {
+          "name": "_armenian_"
+        },
+        {
+          "name": "_basque_"
+        },
+        {
+          "name": "_bengali_"
+        },
+        {
+          "name": "_brazilian_"
+        },
+        {
+          "name": "_bulgarian_"
+        },
+        {
+          "name": "_catalan_"
+        },
+        {
+          "name": "_czech_"
+        },
+        {
+          "name": "_danish_"
+        },
+        {
+          "name": "_dutch_"
+        },
+        {
+          "name": "_english_"
+        },
+        {
+          "name": "_estonian_"
+        },
+        {
+          "name": "_finnish_"
+        },
+        {
+          "name": "_french_"
+        },
+        {
+          "name": "_galician_"
+        },
+        {
+          "name": "_german_"
+        },
+        {
+          "name": "_greek_"
+        },
+        {
+          "name": "_hindi_"
+        },
+        {
+          "name": "_hungarian_"
+        },
+        {
+          "name": "_indonesian_"
+        },
+        {
+          "name": "_irish_"
+        },
+        {
+          "name": "_italian_"
+        },
+        {
+          "name": "_latvian_"
+        },
+        {
+          "name": "_lithuanian_"
+        },
+        {
+          "name": "_norwegian_"
+        },
+        {
+          "name": "_persian_"
+        },
+        {
+          "name": "_portuguese_"
+        },
+        {
+          "name": "_romanian_"
+        },
+        {
+          "name": "_russian_"
+        },
+        {
+          "name": "_serbian_"
+        },
+        {
+          "name": "_sorani_"
+        },
+        {
+          "name": "_spanish_"
+        },
+        {
+          "name": "_swedish_"
+        },
+        {
+          "name": "_thai_"
+        },
+        {
+          "name": "_turkish_"
+        },
+        {
+          "name": "_none_"
+        }
+      ],
+      "name": {
+        "name": "StopWordLanguage",
+        "namespace": "_types.analysis"
+      },
+      "specLocation": "_types/analysis/StopWords.ts#L20-L63"
     },
     {
       "kind": "interface",

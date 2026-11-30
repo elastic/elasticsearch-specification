@@ -92199,6 +92199,7 @@
     },
     {
       "kind": "enum",
+      "isOpen": true,
       "members": [
         {
           "name": "_arabic_"
@@ -92220,9 +92221,6 @@
         },
         {
           "name": "_catalan_"
-        },
-        {
-          "name": "_cjk_"
         },
         {
           "name": "_czech_"
@@ -92316,16 +92314,16 @@
         "name": "StopWordLanguage",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/StopWords.ts#L20-L58"
+      "specLocation": "_types/analysis/StopWords.ts#L20-L63"
     },
     {
       "kind": "type_alias",
-      "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts an array of stop words.",
+      "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts a single custom stop word, or an array of stop words that can include predefined lists.",
       "name": {
         "name": "StopWords",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/StopWords.ts#L60-L67",
+      "specLocation": "_types/analysis/StopWords.ts#L65-L72",
       "type": {
         "kind": "union_of",
         "items": [
@@ -101462,7 +101460,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L70-L73"
+      "specLocation": "_types/query_dsl/specialized.ts#L69-L72"
     },
     {
       "kind": "interface",
@@ -101855,7 +101853,7 @@
         "name": "DistanceFeatureQuery",
         "namespace": "_types.query_dsl"
       },
-      "specLocation": "_types/query_dsl/specialized.ts#L75-L84",
+      "specLocation": "_types/query_dsl/specialized.ts#L74-L83",
       "type": {
         "kind": "union_of",
         "items": [
@@ -101950,7 +101948,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L38-L58"
+      "specLocation": "_types/query_dsl/specialized.ts#L37-L57"
     },
     {
       "kind": "interface",
@@ -102759,7 +102757,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L65-L68"
+      "specLocation": "_types/query_dsl/specialized.ts#L64-L67"
     },
     {
       "kind": "interface",
@@ -105203,14 +105201,17 @@
           }
         },
         {
-          "description": "An array of stop words.\nAny word in this set is ignored.",
+          "description": "An array of stop words.\nAny word in this set is ignored.\nPredefined stop word lists such as `_english_` aren't expanded.",
           "name": "stop_words",
           "required": false,
           "type": {
-            "kind": "instance_of",
-            "type": {
-              "name": "StopWords",
-              "namespace": "_types.analysis"
+            "kind": "array_of",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
             }
           }
         },
@@ -105242,7 +105243,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L86-L166"
+      "specLocation": "_types/query_dsl/specialized.ts#L85-L166"
     },
     {
       "kind": "interface",
@@ -109800,7 +109801,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L60-L63"
+      "specLocation": "_types/query_dsl/specialized.ts#L59-L62"
     },
     {
       "kind": "interface",
