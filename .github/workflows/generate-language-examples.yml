@@ -1,9 +1,10 @@
 name: Generate Language Clients Example Requests For Docs
 
-# Regenerates the language examples for the API docs, including the Java
-# examples. Java requires the java-request-converter jar, which is built here
-# and passed to the generator via JAVA_ES_REQUEST_CONVERTER_JAR. The single
-# `generate-language-examples` target produces every language.
+# Regenerates the language examples for the API docs, including the Java and
+# CLI examples. Java requires the java-request-converter jar, which is built
+# here and passed to the generator via JAVA_ES_REQUEST_CONVERTER_JAR. CLI uses
+# the optional @elastic/request-converter-cli package from docs/examples.
+# The single `generate-language-examples` target produces every language.
 
 on:
   workflow_dispatch:
