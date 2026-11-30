@@ -27,6 +27,17 @@ export class KuromojiAnalyzer {
   type: 'kuromoji'
   mode?: KuromojiTokenizationMode
   user_dictionary?: string
+  /**
+   * A predefined stop words list like `_english_`, or an array of stop words.
+   * Defaults to the Japanese stop words from the Lucene `JapaneseAnalyzer`.
+   * The `_japanese_` list is only available on the `ja_stop` token filter.
+   */
+  stopwords?: StopWords
+  /**
+   * The path to a file that contains a list of stop words to remove.
+   * This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.
+   */
+  stopwords_path?: string
 }
 
 export class JaStopTokenFilter extends TokenFilterBase {
