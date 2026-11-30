@@ -12050,7 +12050,7 @@
           "visibility": "public"
         }
       },
-      "description": "Get Prometheus label names.\n\nGet the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.",
+      "description": "Get Prometheus label names.\n\nGet the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "docId": "prometheus-labels",
       "docTag": "prometheus",
       "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-labels",
@@ -12152,7 +12152,7 @@
           "visibility": "public"
         }
       },
-      "description": "Run a PromQL instant query.\n\nEvaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\nPOST requests carry the parameters as an `application/x-www-form-urlencoded` body and are accepted only on authenticated TLS connections.",
+      "description": "Run a PromQL instant query.\n\nEvaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "docId": "prometheus-query",
       "docTag": "prometheus",
       "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query",
@@ -12204,7 +12204,7 @@
           "visibility": "public"
         }
       },
-      "description": "Query Prometheus exemplars.\n\nGet the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.",
+      "description": "Query Prometheus exemplars.\n\nGet the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "docId": "prometheus-query-exemplars",
       "docTag": "prometheus",
       "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
@@ -12256,7 +12256,7 @@
           "visibility": "public"
         }
       },
-      "description": "Run a PromQL range query.\n\nEvaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.",
+      "description": "Run a PromQL range query.\n\nEvaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "docId": "prometheus-query-range",
       "docTag": "prometheus",
       "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query-range",
@@ -12368,7 +12368,7 @@
           "visibility": "public"
         }
       },
-      "description": "Find Prometheus series.\n\nGet the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.",
+      "description": "Find Prometheus series.\n\nGet the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "docId": "prometheus-series",
       "docTag": "prometheus",
       "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-series",
@@ -64086,7 +64086,7 @@
           }
         },
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64140,9 +64140,10 @@
           }
         },
         {
-          "description": "The maximum number of label values to return. `0` means no limit from the request.",
+          "description": "The maximum number of label values to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64152,7 +64153,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/label_values/PrometheusLabelValuesRequest.ts#L24-L83"
+      "specLocation": "prometheus/label_values/PrometheusLabelValuesRequest.ts#L24-L87"
     },
     {
       "body": {
@@ -64209,12 +64210,62 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": [\n    \"api\",\n    \"prometheus\"\n  ]\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.label_values"
       },
-      "specLocation": "prometheus/label_values/PrometheusLabelValuesResponse.ts#L20-L35"
+      "specLocation": "prometheus/label_values/PrometheusLabelValuesResponse.ts#L22-L61"
     },
     {
       "attachedBehaviors": [
@@ -64223,7 +64274,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Get Prometheus label names.\n\nGet the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.",
+      "description": "Get Prometheus label names.\n\nGet the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "examples": {
         "PrometheusLabelsRequestExample1": {
           "description": "Get the label names of the series that match `up`.",
@@ -64244,7 +64295,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64298,9 +64349,10 @@
           }
         },
         {
-          "description": "The maximum number of label names to return. `0` means no limit from the request.",
+          "description": "The maximum number of label names to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64310,7 +64362,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/labels/PrometheusLabelsRequest.ts#L24-L77"
+      "specLocation": "prometheus/labels/PrometheusLabelsRequest.ts#L24-L86"
     },
     {
       "body": {
@@ -64367,12 +64419,78 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": [\n    \"__name__\",\n    \"instance\",\n    \"job\"\n  ]\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorResponseBase",
+                "namespace": "_types"
+              }
+            }
+          },
+          "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+          "statusCodes": [
+            406
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.labels"
       },
-      "specLocation": "prometheus/labels/PrometheusLabelsResponse.ts#L20-L35"
+      "specLocation": "prometheus/labels/PrometheusLabelsResponse.ts#L23-L70"
     },
     {
       "attachedBehaviors": [
@@ -64402,7 +64520,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64428,9 +64546,10 @@
           }
         },
         {
-          "description": "The maximum number of distinct metrics to return. `0` means no limit from the request.",
+          "description": "The maximum number of distinct metrics to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64440,9 +64559,10 @@
           }
         },
         {
-          "description": "The maximum number of metadata entries to return for each metric. `0` means no limit from the request.",
+          "description": "The maximum number of metadata entries to return for each metric.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
           "name": "limit_per_metric",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64452,7 +64572,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/metadata/PrometheusMetadataRequest.ts#L24-L71"
+      "specLocation": "prometheus/metadata/PrometheusMetadataRequest.ts#L24-L78"
     },
     {
       "body": {
@@ -64520,12 +64640,62 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"http_requests_total\": [\n      {\n        \"type\": \"counter\",\n        \"help\": \"\",\n        \"unit\": \"\"\n      }\n    ]\n  }\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.metadata"
       },
-      "specLocation": "prometheus/metadata/PrometheusMetadataResponse.ts#L23-L38"
+      "specLocation": "prometheus/metadata/PrometheusMetadataResponse.ts#L24-L63"
     },
     {
       "attachedBehaviors": [
@@ -64534,7 +64704,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Run a PromQL instant query.\n\nEvaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\nPOST requests carry the parameters as an `application/x-www-form-urlencoded` body and are accepted only on authenticated TLS connections.",
+      "description": "Run a PromQL instant query.\n\nEvaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "examples": {
         "PrometheusQueryRequestExample1": {
           "description": "Evaluate `up` at one instant.",
@@ -64555,7 +64725,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64593,9 +64763,10 @@
           }
         },
         {
-          "description": "The maximum number of series to return. `0` means no limit from the request.",
+          "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64605,9 +64776,10 @@
           }
         },
         {
-          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive and is capped by the `xpack.prometheus.query.timeout` cluster setting.",
+          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.",
           "name": "timeout",
           "required": false,
+          "serverDefault": "2m",
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64617,7 +64789,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/query/PrometheusQueryRequest.ts#L24-L77"
+      "specLocation": "prometheus/query/PrometheusQueryRequest.ts#L24-L90"
     },
     {
       "body": {
@@ -64670,12 +64842,94 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"vector\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"__name__\": \"up\",\n          \"job\": \"prometheus\",\n          \"instance\": \"localhost:9090\"\n        },\n        \"value\": [\n          1783635000,\n          \"1\"\n        ]\n      }\n    ]\n  }\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request or expression is not valid, including a non-positive `timeout`.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorResponseBase",
+                "namespace": "_types"
+              }
+            }
+          },
+          "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+          "statusCodes": [
+            406
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query timed out.",
+          "statusCodes": [
+            503
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.query"
       },
-      "specLocation": "prometheus/query/PrometheusQueryResponse.ts#L22-L34"
+      "specLocation": "prometheus/query/PrometheusQueryResponse.ts#L24-L75"
     },
     {
       "attachedBehaviors": [
@@ -64684,7 +64938,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Query Prometheus exemplars.\n\nGet the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.",
+      "description": "Query Prometheus exemplars.\n\nGet the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "examples": {
         "PrometheusQueryExemplarsRequestExample1": {
           "description": "Get the exemplars of `http_request_duration_seconds_bucket`.",
@@ -64705,7 +64959,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64755,9 +65009,10 @@
           }
         },
         {
-          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive and is capped by the `xpack.prometheus.query.timeout` cluster setting.",
+          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.",
           "name": "timeout",
           "required": false,
+          "serverDefault": "2m",
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64767,7 +65022,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/query_exemplars/PrometheusQueryExemplarsRequest.ts#L23-L74"
+      "specLocation": "prometheus/query_exemplars/PrometheusQueryExemplarsRequest.ts#L23-L85"
     },
     {
       "body": {
@@ -64809,12 +65064,94 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"seriesLabels\": {\n        \"__name__\": \"http_request_duration_seconds_bucket\",\n        \"job\": \"api\",\n        \"le\": \"0.5\"\n      },\n      \"exemplars\": [\n        {\n          \"labels\": {\n            \"trace_id\": \"4bf92f3577b34da6a3ce929d0e0e4736\"\n          },\n          \"value\": \"0.42\",\n          \"timestamp\": 1783634412.5\n        }\n      ]\n    }\n  ]\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request or expression is not valid, including a non-positive `timeout`.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorResponseBase",
+                "namespace": "_types"
+              }
+            }
+          },
+          "description": "\nForm-encoded POST is not accepted when security is disabled, HTTP TLS is not enabled on Elasticsearch, or the caller is anonymous.",
+          "statusCodes": [
+            406
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query timed out.",
+          "statusCodes": [
+            503
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.query_exemplars"
       },
-      "specLocation": "prometheus/query_exemplars/PrometheusQueryExemplarsResponse.ts#L22-L33"
+      "specLocation": "prometheus/query_exemplars/PrometheusQueryExemplarsResponse.ts#L24-L73"
     },
     {
       "attachedBehaviors": [
@@ -64823,7 +65160,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Run a PromQL range query.\n\nEvaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.",
+      "description": "Run a PromQL range query.\n\nEvaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "examples": {
         "PrometheusQueryRangeRequestExample1": {
           "description": "Evaluate `rate(http_requests_total[5m])` every 15 seconds over one minute.",
@@ -64844,7 +65181,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64894,7 +65231,7 @@
           }
         },
         {
-          "description": "The resolution between samples, as a number of seconds or a duration such as `30s` or `1h30m`.",
+          "description": "The resolution between samples, as a number of seconds or a duration such as `30s` or `1h30m`.\nIf `(end - start) / step` is greater than 11,000, or the division overflows, the response is `400` with `errorType` `bad_data`.",
           "name": "step",
           "required": true,
           "type": {
@@ -64906,9 +65243,10 @@
           }
         },
         {
-          "description": "The maximum number of series to return. `0` means no limit from the request.",
+          "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64918,9 +65256,10 @@
           }
         },
         {
-          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive and is capped by the `xpack.prometheus.query.timeout` cluster setting.",
+          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.",
           "name": "timeout",
           "required": false,
+          "serverDefault": "2m",
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64930,7 +65269,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/query_range/PrometheusQueryRangeRequest.ts#L24-L83"
+      "specLocation": "prometheus/query_range/PrometheusQueryRangeRequest.ts#L24-L98"
     },
     {
       "body": {
@@ -64983,12 +65322,94 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"matrix\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"job\": \"api\",\n          \"instance\": \"api-1:8080\"\n        },\n        \"values\": [\n          [\n            1783634400,\n            \"0.5\"\n          ],\n          [\n            1783634415,\n            \"0.52\"\n          ],\n          [\n            1783634430,\n            \"0.51\"\n          ]\n        ]\n      }\n    ]\n  }\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request or expression is not valid, including a non-positive `timeout`.\nA range whose `(end - start) / step` is greater than 11,000 points per series also returns this status.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorResponseBase",
+                "namespace": "_types"
+              }
+            }
+          },
+          "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+          "statusCodes": [
+            406
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query timed out.",
+          "statusCodes": [
+            503
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.query_range"
       },
-      "specLocation": "prometheus/query_range/PrometheusQueryRangeResponse.ts#L22-L34"
+      "specLocation": "prometheus/query_range/PrometheusQueryRangeResponse.ts#L24-L76"
     },
     {
       "attachedBehaviors": [
@@ -65066,7 +65487,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Find Prometheus series.\n\nGet the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.",
+      "description": "Find Prometheus series.\n\nGet the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "examples": {
         "PrometheusSeriesRequestExample1": {
           "description": "Find the series that match `up`.",
@@ -65087,7 +65508,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -65141,9 +65562,10 @@
           }
         },
         {
-          "description": "The maximum number of series to return. `0` means no limit from the request.",
+          "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -65153,7 +65575,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/series/PrometheusSeriesRequest.ts#L24-L77"
+      "specLocation": "prometheus/series/PrometheusSeriesRequest.ts#L24-L86"
     },
     {
       "body": {
@@ -65221,12 +65643,78 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"__name__\": \"up\",\n      \"job\": \"prometheus\",\n      \"instance\": \"localhost:9090\"\n    }\n  ]\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters, such as a missing `match[]`, is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorResponseBase",
+                "namespace": "_types"
+              }
+            }
+          },
+          "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+          "statusCodes": [
+            406
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.series"
       },
-      "specLocation": "prometheus/series/PrometheusSeriesResponse.ts#L22-L37"
+      "specLocation": "prometheus/series/PrometheusSeriesResponse.ts#L24-L71"
     },
     {
       "attachedBehaviors": [
@@ -150942,6 +151430,28 @@
           "namespace": "_builtins"
         }
       }
+    },
+    {
+      "kind": "enum",
+      "members": [
+        {
+          "description": "HTTP `400`. The request or expression is not valid.",
+          "name": "bad_data"
+        },
+        {
+          "description": "HTTP `503`, `408`, or `504`. The query timed out or a gateway timed out.",
+          "name": "timeout"
+        },
+        {
+          "description": "Every other status, including HTTP `403` and `500`.",
+          "name": "execution"
+        }
+      ],
+      "name": {
+        "name": "ErrorType",
+        "namespace": "prometheus._types"
+      },
+      "specLocation": "prometheus/_types/ErrorBody.ts#L20-L36"
     },
     {
       "description": "A Prometheus remote write 1.0 `WriteRequest` protobuf message, usually snappy-compressed.",
