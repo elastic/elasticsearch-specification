@@ -316485,9 +316485,100 @@
               "namespace": "xpack.usage"
             }
           }
+        },
+        {
+          "description": "Per-setting usage counters broken down by the setting's effective value in\neach query, whether the query supplied it or used the default. Keyed by\nES|QL query setting name. Each value maps a value category to a count.",
+          "name": "resolved_settings",
+          "required": true,
+          "type": {
+            "kind": "dictionary_of",
+            "key": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
+            },
+            "singleKey": false,
+            "value": {
+              "kind": "dictionary_of",
+              "key": {
+                "kind": "instance_of",
+                "type": {
+                  "name": "string",
+                  "namespace": "_builtins"
+                }
+              },
+              "singleKey": false,
+              "value": {
+                "kind": "instance_of",
+                "type": {
+                  "name": "long",
+                  "namespace": "_types"
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "Like `settings`, but counts the settings set inside the definitions of the\nviews a query uses. Counted separately from the query's own settings.",
+          "name": "view_settings",
+          "required": true,
+          "type": {
+            "kind": "dictionary_of",
+            "key": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
+            },
+            "singleKey": false,
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "long",
+                "namespace": "_types"
+              }
+            }
+          }
+        },
+        {
+          "description": "Like `resolved_settings`, but for the views a query uses: counts the\neffective value of each setting in the view definitions, whether a view set\nit or used the default. Counted separately from the query's own settings.",
+          "name": "view_resolved_settings",
+          "required": true,
+          "type": {
+            "kind": "dictionary_of",
+            "key": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
+            },
+            "singleKey": false,
+            "value": {
+              "kind": "dictionary_of",
+              "key": {
+                "kind": "instance_of",
+                "type": {
+                  "name": "string",
+                  "namespace": "_builtins"
+                }
+              },
+              "singleKey": false,
+              "value": {
+                "kind": "instance_of",
+                "type": {
+                  "name": "long",
+                  "namespace": "_types"
+                }
+              }
+            }
+          }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L546-L579"
+      "specLocation": "xpack/usage/types.ts#L546-L596"
     },
     {
       "kind": "interface",
@@ -316578,7 +316669,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L581-L586"
+      "specLocation": "xpack/usage/types.ts#L598-L603"
     },
     {
       "kind": "interface",
@@ -316708,7 +316799,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L588-L609"
+      "specLocation": "xpack/usage/types.ts#L605-L626"
     },
     {
       "kind": "interface",
@@ -316756,7 +316847,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L611-L613"
+      "specLocation": "xpack/usage/types.ts#L628-L630"
     },
     {
       "kind": "interface",
@@ -316815,7 +316906,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L750-L762"
+      "specLocation": "xpack/usage/types.ts#L767-L779"
     },
     {
       "kind": "interface",
@@ -316871,7 +316962,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L788-L798"
+      "specLocation": "xpack/usage/types.ts#L805-L815"
     },
     {
       "kind": "interface",
@@ -317084,7 +317175,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L764-L786"
+      "specLocation": "xpack/usage/types.ts#L781-L803"
     },
     {
       "kind": "interface",
@@ -317213,7 +317304,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L615-L621"
+      "specLocation": "xpack/usage/types.ts#L632-L638"
     },
     {
       "kind": "interface",
@@ -317342,7 +317433,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L623-L630"
+      "specLocation": "xpack/usage/types.ts#L640-L647"
     },
     {
       "kind": "interface",
@@ -317984,7 +318075,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L632-L635"
+      "specLocation": "xpack/usage/types.ts#L649-L652"
     },
     {
       "kind": "interface",
@@ -318333,7 +318424,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L668-L677"
+      "specLocation": "xpack/usage/types.ts#L685-L694"
     },
     {
       "kind": "interface",
@@ -319158,7 +319249,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L679-L683"
+      "specLocation": "xpack/usage/types.ts#L696-L700"
     },
     {
       "kind": "interface",
@@ -319328,7 +319419,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L685-L698"
+      "specLocation": "xpack/usage/types.ts#L702-L715"
     },
     {
       "kind": "interface",
@@ -319670,7 +319761,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L700-L703"
+      "specLocation": "xpack/usage/types.ts#L717-L720"
     },
     {
       "kind": "interface",
@@ -319730,7 +319821,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L637-L640"
+      "specLocation": "xpack/usage/types.ts#L654-L657"
     },
     {
       "kind": "interface",
@@ -319762,7 +319853,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L642-L645"
+      "specLocation": "xpack/usage/types.ts#L659-L662"
     },
     {
       "kind": "interface",
@@ -319811,7 +319902,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L705-L709"
+      "specLocation": "xpack/usage/types.ts#L722-L726"
     },
     {
       "kind": "interface",
@@ -319852,7 +319943,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L725-L737"
+      "specLocation": "xpack/usage/types.ts#L742-L754"
     },
     {
       "kind": "interface",
@@ -319893,7 +319984,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L711-L723"
+      "specLocation": "xpack/usage/types.ts#L728-L740"
     },
     {
       "kind": "interface",
@@ -319942,7 +320033,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L739-L743"
+      "specLocation": "xpack/usage/types.ts#L756-L760"
     },
     {
       "kind": "interface",
@@ -319983,7 +320074,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L663-L666"
+      "specLocation": "xpack/usage/types.ts#L680-L683"
     },
     {
       "kind": "interface",
@@ -320015,7 +320106,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L647-L649"
+      "specLocation": "xpack/usage/types.ts#L664-L666"
     },
     {
       "kind": "interface",
@@ -320102,7 +320193,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L651-L656"
+      "specLocation": "xpack/usage/types.ts#L668-L673"
     },
     {
       "kind": "interface",
@@ -320134,7 +320225,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L658-L661"
+      "specLocation": "xpack/usage/types.ts#L675-L678"
     },
     {
       "kind": "interface",
@@ -320172,7 +320263,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L745-L748"
+      "specLocation": "xpack/usage/types.ts#L762-L765"
     },
     {
       "kind": "interface",
