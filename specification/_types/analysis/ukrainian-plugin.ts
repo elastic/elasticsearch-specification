@@ -35,6 +35,11 @@ export class UkrainianAnalyzer {
    */
   stopwords_path?: string
   /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
+  /**
    * Words that aren't stemmed.
    */
   stem_exclusion?: string[]

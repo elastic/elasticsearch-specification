@@ -38,6 +38,11 @@ export class KuromojiAnalyzer {
    * This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.
    */
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class JaStopTokenFilter extends TokenFilterBase {
