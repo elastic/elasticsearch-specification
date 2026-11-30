@@ -219,8 +219,9 @@ export class AsciiFoldingTokenFilter extends TokenFilterBase {
 export class CommonGramsTokenFilter extends TokenFilterBase {
   type: 'common_grams'
   /** A list of tokens. The filter generates bigrams for these tokens.
+   * Also accepts a single token, or a predefined stop words list like `_english_`.
    * Either this or the `common_words_path` parameter is required. */
-  common_words?: string[]
+  common_words?: StopWords
   /** Path to a file containing a list of tokens. The filter generates bigrams for these tokens.
    * This path must be absolute or relative to the `config` location. The file must be UTF-8 encoded. Each token in the file must be separated by a line break.
    * Either this or the `common_words` parameter is required. */
@@ -246,8 +247,9 @@ export class ElisionTokenFilter extends TokenFilterBase {
   type: 'elision'
   /** List of elisions to remove.
    * To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.
+   * Also accepts a single elision.
    * For custom `elision` filters, either this parameter or `articles_path` must be specified. */
-  articles?: string[]
+  articles?: string | string[]
   /** Path to a file that contains a list of elisions to remove.
    * This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each elision in the file must be separated by a line break.
    * To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.
