@@ -95,9 +95,12 @@ the GitHub OIDC token of the job for an ID token of the service account, with th
 workflow has `id-token: write` for this exchange. The token is valid for about one hour, and the workflow times out
 after 45 minutes.
 
-Status: the workload identity provider and the service account in that step are placeholders. IT provisions the
-identity through the onboarding request `elastic/centralized-it-infra#1927`, which is in an internal repository. The
-step fails until the workflow source has the two values and the lock file is compiled again.
+The step names the workload identity provider `es-spec-drift-ci-oidc` and the service account
+`gh-aw-es-spec-runner@elastic-edm.iam.gserviceaccount.com`. IT provisioned both through the onboarding request
+`elastic/centralized-it-infra#1927`, which is in an internal repository. The provider accepts the GitHub OIDC token of
+`spec-drift.lock.yml` on `main` only, so the scheduled run and a manual run on `main` get a gateway token. A run from
+another branch fails in the token step. A run of a renamed workflow file fails there too, until IT changes the condition
+of the provider. The service account has no Google Cloud role, so its token can only call the gateway.
 
 The gateway reads the token from `Authorization: Bearer`, and the gh-aw firewall proxy sends the Anthropic key in
 `x-api-key` by default. `AWF_ANTHROPIC_AUTH_HEADER` names the header. The proxy sends the key value as it is, so the

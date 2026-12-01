@@ -40,14 +40,14 @@ engine:
     ANTHROPIC_DEFAULT_HAIKU_MODEL: claude-haiku-5-5
 
 steps:
-  # TODO: replace the two placeholders with the provider and the service account that IT provisions for
-  # elastic/centralized-it-infra#1927, then compile the lock file again. The step fails until then.
+  # The provider accepts the GitHub OIDC token of `spec-drift.lock.yml` on `main` only. A run from another branch, or
+  # of a renamed workflow file, fails in this step.
   - name: Authenticate to Agent Router
     id: agent-router-auth
     uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
     with:
-      workload_identity_provider: "projects/<project-number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>"
-      service_account: "<account>@<project>.iam.gserviceaccount.com"
+      workload_identity_provider: "projects/117436331624/locations/global/workloadIdentityPools/es-spec-drift-ci-oidc/providers/es-spec-drift-ci-oidc"
+      service_account: "gh-aw-es-spec-runner@elastic-edm.iam.gserviceaccount.com"
       token_format: id_token
       id_token_audience: https://llm.idea.elastichosting.ai
       id_token_include_email: true
