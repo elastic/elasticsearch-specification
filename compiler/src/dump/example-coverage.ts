@@ -19,9 +19,11 @@
 
 // Reports the example coverage of the public endpoints in a compiled schema.
 //
-// Usage: npm run example-coverage --prefix compiler -- [--schema <schema.json>] [--output <dir>]
-//          [--baseline <schema.json> [--report <comparison.md>]]
+// Usage: npm run example-coverage --prefix compiler -- [--schema <schema.json>] [--unsupported <json>] [--output <dir>]
+//          [--baseline <schema.json> [--baseline-unsupported <json>] [--report <comparison.md>]]
 //
+// --unsupported (default docs/examples/unsupportedEndpoints.json) lists the
+// endpoints each client doesn't ship; their cells are 0/0.
 // Writes report.md and coverage.json to --output (default: output/example-coverage).
 // With --baseline it also compares the schema with its base: it writes the
 // comparison to --report (or stdout) and, inside GitHub Actions, prints
@@ -39,6 +41,11 @@ const MAX_LISTED = 100 // keeps the PR comment under GitHub's size limit
 export const LANGUAGES = ['Python', 'JavaScript', 'Ruby', 'PHP', 'Java', 'C#', 'curl']
 // Each public endpoint needs one example per language, and a 200-response example.
 export const COLUMNS = [...LANGUAGES, 'Response']
+// Language slugs in docs/examples/unsupportedEndpoints.json, as in request-converter and docs-builder.
+const SLUGS: Record<string, string> = { csharp: 'C#' }
+
+// Language slug -> endpoints that client doesn't ship (docs/examples/unsupportedEndpoints.json).
+export type Unsupported = Record<string, string[]>
 
 export interface EndpointCoverage {
   namespace: string
@@ -51,6 +58,8 @@ export interface EndpointCoverage {
   okResponseExamples: number
   // examples of any response, including other status codes
   responseExamples: number
+  // languages whose client doesn't ship the endpoint: not applicable
+  notInClient: string[]
 }
 
 // endpoint name -> coverage
@@ -72,7 +81,9 @@ function publicFlavors (availability?: model.Availabilities): string[] {
     .map(([flavor]) => flavor)
 }
 
-export function analyze (schema: model.Model): Coverage {
+export function analyze (schema: model.Model, unsupported: Unsupported = {}): Coverage {
+  const notInClient = (endpoint: string): string[] =>
+    Object.entries(unsupported).filter(([, apis]) => apis.includes(endpoint)).map(([slug]) => SLUGS[slug] ?? slug)
   const types = new Map(schema.types.map(t => [`${t.name.namespace}:${t.name.name}`, t]))
   const typeOf = (ref: model.TypeName | null): model.Request | model.Response | undefined =>
     ref == null ? undefined : types.get(`${ref.namespace}:${ref.name}`) as model.Request | model.Response | undefined
@@ -93,22 +104,31 @@ export function analyze (schema: model.Model): Coverage {
       requestExamples: new Map(shown(request?.examples).map(([name, ex]) => [name, (ex.alternatives ?? []).map(a => a.language)])),
       okResponseExamples,
       // Examples for other status codes live on the exceptions.
-      responseExamples: (response?.exceptions ?? []).reduce((n, e) => n + shown(e.examples).length, okResponseExamples)
+      responseExamples: (response?.exceptions ?? []).reduce((n, e) => n + shown(e.examples).length, okResponseExamples),
+      notInClient: notInClient(endpoint.name)
     })
   }
   return coverage
 }
 
 // 1 when the endpoint has the example for a column, 0 when it doesn't.
+// Not-applicable columns are left out, unless a sample exists anyway.
 export function cells (e: EndpointCoverage): Record<string, number> {
   const examples = [...e.requestExamples.values()]
   const out: Record<string, number> = {}
-  for (const l of LANGUAGES) out[l] = examples.some(langs => langs.includes(l)) ? 1 : 0
+  for (const l of LANGUAGES) {
+    const has = examples.some(langs => langs.includes(l))
+    if (has || !e.notInClient.includes(l)) out[l] = has ? 1 : 0
+  }
   out.Response = e.okResponseExamples > 0 ? 1 : 0
   return out
 }
 
 const sum = (c: Record<string, number>): number => Object.values(c).reduce((a, b) => a + b, 0)
+const required = (c: Record<string, number>): number => Object.keys(c).length
+const cell = (c: Record<string, number>, col: string): string => col in c ? `${c[col]}/1` : '0/0'
+const foundOf = (endpoints: Array<[string, EndpointCoverage]>): number => endpoints.reduce((n, [, e]) => n + sum(cells(e)), 0)
+const requiredOf = (endpoints: Array<[string, EndpointCoverage]>): number => endpoints.reduce((n, [, e]) => n + required(cells(e)), 0)
 const pct = (n: number, d: number): string => d === 0 ? 'n/a' : `${n}/${d} (${(100 * n / d).toFixed(1)}%)`
 const publicEndpoints = (c: Coverage): Array<[string, EndpointCoverage]> =>
   [...c].filter(([, e]) => e.public).sort(([a], [b]) => a.localeCompare(b))
@@ -127,7 +147,7 @@ export function findings (pr: Coverage, base: Coverage): Finding[] {
     }
     for (const [example, langs] of e.requestExamples) {
       // New and renamed examples have no alternatives until the generate-language-examples workflow runs again.
-      const lost = (before?.requestExamples.get(example) ?? []).filter(l => !langs.includes(l))
+      const lost = (before?.requestExamples.get(example) ?? []).filter(l => !langs.includes(l) && !e.notInClient.includes(l))
       if (lost.length > 0) {
         out.push({ level: 'warning', location: e.requestLocation, message: `\`${example}\` (\`${name}\`) lost its ${lost.join(', ')} examples` })
       }
@@ -138,13 +158,15 @@ export function findings (pr: Coverage, base: Coverage): Finding[] {
 
 // Gaps grouped by reason, each listing the affected endpoints.
 function gaps (endpoints: Array<[string, EndpointCoverage]>): Map<string, string[]> {
-  const out = new Map<string, string[]>([['No request example', []], ['Missing languages', []], ['No response example', []]])
+  const out = new Map<string, string[]>([['No request example', []], ['Missing languages', []], ['No response example', []], ['Not in client, not counted', []]])
   for (const [name, e] of endpoints) {
     const c = cells(e)
     const missing = LANGUAGES.filter(l => c[l] === 0)
     if (e.requestExamples.size === 0) out.get('No request example')?.push(`\`${name}\``)
     else if (missing.length > 0) out.get('Missing languages')?.push(`\`${name}\` (${missing.join(', ')})`)
     if (c.Response === 0) out.get('No response example')?.push(`\`${name}\``)
+    const notApplicable = LANGUAGES.filter(l => !(l in c))
+    if (notApplicable.length > 0) out.get('Not in client, not counted')?.push(`\`${name}\` (${notApplicable.join(', ')})`)
   }
   return out
 }
@@ -158,20 +180,19 @@ export function fullReport (coverage: Coverage): string {
     byNamespace.set(entry[1].namespace, [...(byNamespace.get(entry[1].namespace) ?? []), entry])
   }
   const namespaces = [...byNamespace.keys()].sort()
-  const found = (endpoints: Array<[string, EndpointCoverage]>): number => endpoints.reduce((n, [, e]) => n + sum(cells(e)), 0)
   const all = publicEndpoints(coverage)
   const lines = [
     '# Example coverage',
     '',
-    'Public endpoints only. Each cell is found/required: a request example with an alternative in that language, or a 200-response example. Generated by `make example-coverage`.',
+    'Public endpoints only. Each cell is found/required: a request example with an alternative in that language, or a 200-response example. A cell is 0/0 when the client doesn\'t ship the endpoint. Generated by `make example-coverage`.',
     '',
-    `**Total: ${pct(found(all), all.length * COLUMNS.length)}**`,
+    `**Total: ${pct(foundOf(all), requiredOf(all))}**`,
     '',
     '| Namespace | Endpoints | Covered |',
     '| --- | --- | --- |',
     ...namespaces.map(ns => {
       const endpoints = byNamespace.get(ns) ?? []
-      return `| [${ns}](#${ns.replace(/[^\w-]/g, '')}) | ${endpoints.length} | ${pct(found(endpoints), endpoints.length * COLUMNS.length)} |`
+      return `| [${ns}](#${ns.replace(/[^\w-]/g, '')}) | ${endpoints.length} | ${pct(foundOf(endpoints), requiredOf(endpoints))} |`
     })
   ]
   for (const ns of namespaces) {
@@ -179,9 +200,9 @@ export function fullReport (coverage: Coverage): string {
     lines.push('', `## ${ns}`, '', ...header)
     for (const [name, e] of endpoints) {
       const c = cells(e)
-      lines.push(`| \`${name}\` | ${COLUMNS.map(col => `${c[col]}/1`).join(' | ')} | ${sum(c)}/${COLUMNS.length} |`)
+      lines.push(`| \`${name}\` | ${COLUMNS.map(col => cell(c, col)).join(' | ')} | ${sum(c)}/${required(c)} |`)
     }
-    lines.push('', `Section total: ${found(endpoints)}/${endpoints.length * COLUMNS.length}`)
+    lines.push('', `Section total: ${foundOf(endpoints)}/${requiredOf(endpoints)}`)
     const sectionGaps = [...gaps(endpoints)].filter(([, list]) => list.length > 0)
     if (sectionGaps.length > 0) {
       lines.push('', `Gaps in ${ns}:`, '', ...sectionGaps.map(([reason, list]) => `- ${reason}: ${list.join(', ')}`))
@@ -193,14 +214,14 @@ export function fullReport (coverage: Coverage): string {
 // The same data as the full report, for tooling.
 export function toJson (coverage: Coverage): object {
   const endpoints = publicEndpoints(coverage)
-  const found = endpoints.reduce((n, [, e]) => n + sum(cells(e)), 0)
   return {
     columns: COLUMNS,
-    found,
-    required: endpoints.length * COLUMNS.length,
+    found: foundOf(endpoints),
+    required: requiredOf(endpoints),
     endpoints: Object.fromEntries(endpoints.map(([name, e]) => [name, {
       namespace: e.namespace,
       cells: cells(e),
+      notInClient: e.notInClient,
       requestExamples: Object.fromEntries(e.requestExamples)
     }]))
   }
@@ -221,7 +242,7 @@ export function comparison (pr: Coverage, base: Coverage, found: Finding[], limi
   const totals = (c: Coverage): string[] => {
     const endpoints = publicEndpoints(c)
     return [
-      pct(endpoints.reduce((n, [, e]) => n + sum(cells(e)), 0), endpoints.length * COLUMNS.length),
+      pct(foundOf(endpoints), requiredOf(endpoints)),
       pct(endpoints.filter(([, e]) => e.requestExamples.size > 0).length, endpoints.length),
       pct(endpoints.filter(([, e]) => e.okResponseExamples > 0).length, endpoints.length)
     ]
@@ -245,8 +266,8 @@ export function comparison (pr: Coverage, base: Coverage, found: Finding[], limi
     for (const name of changed.slice(0, limit)) {
       const now = cells(pr.get(name) as EndpointCoverage)
       const before = base.get(name)?.public === true ? cells(base.get(name) as EndpointCoverage) : undefined
-      const cell = (col: string): string => before == null || before[col] === now[col] ? `${now[col]}/1` : `${before[col]}/1 → **${now[col]}/1**`
-      lines.push(`| \`${name}\`${before == null ? ' (new)' : ''} | ${COLUMNS.map(cell).join(' | ')} | ${sum(now)}/${COLUMNS.length} |`)
+      const diff = (col: string): string => before == null || before[col] === now[col] ? cell(now, col) : `${cell(before, col)} → **${cell(now, col)}**`
+      lines.push(`| \`${name}\`${before == null ? ' (new)' : ''} | ${COLUMNS.map(diff).join(' | ')} | ${sum(now)}/${required(now)} |`)
     }
     if (changed.length > limit) lines.push('', `…and ${changed.length - limit} more, see the job summary.`)
     lines.push('')
@@ -271,19 +292,22 @@ export function annotation ({ level, location, message }: Finding): string {
   return `::${level}${props}::${message.replace(/`/g, '').replace(/%/g, '%25')}`
 }
 
-async function load (path: string): Promise<Coverage> {
-  return analyze(JSON.parse(await readFile(path, 'utf8')))
+// A missing unsupported-endpoints file (for example on an older base branch) means none.
+async function load (schemaPath: string, unsupportedPath: string): Promise<Coverage> {
+  const unsupported = await readFile(unsupportedPath, 'utf8').then(JSON.parse, () => ({}))
+  return analyze(JSON.parse(await readFile(schemaPath, 'utf8')), unsupported)
 }
 
 async function run (): Promise<void> {
-  const pr = await load(argv.schema ?? join(__dirname, '..', '..', '..', 'output', 'schema', 'schema.json'))
-  const outputDir: string = argv.output ?? join(__dirname, '..', '..', '..', 'output', 'example-coverage')
+  const root = join(__dirname, '..', '..', '..')
+  const pr = await load(argv.schema ?? join(root, 'output', 'schema', 'schema.json'), argv.unsupported ?? join(root, 'docs', 'examples', 'unsupportedEndpoints.json'))
+  const outputDir: string = argv.output ?? join(root, 'output', 'example-coverage')
   await mkdir(outputDir, { recursive: true })
   await writeFile(join(outputDir, 'report.md'), fullReport(pr))
   await writeFile(join(outputDir, 'coverage.json'), JSON.stringify(toJson(pr), null, 2) + '\n')
   if (argv.baseline == null) return
 
-  const base = await load(argv.baseline)
+  const base = await load(argv.baseline, argv['baseline-unsupported'] ?? '')
   const found = findings(pr, base)
   if (process.env.GITHUB_ACTIONS === 'true') found.forEach(f => console.log(annotation(f)))
   if (argv.report != null) {

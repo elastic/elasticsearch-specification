@@ -24,7 +24,7 @@ import * as model from '../../src/model/metamodel'
 // [endpoint name, visibility, request examples as [name, languages], response example count]
 type Entry = [string, 'public' | 'private', Array<[string, string[]]>, number]
 
-function coverage (entries: Entry[]): Coverage {
+function coverage (entries: Entry[], unsupported = {}): Coverage {
   const types: unknown[] = []
   const endpoints: unknown[] = []
   for (const [name, visibility, examples, responses] of entries) {
@@ -48,7 +48,7 @@ function coverage (entries: Entry[]): Coverage {
       response: ref('Response')
     })
   }
-  return analyze({ types, endpoints } as unknown as model.Model)
+  return analyze({ types, endpoints } as unknown as model.Model, unsupported)
 }
 
 const messages = (pr: Coverage, base: Coverage): string[] => findings(pr, base).map(f => `${f.level}: ${f.message}`)
@@ -105,9 +105,9 @@ test('the full report has a section per namespace with totals and gaps', t => {
     found: 15,
     required: 24,
     endpoints: {
-      'cat.count': { namespace: 'cat', cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, Java: 1, 'C#': 0, curl: 1, Response: 1 }, requestExamples: { C1: LANGUAGES.filter(l => l !== 'C#') } },
-      'cat.help': { namespace: 'cat', cells: { Python: 0, JavaScript: 0, Ruby: 0, PHP: 0, Java: 0, 'C#': 0, curl: 0, Response: 0 }, requestExamples: {} },
-      search: { namespace: '_global', cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, Java: 1, 'C#': 1, curl: 1, Response: 1 }, requestExamples: { S1: LANGUAGES } }
+      'cat.count': { namespace: 'cat', cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, Java: 1, 'C#': 0, curl: 1, Response: 1 }, notInClient: [], requestExamples: { C1: LANGUAGES.filter(l => l !== 'C#') } },
+      'cat.help': { namespace: 'cat', cells: { Python: 0, JavaScript: 0, Ruby: 0, PHP: 0, Java: 0, 'C#': 0, curl: 0, Response: 0 }, notInClient: [], requestExamples: {} },
+      search: { namespace: '_global', cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, Java: 1, 'C#': 1, curl: 1, Response: 1 }, notInClient: [], requestExamples: { S1: LANGUAGES } }
     }
   })
 })
@@ -120,6 +120,20 @@ test('the comparison lists only new and changed endpoints', t => {
   t.true(body.includes('| `a` | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 1/1 → **0/1** | 1/1 | 1/8 |'))
   t.true(body.includes('| `c` (new) |'))
   t.true(comparison(base, base, [], 100).includes('No example coverage changes.'))
+})
+
+test('a language whose client does not ship the endpoint is not applicable', t => {
+  const unsupported = { csharp: ['cat.help'] }
+  const c = coverage([['cat.help', 'public', [['H1', LANGUAGES.filter(l => l !== 'C#')]], 1]], unsupported)
+  const report = fullReport(c)
+  t.true(report.includes('| `cat.help` | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 0/0 | 1/1 | 1/1 | 7/7 |'))
+  t.true(report.includes('**Total: 7/7 (100.0%)**'))
+  t.true(report.includes('- Not in client, not counted: `cat.help` (C#)'))
+  t.false(report.includes('Missing languages'))
+  // Losing C# to "not in client" is not a lost language.
+  const base = coverage([['cat.help', 'public', [['H1', LANGUAGES]], 1]])
+  t.deepEqual(messages(c, base), [])
+  t.true(comparison(c, base, [], 100).includes('1/1 → **0/0**'))
 })
 
 // One public endpoint `a`, with the given parts of its endpoint, request and response.

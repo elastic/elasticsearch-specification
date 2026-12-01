@@ -43,6 +43,15 @@ const conversionFailures = [];
 const EXAMPLES_JSON = 'docs/examples/languageExamples.json';
 let languageExamples = {};
 
+// Endpoints a client does not ship, by language slug (the slugs used by
+// request-converter and docs-builder). The coverage report marks them not applicable.
+const UNSUPPORTED_JSON = 'docs/examples/unsupportedEndpoints.json';
+const SLUGS = { 'C#': 'csharp' };
+// shortcut: matches the .NET bundle's error text (checkOnly is also false for some
+// malformed examples); switch to a structured error once request-converter-dotnet has one.
+const NOT_IN_CLIENT = /does not yet support the '([^']+)' endpoint/;
+const unsupportedEndpoints = {};
+
 async function generateLanguages(example) {
   const doc = yamlParseDocument(await fs.promises.readFile(example, 'utf8'));
   const data = doc.toJS();
@@ -69,6 +78,10 @@ async function generateLanguages(example) {
     } catch (err) {
       if (!BEST_EFFORT_LANGUAGES.has(lang)) {
         throw err;
+      }
+      const notInClient = NOT_IN_CLIENT.exec(err.message);
+      if (notInClient && SLUGS[lang]) {
+        (unsupportedEndpoints[SLUGS[lang]] ??= new Set()).add(notInClient[1]);
       }
       conversionFailures.push({ example, lang, message: err.message });
     }
@@ -174,6 +187,8 @@ async function main() {
     count += 1;
   }
   await fs.promises.writeFile(EXAMPLES_JSON, JSON.stringify(languageExamples, null, 2));
+  const unsupported = Object.fromEntries(Object.entries(unsupportedEndpoints).map(([slug, apis]) => [slug, [...apis].sort()]));
+  await fs.promises.writeFile(UNSUPPORTED_JSON, JSON.stringify(unsupported, null, 2) + '\n');
   console.log(`${count} examples processed, ${errors} errors.`);
   if (conversionFailures.length > 0) {
     console.log(`\n${conversionFailures.length} best-effort conversions skipped:`);
