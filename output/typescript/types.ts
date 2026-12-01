@@ -976,7 +976,7 @@ export interface MgetResponse<TDocument = unknown> {
 export type MgetResponseItem<TDocument = unknown> = GetGetResult<TDocument> | MgetMultiGetError
 
 export interface MsearchMultiSearchItem<TDocument = unknown> extends SearchResponseBody<TDocument> {
-  status?: integer
+  status: integer
 }
 
 export interface MsearchMultiSearchResult<TDocument = unknown> {
@@ -3525,6 +3525,7 @@ export interface TextSimilarityReranker extends RetrieverBase {
   inference_id?: string
   inference_text: string
   field: string
+  allow_rerank_failures?: boolean
   chunk_rescorer?: ChunkRescorer
 }
 
@@ -6197,7 +6198,7 @@ export interface MappingByteNumberProperty extends MappingNumberPropertyBase {
 }
 
 export interface MappingChunkRescorerChunkingSettings {
-  max_chunk_size: integer
+  max_chunk_size?: integer
   overlap?: integer
   sentence_overlap?: integer
   separator_group?: string
@@ -11707,6 +11708,7 @@ export interface DataRecoveryRecovery {
   status: DataRecoveryRecoveryRunStatus
   recovery_point: DataRecoveryPoint
   destination_mode: DataRecoveryStartRecoveryRecoveryMode
+  rename_strategy?: DataRecoveryStartRecoveryRenameStrategy
   sources: DataRecoveryResolvedRecoverySource[]
   metadata: Metadata
   started_at: DateTime
@@ -12110,6 +12112,13 @@ export interface EsqlEsqlColumnInfo {
   type: string
 }
 
+export type EsqlEsqlExemplars = boolean | EsqlEsqlExemplarsSettings
+
+export interface EsqlEsqlExemplarsSettings {
+  limit?: integer
+  include_timeseries?: boolean
+}
+
 export type EsqlEsqlFormat = 'csv' | 'json' | 'tsv' | 'txt' | 'yaml' | 'cbor' | 'smile' | 'arrow'
 
 export interface EsqlEsqlQuerySettings {
@@ -12117,6 +12126,10 @@ export interface EsqlEsqlQuerySettings {
   approximation?: EsqlEsqlApproximation
   column_metadata?: SpecUtilsStringified<boolean>
   project_routing?: ProjectRouting
+  unmapped_fields?: EsqlEsqlUnmappedFields
+  wildcards_match_views?: boolean
+  wildcards_match_datasets?: boolean
+  exemplars?: EsqlEsqlExemplars
 }
 
 export interface EsqlEsqlResult {
@@ -12142,6 +12155,8 @@ export interface EsqlEsqlShardInfo {
   skipped?: integer
   failed?: integer
 }
+
+export type EsqlEsqlUnmappedFields = 'DEFAULT' | 'NULLIFY' | 'LOAD' | 'LOAD_ALL'
 
 export interface EsqlIdPath {
   path: string
@@ -12769,6 +12784,7 @@ export interface IlmExplainLifecycleLifecycleExplainPhaseExecution {
 export interface IlmExplainLifecycleLifecycleExplainUnmanaged {
   index: IndexName
   managed: false
+  unmanaged_reason?: string
 }
 
 export interface IlmExplainLifecycleRequest extends RequestBase {
@@ -12920,6 +12936,7 @@ export interface IndicesDataStream {
   prefer_ilm: boolean
   indices: IndicesDataStreamIndex[]
   lifecycle?: IndicesDataStreamLifecycleWithRollover
+  minimum_lifecycle_enabled?: boolean
   name: DataStreamName
   replicated?: boolean
   rollover_on_write: boolean
@@ -13832,6 +13849,7 @@ export interface IndicesExplainDataLifecycleDataStreamLifecycleExplain {
   tail_merge_date_millis?: EpochTime<UnitMillis>
   tail_merge_date?: DateTime
   unmanaged_reason?: string
+  minimum_lifecycle_enabled?: boolean
 }
 
 export interface IndicesExplainDataLifecycleRequest extends RequestBase {
@@ -13969,6 +13987,7 @@ export type IndicesGetAliasNotFoundAliases = IndicesGetAliasNotFoundAliasesKeys
 export interface IndicesGetDataLifecycleDataStreamWithLifecycle {
   name: DataStreamName
   lifecycle?: IndicesDataStreamLifecycleWithRollover
+  minimum_lifecycle_enabled?: boolean
 }
 
 export interface IndicesGetDataLifecycleRequest extends RequestBase {
@@ -21649,6 +21668,127 @@ export interface ProjectTagsTagsKeys {
 export type ProjectTagsTags = ProjectTagsTagsKeys
   & { [property: string]: string }
 
+export interface PrometheusQueryResult {
+  resultType: string
+  result: any[]
+}
+
+export interface PrometheusLabelValuesRequest extends RequestBase {
+  name: string
+  index?: IndexName
+  match?: string[]
+  start?: string
+  end?: string
+  limit?: integer
+}
+
+export interface PrometheusLabelValuesResponse {
+  status: string
+  data: string[]
+  warnings?: string[]
+}
+
+export interface PrometheusLabelsRequest extends RequestBase {
+  index?: IndexName
+  match?: string[]
+  start?: string
+  end?: string
+  limit?: integer
+}
+
+export interface PrometheusLabelsResponse {
+  status: string
+  data: string[]
+  warnings?: string[]
+}
+
+export interface PrometheusMetadataMetricMetadata {
+  type: string
+  help: string
+  unit: string
+}
+
+export interface PrometheusMetadataRequest extends RequestBase {
+  index?: IndexName
+  metric?: string
+  limit?: integer
+  limit_per_metric?: integer
+}
+
+export interface PrometheusMetadataResponse {
+  status: string
+  data: Record<string, PrometheusMetadataMetricMetadata[]>
+  warnings?: string[]
+}
+
+export interface PrometheusQueryRequest extends RequestBase {
+  index?: IndexName
+  query: string
+  time?: string
+  limit?: integer
+  timeout?: string
+}
+
+export interface PrometheusQueryResponse {
+  status: string
+  data: PrometheusQueryResult
+  warnings?: string[]
+}
+
+export interface PrometheusQueryExemplarsExemplar {
+  labels: Record<string, string>
+  value: string
+  timestamp: double
+}
+
+export interface PrometheusQueryExemplarsExemplarSeries {
+  seriesLabels: Record<string, string>
+  exemplars: PrometheusQueryExemplarsExemplar[]
+}
+
+export interface PrometheusQueryExemplarsRequest extends RequestBase {
+  index?: IndexName
+  query: string
+  start: string
+  end: string
+  timeout?: string
+}
+
+export interface PrometheusQueryExemplarsResponse {
+  status: string
+  data: PrometheusQueryExemplarsExemplarSeries[]
+}
+
+export interface PrometheusQueryRangeRequest extends RequestBase {
+  index?: IndexName
+  query: string
+  start: string
+  end: string
+  step: string
+  limit?: integer
+  timeout?: string
+}
+
+export interface PrometheusQueryRangeResponse {
+  status: string
+  data: PrometheusQueryResult
+  warnings?: string[]
+}
+
+export interface PrometheusSeriesRequest extends RequestBase {
+  index?: IndexName
+  match: string[]
+  start?: string
+  end?: string
+  limit?: integer
+}
+
+export interface PrometheusSeriesResponse {
+  status: string
+  data: Record<string, string>[]
+  warnings?: string[]
+}
+
 export interface PrometheusStatusBuildinfoBuildInfo {
   application: string
   version: VersionString
@@ -26170,6 +26310,7 @@ export interface XpackUsageDataStreamLifecycleUsage extends XpackUsageBase {
   effective_retention?: XpackUsageDataStreamLifecycleEffectiveRetentionStats
   frozen_after?: XpackUsageDataStreamLifecycleRetentionStats
   global_retention?: XpackUsageDataStreamLifecycleGlobalRetention
+  minimum_lifecycle_count?: long
 }
 
 export interface XpackUsageDataStreams extends XpackUsageBase {
@@ -26247,10 +26388,36 @@ export interface XpackUsageEqlFeaturesSequences {
   sequence_maxspan: uint
 }
 
+export interface XpackUsageEsql extends XpackUsageBase {
+  features: Record<string, long>
+  queries: Record<string, XpackUsageEsqlQueries>
+  functions: Record<string, long>
+  settings: Record<string, long>
+  took: XpackUsageEsqlTook
+}
+
 export interface XpackUsageEsqlLoggingConfig {
   enabled: boolean
   user: boolean
   thresholds?: Record<string, Duration>
+}
+
+export interface XpackUsageEsqlQueries {
+  total: long
+  failed: long
+}
+
+export interface XpackUsageEsqlTook {
+  lt_10ms: long
+  lt_100ms: long
+  lt_1s: long
+  lt_10s: long
+  lt_1m: long
+  lt_10m: long
+  lt_1h: long
+  lt_10h: long
+  lt_1d: long
+  gt_1d: long
 }
 
 export interface XpackUsageFeatureToggle {
@@ -26294,8 +26461,9 @@ export interface XpackUsageIndexModeUsage extends XpackUsageBase {
   num_docs: long
   size_in_bytes: long
   data_streams_count: long
-  data_streams_managed_by_ilm: long
+  data_streams_managed_by_ilm?: long
   data_streams_managed_by_dlm: long
+  data_streams_managed_by_minimum_lifecycle?: long
 }
 
 export interface XpackUsageInvocations {
@@ -26472,6 +26640,7 @@ export interface XpackUsageResponse {
   data_tiers: XpackUsageDataTiers
   enrich?: XpackUsageBase
   eql: XpackUsageEql
+  esql: XpackUsageEsql
   flattened?: XpackUsageFlattened
   graph: XpackUsageBase
   gpu_vector_indexing?: XpackUsageGpuVectorIndexing
