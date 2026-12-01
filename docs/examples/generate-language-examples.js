@@ -47,10 +47,21 @@ let languageExamples = {};
 // request-converter and docs-builder). The coverage report marks them not applicable.
 const UNSUPPORTED_JSON = 'docs/examples/unsupportedEndpoints.json';
 const SLUGS = { 'C#': 'csharp' };
-// shortcut: matches the .NET bundle's error text (checkOnly is also false for some
-// malformed examples); switch to a structured error once request-converter-dotnet has one.
+// shortcut: older .NET bundles only say so in the message (checkOnly is also false for some
+// malformed examples); drop this once the installed request-converter raises UnsupportedEndpointError.
 const NOT_IN_CLIENT = /does not yet support the '([^']+)' endpoint/;
+// java-request-converter exits with this status when the Java client has no method for the endpoint.
+const JAVA_UNSUPPORTED_ENDPOINT = 2;
 const unsupportedEndpoints = {};
+
+// The API name when `err` says the client doesn't ship the endpoint, otherwise undefined.
+function unsupportedApi(err) {
+  // Checked by name so it also works when the installed request-converter predates the class.
+  if (err.name === 'UnsupportedEndpointError') {
+    return err.api;
+  }
+  return NOT_IN_CLIENT.exec(err.message)?.[1];
+}
 
 async function generateLanguages(example) {
   const doc = yamlParseDocument(await fs.promises.readFile(example, 'utf8'));
@@ -79,9 +90,9 @@ async function generateLanguages(example) {
       if (!BEST_EFFORT_LANGUAGES.has(lang)) {
         throw err;
       }
-      const notInClient = NOT_IN_CLIENT.exec(err.message);
-      if (notInClient && SLUGS[lang]) {
-        (unsupportedEndpoints[SLUGS[lang]] ??= new Set()).add(notInClient[1]);
+      const api = unsupportedApi(err);
+      if (api && SLUGS[lang]) {
+        (unsupportedEndpoints[SLUGS[lang]] ??= new Set()).add(api);
       }
       conversionFailures.push({ example, lang, message: err.message });
     }
@@ -119,7 +130,10 @@ async function generateLanguages(example) {
     args.push(JSON.stringify(javaReqs));
 
     const {status, stdout, stderr} = await java.run(args);
-    if (status) {
+    if (status === JAVA_UNSUPPORTED_ENDPOINT) {
+      (unsupportedEndpoints.java ??= new Set()).add(partialRequest.api);
+    }
+    else if (status) {
       console.log(stderr);
       console.log(JSON.stringify(javaReqs));
     }

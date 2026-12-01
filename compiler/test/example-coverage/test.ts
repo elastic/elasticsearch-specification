@@ -136,6 +136,12 @@ test('a language whose client does not ship the endpoint is not applicable', t =
   t.true(comparison(c, base, [], 100).includes('1/1 → **0/0**'))
 })
 
+test('each slug maps to its language column', t => {
+  const c = coverage([['a', 'public', [['A1', ['curl']]], 1]], { java: ['a'], csharp: ['a'] }).get('a')
+  t.deepEqual(c?.notInClient, ['Java', 'C#'])
+  t.false('Java' in cells(c as never))
+})
+
 // One public endpoint `a`, with the given parts of its endpoint, request and response.
 function single (endpoint: object, request: object, response: object): Coverage {
   const ref = (kind: string): model.TypeName => ({ namespace: 'a', name: kind })

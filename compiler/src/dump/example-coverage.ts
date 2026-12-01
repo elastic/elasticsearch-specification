@@ -42,7 +42,7 @@ export const LANGUAGES = ['Python', 'JavaScript', 'Ruby', 'PHP', 'Java', 'C#', '
 // Each public endpoint needs one example per language, and a 200-response example.
 export const COLUMNS = [...LANGUAGES, 'Response']
 // Language slugs in docs/examples/unsupportedEndpoints.json, as in request-converter and docs-builder.
-const SLUGS: Record<string, string> = { csharp: 'C#' }
+const SLUGS: Record<string, string> = { csharp: 'C#', java: 'Java' }
 
 // Language slug -> endpoints that client doesn't ship (docs/examples/unsupportedEndpoints.json).
 export type Unsupported = Record<string, string[]>
