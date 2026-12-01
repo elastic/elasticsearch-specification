@@ -71,13 +71,14 @@ jobs:
           npm ci --prefix compiler
           npm run generate-schema --prefix compiler -- --spec ../specification/ --output "$RUNNER_TEMP/pr/"
 
+      # npm runs the script from compiler/, so every path is absolute.
       - name: Check example coverage
         id: coverage
         run: |
           npm run example-coverage --silent --prefix compiler -- \
             --schema "$RUNNER_TEMP/pr/schema/schema.json" \
             --baseline "$RUNNER_TEMP/base/schema/schema.json" \
-            --baseline-unsupported base/docs/examples/unsupportedEndpoints.json \
+            --baseline-unsupported "$GITHUB_WORKSPACE/base/docs/examples/unsupportedEndpoints.json" \
             --output "$RUNNER_TEMP/report/" \
             --report "$RUNNER_TEMP/example-coverage.md"
 

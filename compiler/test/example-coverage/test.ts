@@ -18,7 +18,7 @@
  */
 
 import test from 'ava'
-import { analyze, annotation, cells, changedEndpoints, comparison, findings, fullReport, toJson, Coverage, LANGUAGES } from '../../src/dump/example-coverage'
+import { analyze, annotation, cells, changedEndpoints, comparison, findings, fullReport, hasChanges, removedEndpoints, toJson, Coverage, LANGUAGES } from '../../src/dump/example-coverage'
 import * as model from '../../src/model/metamodel'
 
 // [endpoint name, visibility, request examples as [name, languages], response example count]
@@ -134,6 +134,31 @@ test('a language whose client does not ship the endpoint is not applicable', t =
   const base = coverage([['cat.help', 'public', [['H1', LANGUAGES]], 1]])
   t.deepEqual(messages(c, base), [])
   t.true(comparison(c, base, [], 100).includes('1/1 → **0/0**'))
+})
+
+test('deleting the only example with a language is flagged, unless an example is new', t => {
+  const base = coverage([['a', 'public', [['A1', ['Python']], ['A2', ['curl']]], 1]])
+  t.deepEqual(messages(coverage([['a', 'public', [['A2', ['curl']]], 1]]), base), ['warning: `a` lost its Python examples'])
+  // A renamed example (A3) has no alternatives yet.
+  t.deepEqual(messages(coverage([['a', 'public', [['A2', ['curl']], ['A3', []]], 1]]), base), [])
+})
+
+test('removed and no longer public endpoints are reported', t => {
+  const base = coverage([['a', 'public', [], 0], ['b', 'public', [], 0]])
+  const pr = coverage([['b', 'private', [], 0]])
+  t.deepEqual(removedEndpoints(pr, base), ['a', 'b'])
+  t.true(hasChanges(pr, base, findings(pr, base)))
+  const body = comparison(pr, base, findings(pr, base), 100)
+  t.true(body.includes('### 2 removed or no longer public endpoints'))
+  t.false(body.includes('No example coverage changes.'))
+})
+
+test('a first request example without alternatives is a change', t => {
+  const base = coverage([['a', 'public', [], 1]])
+  const pr = coverage([['a', 'public', [['A1', []]], 1]])
+  t.deepEqual(changedEndpoints(pr, base), ['a'])
+  t.true(hasChanges(pr, base, findings(pr, base)))
+  t.true(comparison(pr, base, [], 100).includes('| `a` (first request example) |'))
 })
 
 test('each slug maps to its language column', t => {

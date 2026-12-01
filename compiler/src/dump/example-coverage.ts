@@ -145,15 +145,32 @@ export function findings (pr: Coverage, base: Coverage): Finding[] {
     if (e.responseExamples === 0 && !(knownGap && before.responseExamples === 0)) {
       out.push({ level: 'notice', location: e.responseLocation, message: `\`${name}\` has no response examples` })
     }
+    const reported = new Set<string>()
     for (const [example, langs] of e.requestExamples) {
       // New and renamed examples have no alternatives until the generate-language-examples workflow runs again.
       const lost = (before?.requestExamples.get(example) ?? []).filter(l => !langs.includes(l) && !e.notInClient.includes(l))
+      lost.forEach(l => reported.add(l))
       if (lost.length > 0) {
         out.push({ level: 'warning', location: e.requestLocation, message: `\`${example}\` (\`${name}\`) lost its ${lost.join(', ')} examples` })
       }
     }
+    // A deleted example can take an endpoint's only sample in a language with it. Skipped when the
+    // PR adds or renames an example, since that one has no alternatives yet.
+    const onlyExistingExamples = [...e.requestExamples.keys()].every(ex => before?.requestExamples.has(ex) === true)
+    if (knownGap && e.requestExamples.size > 0 && onlyExistingExamples) {
+      const [was, now] = [cells(before), cells(e)]
+      const lost = LANGUAGES.filter(l => was[l] === 1 && now[l] === 0 && !reported.has(l))
+      if (lost.length > 0) {
+        out.push({ level: 'warning', location: e.requestLocation, message: `\`${name}\` lost its ${lost.join(', ')} examples` })
+      }
+    }
   }
   return out
+}
+
+// Endpoints public in `base` that `pr` removes or makes private in every flavor.
+export function removedEndpoints (pr: Coverage, base: Coverage): string[] {
+  return publicEndpoints(base).filter(([name]) => pr.get(name)?.public !== true).map(([name]) => name)
 }
 
 // Gaps grouped by reason, each listing the affected endpoints.
@@ -227,14 +244,21 @@ export function toJson (coverage: Coverage): object {
   }
 }
 
-// Public endpoints in `pr` that are new or whose cells differ from `base`.
+// Public endpoints in `pr` that are new, gain or lose their request examples, or whose cells differ from `base`.
 export function changedEndpoints (pr: Coverage, base: Coverage): string[] {
   return publicEndpoints(pr)
     .filter(([name, e]) => {
       const before = base.get(name)
-      return before?.public !== true || COLUMNS.some(col => cells(before)[col] !== cells(e)[col])
+      return before?.public !== true ||
+        (before.requestExamples.size > 0) !== (e.requestExamples.size > 0) ||
+        COLUMNS.some(col => cells(before)[col] !== cells(e)[col])
     })
     .map(([name]) => name)
+}
+
+// Whether `pr` changes anything the comparison reports.
+export function hasChanges (pr: Coverage, base: Coverage, found: Finding[]): boolean {
+  return found.length > 0 || changedEndpoints(pr, base).length > 0 || removedEndpoints(pr, base).length > 0
 }
 
 // The pull request comment: totals, the endpoints whose cells changed, and the findings.
@@ -258,19 +282,27 @@ export function comparison (pr: Coverage, base: Coverage, found: Finding[], limi
     ''
   ]
   const changed = changedEndpoints(pr, base)
-  if (changed.length === 0 && found.length === 0) {
+  const removed = removedEndpoints(pr, base)
+  if (!hasChanges(pr, base, found)) {
     lines.push('No example coverage changes.')
   }
   if (changed.length > 0) {
     lines.push(`### ${changed.length} changed endpoint${changed.length === 1 ? '' : 's'}`, '', ...header)
     for (const name of changed.slice(0, limit)) {
-      const now = cells(pr.get(name) as EndpointCoverage)
-      const before = base.get(name)?.public === true ? cells(base.get(name) as EndpointCoverage) : undefined
+      const e = pr.get(name) as EndpointCoverage
+      const now = cells(e)
+      const was = base.get(name)?.public === true ? base.get(name) as EndpointCoverage : undefined
+      const before = was == null ? undefined : cells(was)
       const diff = (col: string): string => before == null || before[col] === now[col] ? cell(now, col) : `${cell(before, col)} → **${cell(now, col)}**`
-      lines.push(`| \`${name}\`${before == null ? ' (new)' : ''} | ${COLUMNS.map(diff).join(' | ')} | ${sum(now)}/${required(now)} |`)
+      const tag = was == null ? ' (new)' : was.requestExamples.size === 0 && e.requestExamples.size > 0 ? ' (first request example)' : ''
+      lines.push(`| \`${name}\`${tag} | ${COLUMNS.map(diff).join(' | ')} | ${sum(now)}/${required(now)} |`)
     }
     if (changed.length > limit) lines.push('', `…and ${changed.length - limit} more, see the job summary.`)
     lines.push('')
+  }
+  if (removed.length > 0) {
+    lines.push(`### ${removed.length} removed or no longer public endpoint${removed.length === 1 ? '' : 's'}`, '')
+    lines.push(removed.slice(0, limit).map(name => `\`${name}\``).join(', ') + (removed.length > limit ? `, …and ${removed.length - limit} more` : ''), '')
   }
   if (found.length > 0) {
     lines.push(`### ${found.length} finding${found.length === 1 ? '' : 's'}`, '')
@@ -319,8 +351,7 @@ async function run (): Promise<void> {
     await appendFile(process.env.GITHUB_STEP_SUMMARY, comparison(pr, base, found, Infinity))
   }
   if (process.env.GITHUB_OUTPUT != null) {
-    const hasChanges = found.length > 0 || changedEndpoints(pr, base).length > 0
-    await appendFile(process.env.GITHUB_OUTPUT, `has_changes=${String(hasChanges)}\n`)
+    await appendFile(process.env.GITHUB_OUTPUT, `has_changes=${String(hasChanges(pr, base, found))}\n`)
   }
 }
 
