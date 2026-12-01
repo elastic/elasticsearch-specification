@@ -18,7 +18,7 @@
  */
 
 import test from 'ava'
-import { analyze, annotation, cells, changedEndpoints, comparison, findings, fullReport, hasChanges, removedEndpoints, toJson, Coverage, LANGUAGES } from '../../src/dump/example-coverage'
+import { analyze, annotation, cells, changedEndpoints, comparison, findings, fromJson, fullReport, hasChanges, removedEndpoints, toJson, Coverage, LANGUAGES } from '../../src/dump/example-coverage'
 import * as model from '../../src/model/metamodel'
 
 // [endpoint name, visibility, request examples as [name, languages], response example count]
@@ -100,16 +100,30 @@ test('the full report has a section per namespace with totals and gaps', t => {
   t.true(report.includes('Section total: 7/16'))
   t.true(report.includes('- No request example: `cat.help`\n- Missing languages: `cat.count` (C#)\n- No response example: `cat.help`'))
   t.false(report.includes('hidden'))
-  t.deepEqual(toJson(c), {
-    columns: [...LANGUAGES, 'Response'],
-    found: 15,
-    required: 24,
-    endpoints: {
-      'cat.count': { namespace: 'cat', cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, Java: 1, 'C#': 0, curl: 1, Response: 1 }, notInClient: [], requestExamples: { C1: LANGUAGES.filter(l => l !== 'C#') } },
-      'cat.help': { namespace: 'cat', cells: { Python: 0, JavaScript: 0, Ruby: 0, PHP: 0, Java: 0, 'C#': 0, curl: 0, Response: 0 }, notInClient: [], requestExamples: {} },
-      search: { namespace: '_global', cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, Java: 1, 'C#': 1, curl: 1, Response: 1 }, notInClient: [], requestExamples: { S1: LANGUAGES } }
-    }
+  const json = toJson(c) as any
+  t.like(json, { version: 1, columns: [...LANGUAGES, 'Response'], found: 15, required: 24 })
+  t.deepEqual(Object.keys(json.endpoints), ['cat.count', 'cat.help', 'search'])
+  t.deepEqual(json.endpoints['cat.count'], {
+    namespace: 'cat',
+    public: true,
+    requestLocation: 'specification/cat.count/Request.ts#L5-L9',
+    responseLocation: 'specification/cat.count/Response.ts#L1-L2',
+    requestExamples: { C1: LANGUAGES.filter(l => l !== 'C#') },
+    okResponseExamples: 1,
+    responseExamples: 1,
+    notInClient: [],
+    cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, curl: 1, 'C#': 0, Java: 1, Response: 1 }
   })
+})
+
+test('coverage.json reads back as a baseline', t => {
+  const base = coverage([['a', 'public', [['A1', ['curl', 'Python']]], 1], ['b', 'public', [], 0]], { java: ['a'] })
+  const pr = coverage([['a', 'public', [['A1', ['curl']]], 1]])
+  const stored = fromJson(JSON.parse(JSON.stringify(toJson(base))))
+  t.is(JSON.parse(JSON.stringify(toJson(stored))).endpoints.a.cells.Java, null)
+  t.deepEqual(findings(pr, stored), findings(pr, base))
+  t.is(comparison(pr, stored, findings(pr, base), 100), comparison(pr, base, findings(pr, base), 100))
+  t.throws(() => fromJson({ version: 2, endpoints: {} }))
 })
 
 test('the comparison lists only new and changed endpoints', t => {
@@ -117,7 +131,7 @@ test('the comparison lists only new and changed endpoints', t => {
   const pr = coverage([['a', 'public', [], 1], ['b', 'public', [], 0], ['c', 'public', [], 0]])
   t.deepEqual(changedEndpoints(pr, base), ['a', 'c'])
   const body = comparison(pr, base, findings(pr, base), 100)
-  t.true(body.includes('| `a` | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 1/1 → **0/1** | 1/1 | 1/8 |'))
+  t.true(body.includes('| `a` | 0/1 | 0/1 | 0/1 | 0/1 | 1/1 → **0/1** | 0/1 | 0/1 | 1/1 | 1/8 |'))
   t.true(body.includes('| `c` (new) |'))
   t.true(comparison(base, base, [], 100).includes('No example coverage changes.'))
 })

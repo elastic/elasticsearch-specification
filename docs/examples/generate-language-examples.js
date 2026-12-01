@@ -24,7 +24,10 @@ const { convertRequests, loadSchema } = require('@elastic/request-converter');
 const {parseRequest} = require("@elastic/request-converter/dist/parse");
 const {JavaCaller} = require("java-caller");
 
-const LANGUAGES = ['Python', 'JavaScript', 'Ruby', 'PHP', 'curl', 'C#'];
+// Language slug -> name, shared with the example coverage report. Java is generated separately below.
+const LANGUAGE_NAMES = require('./languages.json');
+const LANGUAGES = Object.values(LANGUAGE_NAMES).filter(lang => lang !== 'Java');
+const SLUGS = Object.fromEntries(Object.entries(LANGUAGE_NAMES).map(([slug, lang]) => [lang, slug]));
 
 // The C# converter runs out of process in a .NET WASM bundle and has known
 // endpoint-coverage gaps; a failed conversion skips that language for the
@@ -43,10 +46,8 @@ const conversionFailures = [];
 const EXAMPLES_JSON = 'docs/examples/languageExamples.json';
 let languageExamples = {};
 
-// Endpoints a client does not ship, by language slug (the slugs used by
-// request-converter and docs-builder). The coverage report marks them not applicable.
+// Endpoints a client does not ship, by language slug. The coverage report marks them not applicable.
 const UNSUPPORTED_JSON = 'docs/examples/unsupportedEndpoints.json';
-const SLUGS = { 'C#': 'csharp' };
 // shortcut: request-converter 9.6.3 raises UnsupportedEndpointError only when the .NET bundle sends
 // the code (elastic/elasticsearch-net#9029); older bundles only say so in the message, and checkOnly
 // is also false for some malformed examples. Drop this once a bundle with the code is published.
@@ -92,7 +93,7 @@ async function generateLanguages(example) {
         throw err;
       }
       const api = unsupportedApi(err);
-      if (api && SLUGS[lang]) {
+      if (api) {
         (unsupportedEndpoints[SLUGS[lang]] ??= new Set()).add(api);
       }
       conversionFailures.push({ example, lang, message: err.message });
@@ -132,7 +133,7 @@ async function generateLanguages(example) {
 
     const {status, stdout, stderr} = await java.run(args);
     if (status === JAVA_UNSUPPORTED_ENDPOINT) {
-      (unsupportedEndpoints.java ??= new Set()).add(partialRequest.api);
+      (unsupportedEndpoints[SLUGS.Java] ??= new Set()).add(partialRequest.api);
     }
     else if (status) {
       console.log(stderr);

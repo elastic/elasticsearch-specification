@@ -1,0 +1,9 @@
+{
+  "python": "Python",
+  "javascript": "JavaScript",
+  "ruby": "Ruby",
+  "php": "PHP",
+  "curl": "curl",
+  "csharp": "C#",
+  "java": "Java"
+}

@@ -25,10 +25,13 @@
 // --unsupported (default docs/examples/unsupportedEndpoints.json) lists the
 // endpoints each client doesn't ship; their cells are 0/0.
 // Writes report.md and coverage.json to --output (default: output/example-coverage).
-// With --baseline it also compares the schema with its base: it writes the
+// Only analyze() knows schema.json; everything else works on the coverage that
+// coverage.json holds, so another spec only needs to write that file.
+// With --baseline (a schema.json or a coverage.json) it also compares the schema with its base: it writes the
 // comparison to --report (or stdout) and, inside GitHub Actions, prints
 // annotations, writes the job summary and sets a `has_changes` step output.
 
+import { readFileSync } from 'fs'
 import { readFile, writeFile, appendFile, mkdir } from 'fs/promises'
 import { join } from 'path'
 import { argv } from 'zx'
@@ -36,13 +39,13 @@ import * as model from '../model/metamodel'
 
 export const MARKER = '<!-- example-coverage-report -->'
 const MAX_LISTED = 100 // keeps the PR comment under GitHub's size limit
+const COVERAGE_VERSION = 1
 
-// shortcut: mirrors LANGUAGES in docs/examples/generate-language-examples.js plus Java; update both together.
-export const LANGUAGES = ['Python', 'JavaScript', 'Ruby', 'PHP', 'Java', 'C#', 'curl']
+// Language slug -> name, shared with docs/examples/generate-language-examples.js.
+const SLUGS: Record<string, string> = JSON.parse(readFileSync(join(__dirname, '..', '..', '..', 'docs', 'examples', 'languages.json'), 'utf8'))
+export const LANGUAGES = Object.values(SLUGS)
 // Each public endpoint needs one example per language, and a 200-response example.
 export const COLUMNS = [...LANGUAGES, 'Response']
-// Language slugs in docs/examples/unsupportedEndpoints.json, as in request-converter and docs-builder.
-const SLUGS: Record<string, string> = { csharp: 'C#', java: 'Java' }
 
 // Language slug -> endpoints that client doesn't ship (docs/examples/unsupportedEndpoints.json).
 export type Unsupported = Record<string, string[]>
@@ -50,6 +53,7 @@ export type Unsupported = Record<string, string[]>
 export interface EndpointCoverage {
   namespace: string
   public: boolean
+  // file#Lline, relative to the repository root
   requestLocation?: string
   responseLocation?: string
   // example name -> languages of its alternatives
@@ -96,11 +100,12 @@ export function analyze (schema: model.Model, unsupported: Unsupported = {}): Co
     const shown = (examples?: Record<string, model.Example>): Array<[string, model.Example]> =>
       Object.entries(examples ?? {}).filter(([, ex]) => ex.availability == null || Object.keys(ex.availability).some(f => flavors.includes(f)))
     const okResponseExamples = shown(response?.examples).length
+    const location = (type?: model.Request | model.Response): string | undefined => type == null ? undefined : `specification/${type.specLocation}`
     coverage.set(endpoint.name, {
       namespace: endpoint.name.includes('.') ? endpoint.name.split('.')[0] : '_global',
       public: flavors.length > 0,
-      requestLocation: request?.specLocation,
-      responseLocation: response?.specLocation,
+      requestLocation: location(request),
+      responseLocation: location(response),
       requestExamples: new Map(shown(request?.examples).map(([name, ex]) => [name, (ex.alternatives ?? []).map(a => a.language)])),
       okResponseExamples,
       // Examples for other status codes live on the exceptions.
@@ -228,20 +233,30 @@ export function fullReport (coverage: Coverage): string {
   return lines.join('\n') + '\n'
 }
 
-// The same data as the full report, for tooling.
+// The public endpoints' coverage, for tooling and as a baseline: fromJson() reads it back.
+// A cell is null when the column doesn't apply.
 export function toJson (coverage: Coverage): object {
   const endpoints = publicEndpoints(coverage)
   return {
+    version: COVERAGE_VERSION,
     columns: COLUMNS,
     found: foundOf(endpoints),
     required: requiredOf(endpoints),
-    endpoints: Object.fromEntries(endpoints.map(([name, e]) => [name, {
-      namespace: e.namespace,
-      cells: cells(e),
-      notInClient: e.notInClient,
-      requestExamples: Object.fromEntries(e.requestExamples)
-    }]))
+    endpoints: Object.fromEntries(endpoints.map(([name, e]) => {
+      const c = cells(e)
+      return [name, {
+        ...e,
+        cells: Object.fromEntries(COLUMNS.map(col => [col, c[col] ?? null])),
+        requestExamples: Object.fromEntries(e.requestExamples)
+      }]
+    }))
   }
+}
+
+export function fromJson (json: any): Coverage {
+  if (json.version !== COVERAGE_VERSION) throw new Error(`Unsupported coverage.json version: ${String(json.version)}`)
+  return new Map(Object.entries(json.endpoints).map(([name, { cells: _, ...e }]: [string, any]) =>
+    [name, { ...e, requestExamples: new Map(Object.entries(e.requestExamples)) }]))
 }
 
 // Public endpoints in `pr` that are new, gain or lose their request examples, or whose cells differ from `base`.
@@ -316,18 +331,20 @@ export function comparison (pr: Coverage, base: Coverage, found: Finding[], limi
   return lines.join('\n') + '\n'
 }
 
-// A GitHub Actions workflow command; `specLocation` is relative to specification/.
+// A GitHub Actions workflow command.
 export function annotation ({ level, location, message }: Finding): string {
   const [file, lines] = (location ?? '').split('#L')
   const line = parseInt(lines, 10)
-  const props = file !== '' ? ` file=specification/${file},line=${Number.isNaN(line) ? 1 : line},title=Example coverage` : ''
+  const props = file !== '' ? ` file=${file},line=${Number.isNaN(line) ? 1 : line},title=Example coverage` : ''
   return `::${level}${props}::${message.replace(/`/g, '').replace(/%/g, '%25')}`
 }
 
-// A missing unsupported-endpoints file (for example on an older base branch) means none.
-async function load (schemaPath: string, unsupportedPath: string): Promise<Coverage> {
-  const unsupported = await readFile(unsupportedPath, 'utf8').then(JSON.parse, () => ({}))
-  return analyze(JSON.parse(await readFile(schemaPath, 'utf8')), unsupported)
+// `path` is a schema.json or a coverage.json. A missing unsupported-endpoints file
+// (for example on an older base branch) means none.
+async function load (path: string, unsupportedPath: string): Promise<Coverage> {
+  const json = JSON.parse(await readFile(path, 'utf8'))
+  if (json.version != null) return fromJson(json)
+  return analyze(json, await readFile(unsupportedPath, 'utf8').then(JSON.parse, () => ({})))
 }
 
 async function run (): Promise<void> {
