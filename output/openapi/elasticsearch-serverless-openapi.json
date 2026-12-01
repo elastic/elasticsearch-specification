@@ -28313,6 +28313,15 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.label_values-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.label_values-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.label_values-403"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.label_values-500"
           }
         },
         "x-state": "Technical preview",
@@ -28355,6 +28364,15 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.label_values-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.label_values-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.label_values-403"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.label_values-500"
           }
         },
         "x-state": "Technical preview",
@@ -28372,7 +28390,7 @@
           "prometheus"
         ],
         "summary": "Get Prometheus label names",
-        "description": "Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-labels",
         "parameters": [
           {
@@ -28391,6 +28409,18 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.labels-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.labels-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.labels-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.labels-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.labels-500"
           }
         },
         "x-state": "Technical preview",
@@ -28406,7 +28436,7 @@
           "prometheus"
         ],
         "summary": "Get Prometheus label names",
-        "description": "Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-labels-1",
         "parameters": [
           {
@@ -28425,6 +28455,18 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.labels-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.labels-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.labels-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.labels-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.labels-500"
           }
         },
         "x-state": "Technical preview",
@@ -28442,7 +28484,7 @@
           "prometheus"
         ],
         "summary": "Get Prometheus label names",
-        "description": "Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-labels-2",
         "parameters": [
           {
@@ -28464,6 +28506,18 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.labels-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.labels-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.labels-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.labels-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.labels-500"
           }
         },
         "x-state": "Technical preview",
@@ -28479,7 +28533,7 @@
           "prometheus"
         ],
         "summary": "Get Prometheus label names",
-        "description": "Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-labels-3",
         "parameters": [
           {
@@ -28501,6 +28555,18 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.labels-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.labels-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.labels-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.labels-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.labels-500"
           }
         },
         "x-state": "Technical preview",
@@ -28534,6 +28600,15 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.metadata-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.metadata-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.metadata-403"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.metadata-500"
           }
         },
         "x-state": "Technical preview",
@@ -28570,6 +28645,15 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.metadata-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.metadata-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.metadata-403"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.metadata-500"
           }
         },
         "x-state": "Technical preview",
@@ -28587,7 +28671,7 @@
           "prometheus"
         ],
         "summary": "Run a PromQL instant query",
-        "description": "Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\nPOST requests carry the parameters as an `application/x-www-form-urlencoded` body and are accepted only on authenticated TLS connections.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query",
         "parameters": [
           {
@@ -28606,6 +28690,21 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query-503"
           }
         },
         "x-state": "Technical preview",
@@ -28621,7 +28720,7 @@
           "prometheus"
         ],
         "summary": "Run a PromQL instant query",
-        "description": "Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\nPOST requests carry the parameters as an `application/x-www-form-urlencoded` body and are accepted only on authenticated TLS connections.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query-1",
         "parameters": [
           {
@@ -28640,6 +28739,21 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query-503"
           }
         },
         "x-state": "Technical preview",
@@ -28657,7 +28771,7 @@
           "prometheus"
         ],
         "summary": "Run a PromQL instant query",
-        "description": "Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\nPOST requests carry the parameters as an `application/x-www-form-urlencoded` body and are accepted only on authenticated TLS connections.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query-2",
         "parameters": [
           {
@@ -28679,6 +28793,21 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query-503"
           }
         },
         "x-state": "Technical preview",
@@ -28694,7 +28823,7 @@
           "prometheus"
         ],
         "summary": "Run a PromQL instant query",
-        "description": "Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\nPOST requests carry the parameters as an `application/x-www-form-urlencoded` body and are accepted only on authenticated TLS connections.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query-3",
         "parameters": [
           {
@@ -28716,6 +28845,21 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query-503"
           }
         },
         "x-state": "Technical preview",
@@ -28733,7 +28877,7 @@
           "prometheus"
         ],
         "summary": "Query Prometheus exemplars",
-        "description": "Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query-exemplars",
         "parameters": [
           {
@@ -28752,6 +28896,21 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query_exemplars-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-503"
           }
         },
         "x-state": "Technical preview",
@@ -28767,7 +28926,7 @@
           "prometheus"
         ],
         "summary": "Query Prometheus exemplars",
-        "description": "Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query-exemplars-1",
         "parameters": [
           {
@@ -28786,6 +28945,21 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query_exemplars-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-503"
           }
         },
         "x-state": "Technical preview",
@@ -28803,7 +28977,7 @@
           "prometheus"
         ],
         "summary": "Query Prometheus exemplars",
-        "description": "Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query-exemplars-2",
         "parameters": [
           {
@@ -28825,6 +28999,21 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query_exemplars-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-503"
           }
         },
         "x-state": "Technical preview",
@@ -28840,7 +29029,7 @@
           "prometheus"
         ],
         "summary": "Query Prometheus exemplars",
-        "description": "Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query-exemplars-3",
         "parameters": [
           {
@@ -28862,6 +29051,21 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query_exemplars-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query_exemplars-503"
           }
         },
         "x-state": "Technical preview",
@@ -28879,7 +29083,7 @@
           "prometheus"
         ],
         "summary": "Run a PromQL range query",
-        "description": "Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query-range",
         "parameters": [
           {
@@ -28904,6 +29108,21 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query_range-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query_range-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query_range-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query_range-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query_range-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query_range-503"
           }
         },
         "x-state": "Technical preview",
@@ -28919,7 +29138,7 @@
           "prometheus"
         ],
         "summary": "Run a PromQL range query",
-        "description": "Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query-range-1",
         "parameters": [
           {
@@ -28944,6 +29163,21 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query_range-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query_range-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query_range-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query_range-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query_range-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query_range-503"
           }
         },
         "x-state": "Technical preview",
@@ -28961,7 +29195,7 @@
           "prometheus"
         ],
         "summary": "Run a PromQL range query",
-        "description": "Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query-range-2",
         "parameters": [
           {
@@ -28989,6 +29223,21 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query_range-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query_range-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query_range-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query_range-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query_range-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query_range-503"
           }
         },
         "x-state": "Technical preview",
@@ -29004,7 +29253,7 @@
           "prometheus"
         ],
         "summary": "Run a PromQL range query",
-        "description": "Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-query-range-3",
         "parameters": [
           {
@@ -29032,6 +29281,109 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.query_range-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.query_range-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.query_range-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.query_range-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.query_range-500"
+          },
+          "503": {
+            "$ref": "#/components/responses/prometheus.query_range-503"
+          }
+        },
+        "x-state": "Technical preview",
+        "x-metaTags": [
+          {
+            "content": "Elasticsearch",
+            "name": "product_name"
+          }
+        ]
+      }
+    },
+    "/_prometheus/api/v1/write": {
+      "post": {
+        "tags": [
+          "prometheus"
+        ],
+        "summary": "Ingest Prometheus remote write data",
+        "description": "Index Prometheus time series into metrics data streams.\nThe request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).\nA message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.\nSamples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.\nIn 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.\nThe `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.\n\n## Required authorization\n\n* Index privileges: `create_doc`,`auto_configure`\n",
+        "operationId": "prometheus-remote-write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/prometheus.remote_write"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/prometheus.remote_write-200"
+          }
+        },
+        "x-state": "Technical preview",
+        "x-metaTags": [
+          {
+            "content": "Elasticsearch",
+            "name": "product_name"
+          }
+        ]
+      }
+    },
+    "/_prometheus/metrics/{dataset}/api/v1/write": {
+      "post": {
+        "tags": [
+          "prometheus"
+        ],
+        "summary": "Ingest Prometheus remote write data",
+        "description": "Index Prometheus time series into metrics data streams.\nThe request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).\nA message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.\nSamples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.\nIn 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.\nThe `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.\n\n## Required authorization\n\n* Index privileges: `create_doc`,`auto_configure`\n",
+        "operationId": "prometheus-remote-write-1",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/prometheus.remote_write-dataset"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/prometheus.remote_write"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/prometheus.remote_write-200"
+          }
+        },
+        "x-state": "Technical preview",
+        "x-metaTags": [
+          {
+            "content": "Elasticsearch",
+            "name": "product_name"
+          }
+        ]
+      }
+    },
+    "/_prometheus/metrics/{dataset}/{namespace}/api/v1/write": {
+      "post": {
+        "tags": [
+          "prometheus"
+        ],
+        "summary": "Ingest Prometheus remote write data",
+        "description": "Index Prometheus time series into metrics data streams.\nThe request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).\nA message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.\nSamples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.\nIn 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.\nThe `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.\n\n## Required authorization\n\n* Index privileges: `create_doc`,`auto_configure`\n",
+        "operationId": "prometheus-remote-write-2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/prometheus.remote_write-dataset"
+          },
+          {
+            "$ref": "#/components/parameters/prometheus.remote_write-namespace"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/prometheus.remote_write"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/prometheus.remote_write-200"
           }
         },
         "x-state": "Technical preview",
@@ -29049,7 +29401,7 @@
           "prometheus"
         ],
         "summary": "Find Prometheus series",
-        "description": "Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-series",
         "parameters": [
           {
@@ -29068,6 +29420,18 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.series-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.series-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.series-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.series-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.series-500"
           }
         },
         "x-state": "Technical preview",
@@ -29083,7 +29447,7 @@
           "prometheus"
         ],
         "summary": "Find Prometheus series",
-        "description": "Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-series-1",
         "parameters": [
           {
@@ -29102,6 +29466,18 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.series-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.series-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.series-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.series-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.series-500"
           }
         },
         "x-state": "Technical preview",
@@ -29119,7 +29495,7 @@
           "prometheus"
         ],
         "summary": "Find Prometheus series",
-        "description": "Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-series-2",
         "parameters": [
           {
@@ -29141,6 +29517,18 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.series-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.series-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.series-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.series-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.series-500"
           }
         },
         "x-state": "Technical preview",
@@ -29156,7 +29544,7 @@
           "prometheus"
         ],
         "summary": "Find Prometheus series",
-        "description": "Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-series-3",
         "parameters": [
           {
@@ -29178,6 +29566,18 @@
         "responses": {
           "200": {
             "$ref": "#/components/responses/prometheus.series-200"
+          },
+          "400": {
+            "$ref": "#/components/responses/prometheus.series-400"
+          },
+          "403": {
+            "$ref": "#/components/responses/prometheus.series-403"
+          },
+          "406": {
+            "$ref": "#/components/responses/prometheus.series-406"
+          },
+          "500": {
+            "$ref": "#/components/responses/prometheus.series-500"
           }
         },
         "x-state": "Technical preview",
@@ -48333,12 +48733,11 @@
                 "type": "number"
               },
               "stop_words": {
-                "description": "An array of stop words.\nAny word in this set is ignored.",
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/_types.analysis.StopWords"
-                  }
-                ]
+                "description": "An array of stop words.\nAny word in this set is ignored.\nPredefined stop word lists such as `_english_` aren't expanded.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               },
               "unlike": {
                 "description": "Used in combination with `like` to exclude documents that match a set of terms.",
@@ -48434,62 +48833,6 @@
           "internal",
           "external",
           "external_gte"
-        ]
-      },
-      "_types.analysis.StopWords": {
-        "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts an array of stop words.",
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/_types.analysis.StopWordLanguage"
-          },
-          {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        ]
-      },
-      "_types.analysis.StopWordLanguage": {
-        "type": "string",
-        "enum": [
-          "_arabic_",
-          "_armenian_",
-          "_basque_",
-          "_bengali_",
-          "_brazilian_",
-          "_bulgarian_",
-          "_catalan_",
-          "_cjk_",
-          "_czech_",
-          "_danish_",
-          "_dutch_",
-          "_english_",
-          "_estonian_",
-          "_finnish_",
-          "_french_",
-          "_galician_",
-          "_german_",
-          "_greek_",
-          "_hindi_",
-          "_hungarian_",
-          "_indonesian_",
-          "_irish_",
-          "_italian_",
-          "_latvian_",
-          "_lithuanian_",
-          "_norwegian_",
-          "_persian_",
-          "_portuguese_",
-          "_romanian_",
-          "_russian_",
-          "_serbian_",
-          "_sorani_",
-          "_spanish_",
-          "_swedish_",
-          "_thai_",
-          "_turkish_",
-          "_none_"
         ]
       },
       "_types.query_dsl.MultiMatchQuery": {
@@ -60673,11 +61016,13 @@
             "norwegian": "#/components/schemas/_types.analysis.NorwegianAnalyzer",
             "pattern": "#/components/schemas/_types.analysis.PatternAnalyzer",
             "persian": "#/components/schemas/_types.analysis.PersianAnalyzer",
+            "polish": "#/components/schemas/_types.analysis.PolishAnalyzer",
             "portuguese": "#/components/schemas/_types.analysis.PortugueseAnalyzer",
             "romanian": "#/components/schemas/_types.analysis.RomanianAnalyzer",
             "russian": "#/components/schemas/_types.analysis.RussianAnalyzer",
             "serbian": "#/components/schemas/_types.analysis.SerbianAnalyzer",
             "simple": "#/components/schemas/_types.analysis.SimpleAnalyzer",
+            "smartcn": "#/components/schemas/_types.analysis.SmartcnAnalyzer",
             "snowball": "#/components/schemas/_types.analysis.SnowballAnalyzer",
             "sorani": "#/components/schemas/_types.analysis.SoraniAnalyzer",
             "spanish": "#/components/schemas/_types.analysis.SpanishAnalyzer",
@@ -60721,7 +61066,13 @@
             "$ref": "#/components/schemas/_types.analysis.IcuAnalyzer"
           },
           {
+            "$ref": "#/components/schemas/_types.analysis.PolishAnalyzer"
+          },
+          {
             "$ref": "#/components/schemas/_types.analysis.KuromojiAnalyzer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnAnalyzer"
           },
           {
             "$ref": "#/components/schemas/_types.analysis.SnowballAnalyzer"
@@ -60931,6 +61282,68 @@
         },
         "required": [
           "type"
+        ]
+      },
+      "_types.analysis.StopWords": {
+        "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts a single custom stop word, or an array of stop words that can include predefined lists.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.StopWordLanguage"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "_types.analysis.StopWordLanguage": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "_arabic_",
+              "_armenian_",
+              "_basque_",
+              "_bengali_",
+              "_brazilian_",
+              "_bulgarian_",
+              "_catalan_",
+              "_czech_",
+              "_danish_",
+              "_dutch_",
+              "_english_",
+              "_estonian_",
+              "_finnish_",
+              "_french_",
+              "_galician_",
+              "_german_",
+              "_greek_",
+              "_hindi_",
+              "_hungarian_",
+              "_indonesian_",
+              "_irish_",
+              "_italian_",
+              "_latvian_",
+              "_lithuanian_",
+              "_norwegian_",
+              "_persian_",
+              "_portuguese_",
+              "_romanian_",
+              "_russian_",
+              "_serbian_",
+              "_sorani_",
+              "_spanish_",
+              "_swedish_",
+              "_thai_",
+              "_turkish_",
+              "_none_"
+            ]
+          },
+          {
+            "type": "string"
+          }
         ]
       },
       "_types.analysis.KeywordAnalyzer": {
@@ -61206,6 +61619,21 @@
           "compose"
         ]
       },
+      "_types.analysis.PolishAnalyzer": {
+        "description": "An analyzer for Polish text, provided by the `analysis-stempel` plugin.\nThe analyzer is not configurable.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "polish"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
       "_types.analysis.KuromojiAnalyzer": {
         "type": "object",
         "properties": {
@@ -61236,6 +61664,21 @@
           "normal",
           "search",
           "extended"
+        ]
+      },
+      "_types.analysis.SmartcnAnalyzer": {
+        "description": "An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the `analysis-smartcn` plugin.\nIt uses probabilistic knowledge to find the optimal word segmentation.\nThe analyzer is not configurable.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "smartcn"
+            ]
+          }
+        },
+        "required": [
+          "type"
         ]
       },
       "_types.analysis.SnowballAnalyzer": {
@@ -62647,6 +63090,8 @@
             "persian_normalization": "#/components/schemas/_types.analysis.PersianNormalizationTokenFilter",
             "persian_stem": "#/components/schemas/_types.analysis.PersianStemTokenFilter",
             "phonetic": "#/components/schemas/_types.analysis.PhoneticTokenFilter",
+            "polish_stem": "#/components/schemas/_types.analysis.PolishStemTokenFilter",
+            "polish_stop": "#/components/schemas/_types.analysis.PolishStopTokenFilter",
             "porter_stem": "#/components/schemas/_types.analysis.PorterStemTokenFilter",
             "predicate_token_filter": "#/components/schemas/_types.analysis.PredicateTokenFilter",
             "remove_duplicates": "#/components/schemas/_types.analysis.RemoveDuplicatesTokenFilter",
@@ -62656,6 +63101,8 @@
             "scandinavian_normalization": "#/components/schemas/_types.analysis.ScandinavianNormalizationTokenFilter",
             "serbian_normalization": "#/components/schemas/_types.analysis.SerbianNormalizationTokenFilter",
             "shingle": "#/components/schemas/_types.analysis.ShingleTokenFilter",
+            "smartcn_stop": "#/components/schemas/_types.analysis.SmartcnStopTokenFilter",
+            "smartcn_word": "#/components/schemas/_types.analysis.SmartcnWordTokenFilter",
             "snowball": "#/components/schemas/_types.analysis.SnowballTokenFilter",
             "sorani_normalization": "#/components/schemas/_types.analysis.SoraniNormalizationTokenFilter",
             "stemmer": "#/components/schemas/_types.analysis.StemmerTokenFilter",
@@ -62892,7 +63339,19 @@
             "$ref": "#/components/schemas/_types.analysis.PhoneticTokenFilter"
           },
           {
+            "$ref": "#/components/schemas/_types.analysis.PolishStemTokenFilter"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.PolishStopTokenFilter"
+          },
+          {
             "$ref": "#/components/schemas/_types.analysis.DictionaryDecompounderTokenFilter"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnStopTokenFilter"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnWordTokenFilter"
           }
         ]
       },
@@ -65306,6 +65765,73 @@
           "exact"
         ]
       },
+      "_types.analysis.PolishStemTokenFilter": {
+        "description": "Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin.\nThe token filter is not configurable.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenFilterBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "polish_stem"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.PolishStopTokenFilter": {
+        "description": "Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenFilterBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "polish_stop"
+                ]
+              },
+              "stopwords": {
+                "description": "The stop words to remove.\nThis filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words\nthat can include `_polish_` to add the predefined list to custom stop words.\nDefaults to `_polish_`.",
+                "default": "_polish_",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/_types.analysis.StopWords"
+                  }
+                ]
+              },
+              "stopwords_path": {
+                "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+                "type": "string"
+              },
+              "ignore_case": {
+                "description": "If `true`, stop word matching is case insensitive.",
+                "default": false,
+                "type": "boolean"
+              },
+              "remove_trailing": {
+                "description": "If `true`, the last token of a stream is removed if it's a stop word.",
+                "default": true,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
       "_types.analysis.DictionaryDecompounderTokenFilter": {
         "allOf": [
           {
@@ -65318,6 +65844,73 @@
                 "type": "string",
                 "enum": [
                   "dictionary_decompounder"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.SmartcnStopTokenFilter": {
+        "description": "Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenFilterBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_stop"
+                ]
+              },
+              "stopwords": {
+                "description": "The stop words to remove.\nThis filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words\nthat can include `_smartcn_` to add the predefined list to custom stop words.\nDefaults to `_smartcn_`.",
+                "default": "_smartcn_",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/_types.analysis.StopWords"
+                  }
+                ]
+              },
+              "stopwords_path": {
+                "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+                "type": "string"
+              },
+              "ignore_case": {
+                "description": "If `true`, stop word matching is case insensitive.",
+                "default": false,
+                "type": "boolean"
+              },
+              "remove_trailing": {
+                "description": "If `true`, the last token of a stream is removed if it's a stop word.",
+                "default": true,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.SmartcnWordTokenFilter": {
+        "description": "Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenFilterBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_word"
                 ]
               }
             },
@@ -65415,6 +66008,8 @@
             "pattern": "#/components/schemas/_types.analysis.PatternTokenizer",
             "simple_pattern": "#/components/schemas/_types.analysis.SimplePatternTokenizer",
             "simple_pattern_split": "#/components/schemas/_types.analysis.SimplePatternSplitTokenizer",
+            "smartcn_sentence": "#/components/schemas/_types.analysis.SmartcnSentenceTokenizer",
+            "smartcn_tokenizer": "#/components/schemas/_types.analysis.SmartcnTokenizer",
             "standard": "#/components/schemas/_types.analysis.StandardTokenizer",
             "thai": "#/components/schemas/_types.analysis.ThaiTokenizer",
             "uax_url_email": "#/components/schemas/_types.analysis.UaxEmailUrlTokenizer",
@@ -65475,6 +66070,12 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.NoriTokenizer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnTokenizer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnSentenceTokenizer"
           }
         ]
       },
@@ -66023,6 +66624,50 @@
                 "items": {
                   "type": "string"
                 }
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.SmartcnTokenizer": {
+        "description": "Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin.\nThe tokenizer is not configurable.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenizerBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_tokenizer"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.SmartcnSentenceTokenizer": {
+        "description": "Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility.\nUse `smartcn_tokenizer` instead.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenizerBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_sentence"
+                ]
               }
             },
             "required": [
@@ -90783,6 +91428,44 @@
           "_organisation"
         ]
       },
+      "prometheus._types.ErrorBody": {
+        "description": "The Prometheus error body written by a handler or listener that calls `PrometheusErrorResponse.send`.",
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "The status of the request: `error`.",
+            "type": "string",
+            "enum": [
+              "error"
+            ]
+          },
+          "errorType": {
+            "description": "The Prometheus error type, from the HTTP status: `400` is `bad_data`; `503`, `408`, and `504` are `timeout`; every other status is `execution`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/prometheus._types.ErrorType"
+              }
+            ]
+          },
+          "error": {
+            "description": "The error message.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "errorType",
+          "error"
+        ]
+      },
+      "prometheus._types.ErrorType": {
+        "type": "string",
+        "enum": [
+          "bad_data",
+          "timeout",
+          "execution"
+        ]
+      },
       "prometheus.metadata.MetricMetadata": {
         "type": "object",
         "properties": {
@@ -90871,6 +91554,10 @@
           "value",
           "timestamp"
         ]
+      },
+      "prometheus.remote_write.PrometheusWriteMessage": {
+        "description": "A Prometheus remote write 1.0 `WriteRequest` protobuf message, usually snappy-compressed.",
+        "type": "object"
       },
       "prometheus.status_buildinfo.BuildInfo": {
         "type": "object",
@@ -96653,6 +97340,36 @@
           }
         }
       },
+      "prometheus.label_values-400": {
+        "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.label_values-403": {
+        "description": "\nThe caller is not allowed to run the query.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.label_values-500": {
+        "description": "\nThe query ran, but the response could not be written.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
       "prometheus.labels-200": {
         "description": "",
         "content": {
@@ -96690,6 +97407,46 @@
                 "description": "A successful response from `GET /_prometheus/api/v1/labels`.",
                 "value": "{\n  \"status\": \"success\",\n  \"data\": [\n    \"__name__\",\n    \"instance\",\n    \"job\"\n  ]\n}"
               }
+            }
+          }
+        }
+      },
+      "prometheus.labels-400": {
+        "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.labels-403": {
+        "description": "\nThe caller is not allowed to run the query.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.labels-406": {
+        "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/_types.ErrorResponseBase"
+            }
+          }
+        }
+      },
+      "prometheus.labels-500": {
+        "description": "\nThe query ran, but the response could not be written.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
             }
           }
         }
@@ -96738,6 +97495,36 @@
           }
         }
       },
+      "prometheus.metadata-400": {
+        "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.metadata-403": {
+        "description": "\nThe caller is not allowed to run the query.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.metadata-500": {
+        "description": "\nThe query ran, but the response could not be written.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
       "prometheus.query-200": {
         "description": "",
         "content": {
@@ -96779,6 +97566,56 @@
           }
         }
       },
+      "prometheus.query-400": {
+        "description": "\nThe request or expression is not valid, including a non-positive `timeout`.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.query-403": {
+        "description": "\nThe caller is not allowed to run the query.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.query-406": {
+        "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/_types.ErrorResponseBase"
+            }
+          }
+        }
+      },
+      "prometheus.query-500": {
+        "description": "\nThe query ran, but the response could not be written.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.query-503": {
+        "description": "\nThe query timed out.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
       "prometheus.query_exemplars-200": {
         "description": "",
         "content": {
@@ -96809,6 +97646,56 @@
                 "description": "A successful response from `GET /_prometheus/api/v1/query_exemplars`.",
                 "value": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"seriesLabels\": {\n        \"__name__\": \"http_request_duration_seconds_bucket\",\n        \"job\": \"api\",\n        \"le\": \"0.5\"\n      },\n      \"exemplars\": [\n        {\n          \"labels\": {\n            \"trace_id\": \"4bf92f3577b34da6a3ce929d0e0e4736\"\n          },\n          \"value\": \"0.42\",\n          \"timestamp\": 1783634412.5\n        }\n      ]\n    }\n  ]\n}"
               }
+            }
+          }
+        }
+      },
+      "prometheus.query_exemplars-400": {
+        "description": "\nThe request or expression is not valid, including a non-positive `timeout`.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.query_exemplars-403": {
+        "description": "\nThe caller is not allowed to run the query.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.query_exemplars-406": {
+        "description": "\nForm-encoded POST is not accepted when security is disabled, HTTP TLS is not enabled on Elasticsearch, or the caller is anonymous.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/_types.ErrorResponseBase"
+            }
+          }
+        }
+      },
+      "prometheus.query_exemplars-500": {
+        "description": "\nThe query ran, but the response could not be written.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.query_exemplars-503": {
+        "description": "\nThe query timed out.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
             }
           }
         }
@@ -96854,6 +97741,62 @@
           }
         }
       },
+      "prometheus.query_range-400": {
+        "description": "\nThe request or expression is not valid, including a non-positive `timeout`.\nA range whose `(end - start) / step` is greater than 11,000 points per series also returns this status.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.query_range-403": {
+        "description": "\nThe caller is not allowed to run the query.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.query_range-406": {
+        "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/_types.ErrorResponseBase"
+            }
+          }
+        }
+      },
+      "prometheus.query_range-500": {
+        "description": "\nThe query ran, but the response could not be written.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.query_range-503": {
+        "description": "\nThe query timed out.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.remote_write-200": {
+        "description": "",
+        "content": {
+          "application/json": {}
+        }
+      },
       "prometheus.series-200": {
         "description": "",
         "content": {
@@ -96894,6 +97837,46 @@
                 "description": "A successful response from `GET /_prometheus/api/v1/series`.",
                 "value": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"__name__\": \"up\",\n      \"job\": \"prometheus\",\n      \"instance\": \"localhost:9090\"\n    }\n  ]\n}"
               }
+            }
+          }
+        }
+      },
+      "prometheus.series-400": {
+        "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters, such as a missing `match[]`, is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.series-403": {
+        "description": "\nThe caller is not allowed to run the query.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
+            }
+          }
+        }
+      },
+      "prometheus.series-406": {
+        "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/_types.ErrorResponseBase"
+            }
+          }
+        }
+      },
+      "prometheus.series-500": {
+        "description": "\nThe query ran, but the response could not be written.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus._types.ErrorBody"
             }
           }
         }
@@ -102656,7 +103639,7 @@
       "prometheus.label_values-index": {
         "in": "path",
         "name": "index",
-        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
         "required": true,
         "deprecated": false,
         "schema": {
@@ -102700,9 +103683,10 @@
       "prometheus.label_values-limit": {
         "in": "query",
         "name": "limit",
-        "description": "The maximum number of label values to return. `0` means no limit from the request.",
+        "description": "The maximum number of label values to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
         "deprecated": false,
         "schema": {
+          "default": 0.0,
           "type": "number"
         },
         "style": "form"
@@ -102710,7 +103694,7 @@
       "prometheus.labels-index": {
         "in": "path",
         "name": "index",
-        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
         "required": true,
         "deprecated": false,
         "schema": {
@@ -102754,9 +103738,10 @@
       "prometheus.labels-limit": {
         "in": "query",
         "name": "limit",
-        "description": "The maximum number of label names to return. `0` means no limit from the request.",
+        "description": "The maximum number of label names to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
         "deprecated": false,
         "schema": {
+          "default": 0.0,
           "type": "number"
         },
         "style": "form"
@@ -102764,7 +103749,7 @@
       "prometheus.metadata-index": {
         "in": "path",
         "name": "index",
-        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
         "required": true,
         "deprecated": false,
         "schema": {
@@ -102785,9 +103770,10 @@
       "prometheus.metadata-limit": {
         "in": "query",
         "name": "limit",
-        "description": "The maximum number of distinct metrics to return. `0` means no limit from the request.",
+        "description": "The maximum number of distinct metrics to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
         "deprecated": false,
         "schema": {
+          "default": 0.0,
           "type": "number"
         },
         "style": "form"
@@ -102795,9 +103781,10 @@
       "prometheus.metadata-limit_per_metric": {
         "in": "query",
         "name": "limit_per_metric",
-        "description": "The maximum number of metadata entries to return for each metric. `0` means no limit from the request.",
+        "description": "The maximum number of metadata entries to return for each metric.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
         "deprecated": false,
         "schema": {
+          "default": 0.0,
           "type": "number"
         },
         "style": "form"
@@ -102805,7 +103792,7 @@
       "prometheus.query-index": {
         "in": "path",
         "name": "index",
-        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
         "required": true,
         "deprecated": false,
         "schema": {
@@ -102837,9 +103824,10 @@
       "prometheus.query-limit": {
         "in": "query",
         "name": "limit",
-        "description": "The maximum number of series to return. `0` means no limit from the request.",
+        "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.",
         "deprecated": false,
         "schema": {
+          "default": 0.0,
           "type": "number"
         },
         "style": "form"
@@ -102847,9 +103835,10 @@
       "prometheus.query-timeout": {
         "in": "query",
         "name": "timeout",
-        "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive and is capped by the `xpack.prometheus.query.timeout` cluster setting.",
+        "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.",
         "deprecated": false,
         "schema": {
+          "default": "2m",
           "type": "string"
         },
         "style": "form"
@@ -102857,7 +103846,7 @@
       "prometheus.query_exemplars-index": {
         "in": "path",
         "name": "index",
-        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
         "required": true,
         "deprecated": false,
         "schema": {
@@ -102901,9 +103890,10 @@
       "prometheus.query_exemplars-timeout": {
         "in": "query",
         "name": "timeout",
-        "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive and is capped by the `xpack.prometheus.query.timeout` cluster setting.",
+        "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.",
         "deprecated": false,
         "schema": {
+          "default": "2m",
           "type": "string"
         },
         "style": "form"
@@ -102911,7 +103901,7 @@
       "prometheus.query_range-index": {
         "in": "path",
         "name": "index",
-        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
         "required": true,
         "deprecated": false,
         "schema": {
@@ -102955,7 +103945,7 @@
       "prometheus.query_range-step": {
         "in": "query",
         "name": "step",
-        "description": "The resolution between samples, as a number of seconds or a duration such as `30s` or `1h30m`.",
+        "description": "The resolution between samples, as a number of seconds or a duration such as `30s` or `1h30m`.\nIf `(end - start) / step` is greater than 11,000, or the division overflows, the response is `400` with `errorType` `bad_data`.",
         "required": true,
         "deprecated": false,
         "schema": {
@@ -102966,9 +103956,10 @@
       "prometheus.query_range-limit": {
         "in": "query",
         "name": "limit",
-        "description": "The maximum number of series to return. `0` means no limit from the request.",
+        "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.",
         "deprecated": false,
         "schema": {
+          "default": 0.0,
           "type": "number"
         },
         "style": "form"
@@ -102976,17 +103967,42 @@
       "prometheus.query_range-timeout": {
         "in": "query",
         "name": "timeout",
-        "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive and is capped by the `xpack.prometheus.query.timeout` cluster setting.",
+        "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.",
         "deprecated": false,
         "schema": {
+          "default": "2m",
           "type": "string"
         },
         "style": "form"
       },
+      "prometheus.remote_write-dataset": {
+        "in": "path",
+        "name": "dataset",
+        "description": "The data stream dataset. The value is sanitized rather than rejected.",
+        "required": true,
+        "deprecated": false,
+        "schema": {
+          "default": "generic",
+          "type": "string"
+        },
+        "style": "simple"
+      },
+      "prometheus.remote_write-namespace": {
+        "in": "path",
+        "name": "namespace",
+        "description": "The data stream namespace. The value is sanitized rather than rejected.",
+        "required": true,
+        "deprecated": false,
+        "schema": {
+          "default": "default",
+          "type": "string"
+        },
+        "style": "simple"
+      },
       "prometheus.series-index": {
         "in": "path",
         "name": "index",
-        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+        "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
         "required": true,
         "deprecated": false,
         "schema": {
@@ -103031,9 +104047,10 @@
       "prometheus.series-limit": {
         "in": "query",
         "name": "limit",
-        "description": "The maximum number of series to return. `0` means no limit from the request.",
+        "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
         "deprecated": false,
         "schema": {
+          "default": 0.0,
           "type": "number"
         },
         "style": "form"
@@ -106190,6 +107207,16 @@
             }
           }
         }
+      },
+      "prometheus.remote_write": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/prometheus.remote_write.PrometheusWriteMessage"
+            }
+          }
+        },
+        "required": true
       },
       "put_script": {
         "content": {
