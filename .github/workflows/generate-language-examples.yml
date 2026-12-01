@@ -76,3 +76,4 @@ jobs:
           add-paths: |
             specification/**/examples/request/**
             docs/examples/languageExamples.json
+            docs/examples/unsupportedEndpoints.json
