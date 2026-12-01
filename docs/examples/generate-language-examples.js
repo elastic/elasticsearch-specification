@@ -47,8 +47,9 @@ let languageExamples = {};
 // request-converter and docs-builder). The coverage report marks them not applicable.
 const UNSUPPORTED_JSON = 'docs/examples/unsupportedEndpoints.json';
 const SLUGS = { 'C#': 'csharp' };
-// shortcut: older .NET bundles only say so in the message (checkOnly is also false for some
-// malformed examples); drop this once the installed request-converter raises UnsupportedEndpointError.
+// shortcut: request-converter 9.6.3 raises UnsupportedEndpointError only when the .NET bundle sends
+// the code (elastic/elasticsearch-net#9029); older bundles only say so in the message, and checkOnly
+// is also false for some malformed examples. Drop this once a bundle with the code is published.
 const NOT_IN_CLIENT = /does not yet support the '([^']+)' endpoint/;
 // java-request-converter exits with this status when the Java client has no method for the endpoint.
 const JAVA_UNSUPPORTED_ENDPOINT = 2;
