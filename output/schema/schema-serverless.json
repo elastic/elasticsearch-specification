@@ -12003,8 +12003,8 @@
       "description": "Get Prometheus label values.\n\nGet the sorted deduplicated values of one label on the matching time series.\nLabel names can use the OpenMetrics `U__` encoding for characters that are not valid in Prometheus label names.\nAn unknown label returns an empty list.\nThe endpoint mirrors the Prometheus `/api/v1/label/{name}/values` endpoint.",
       "docId": "prometheus-label-values",
       "docTag": "prometheus",
-      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
-      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
+      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-label-values",
+      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-prometheus-label-values",
       "name": "prometheus.label_values",
       "privileges": {
         "index": [
@@ -12050,11 +12050,11 @@
           "visibility": "public"
         }
       },
-      "description": "Get Prometheus label names.\n\nGet the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.",
+      "description": "Get Prometheus label names.\n\nGet the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "docId": "prometheus-labels",
       "docTag": "prometheus",
-      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
-      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
+      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-labels",
+      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-prometheus-labels",
       "name": "prometheus.labels",
       "privileges": {
         "index": [
@@ -12105,8 +12105,8 @@
       "description": "Get Prometheus metric metadata.\n\nGet the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.\nThe `help` field is always an empty string.\nThe endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.",
       "docId": "prometheus-metadata",
       "docTag": "prometheus",
-      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
-      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
+      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-metadata",
+      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-prometheus-metadata",
       "name": "prometheus.metadata",
       "privileges": {
         "index": [
@@ -12152,11 +12152,11 @@
           "visibility": "public"
         }
       },
-      "description": "Run a PromQL instant query.\n\nEvaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\nPOST requests carry the parameters as an `application/x-www-form-urlencoded` body and are accepted only on authenticated TLS connections.",
+      "description": "Run a PromQL instant query.\n\nEvaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "docId": "prometheus-query",
       "docTag": "prometheus",
-      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
-      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
+      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query",
+      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-prometheus-query",
       "name": "prometheus.query",
       "privileges": {
         "index": [
@@ -12204,11 +12204,11 @@
           "visibility": "public"
         }
       },
-      "description": "Query Prometheus exemplars.\n\nGet the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.",
+      "description": "Query Prometheus exemplars.\n\nGet the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "docId": "prometheus-query-exemplars",
       "docTag": "prometheus",
       "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
-      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
+      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-prometheus-query-exemplars",
       "name": "prometheus.query_exemplars",
       "privileges": {
         "index": [
@@ -12256,11 +12256,11 @@
           "visibility": "public"
         }
       },
-      "description": "Run a PromQL range query.\n\nEvaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.",
+      "description": "Run a PromQL range query.\n\nEvaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "docId": "prometheus-query-range",
       "docTag": "prometheus",
-      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
-      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
+      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query-range",
+      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-prometheus-query-range",
       "name": "prometheus.query_range",
       "privileges": {
         "index": [
@@ -12308,11 +12308,71 @@
           "visibility": "public"
         }
       },
-      "description": "Find Prometheus series.\n\nGet the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.",
+      "description": "Ingest Prometheus remote write data.\n\nIndex Prometheus time series into metrics data streams.\nThe request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).\nA message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.\nSamples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.\nIn 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.\nThe `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.",
+      "docId": "prometheus-remote-write",
+      "docTag": "prometheus",
+      "docUrl": "https://www.elastic.co/docs/api/elasticsearch/operation/operation-prometheus-remote-write",
+      "docUrlServerless": "https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-prometheus-remote-write",
+      "name": "prometheus.remote_write",
+      "privileges": {
+        "index": [
+          "create_doc",
+          "auto_configure"
+        ]
+      },
+      "request": {
+        "name": "Request",
+        "namespace": "prometheus.remote_write"
+      },
+      "requestBodyRequired": true,
+      "requestMediaType": [
+        "application/x-protobuf"
+      ],
+      "response": {
+        "name": "Response",
+        "namespace": "prometheus.remote_write"
+      },
+      "responseMediaType": [
+        "text/plain"
+      ],
+      "urls": [
+        {
+          "methods": [
+            "POST"
+          ],
+          "path": "/_prometheus/api/v1/write"
+        },
+        {
+          "methods": [
+            "POST"
+          ],
+          "path": "/_prometheus/metrics/{dataset}/api/v1/write"
+        },
+        {
+          "methods": [
+            "POST"
+          ],
+          "path": "/_prometheus/metrics/{dataset}/{namespace}/api/v1/write"
+        }
+      ]
+    },
+    {
+      "availability": {
+        "serverless": {
+          "stability": "tech_preview",
+          "visibility": "public"
+        },
+        "stack": {
+          "since": "9.4.0",
+          "stability": "tech_preview",
+          "visibility": "public"
+        }
+      },
+      "description": "Find Prometheus series.\n\nGet the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "docId": "prometheus-series",
       "docTag": "prometheus",
-      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
-      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
+      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-series",
+      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-prometheus-series",
       "name": "prometheus.series",
       "privileges": {
         "index": [
@@ -12363,8 +12423,8 @@
       "description": "Get Prometheus build information.\n\nGet Elasticsearch build information in the format of the Prometheus `/api/v1/status/buildinfo` endpoint.\nPrometheus-compatible clients, such as Grafana, call this endpoint to identify the backend and the features it supports.",
       "docId": "prometheus-status-buildinfo",
       "docTag": "prometheus",
-      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
-      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch#TODO",
+      "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-status-buildinfo",
+      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-prometheus-status-buildinfo",
       "name": "prometheus.status_buildinfo",
       "request": {
         "name": "Request",
@@ -64026,7 +64086,7 @@
           }
         },
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64080,9 +64140,10 @@
           }
         },
         {
-          "description": "The maximum number of label values to return. `0` means no limit from the request.",
+          "description": "The maximum number of label values to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64092,7 +64153,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/label_values/PrometheusLabelValuesRequest.ts#L24-L83"
+      "specLocation": "prometheus/label_values/PrometheusLabelValuesRequest.ts#L24-L87"
     },
     {
       "body": {
@@ -64149,12 +64210,62 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": [\n    \"api\",\n    \"prometheus\"\n  ]\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.label_values"
       },
-      "specLocation": "prometheus/label_values/PrometheusLabelValuesResponse.ts#L20-L35"
+      "specLocation": "prometheus/label_values/PrometheusLabelValuesResponse.ts#L22-L61"
     },
     {
       "attachedBehaviors": [
@@ -64163,7 +64274,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Get Prometheus label names.\n\nGet the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.",
+      "description": "Get Prometheus label names.\n\nGet the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "examples": {
         "PrometheusLabelsRequestExample1": {
           "description": "Get the label names of the series that match `up`.",
@@ -64184,7 +64295,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64238,9 +64349,10 @@
           }
         },
         {
-          "description": "The maximum number of label names to return. `0` means no limit from the request.",
+          "description": "The maximum number of label names to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64250,7 +64362,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/labels/PrometheusLabelsRequest.ts#L24-L77"
+      "specLocation": "prometheus/labels/PrometheusLabelsRequest.ts#L24-L86"
     },
     {
       "body": {
@@ -64307,12 +64419,78 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": [\n    \"__name__\",\n    \"instance\",\n    \"job\"\n  ]\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorResponseBase",
+                "namespace": "_types"
+              }
+            }
+          },
+          "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+          "statusCodes": [
+            406
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.labels"
       },
-      "specLocation": "prometheus/labels/PrometheusLabelsResponse.ts#L20-L35"
+      "specLocation": "prometheus/labels/PrometheusLabelsResponse.ts#L23-L70"
     },
     {
       "attachedBehaviors": [
@@ -64342,7 +64520,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64368,9 +64546,10 @@
           }
         },
         {
-          "description": "The maximum number of distinct metrics to return. `0` means no limit from the request.",
+          "description": "The maximum number of distinct metrics to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64380,9 +64559,10 @@
           }
         },
         {
-          "description": "The maximum number of metadata entries to return for each metric. `0` means no limit from the request.",
+          "description": "The maximum number of metadata entries to return for each metric.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
           "name": "limit_per_metric",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64392,7 +64572,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/metadata/PrometheusMetadataRequest.ts#L24-L71"
+      "specLocation": "prometheus/metadata/PrometheusMetadataRequest.ts#L24-L78"
     },
     {
       "body": {
@@ -64460,12 +64640,62 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"http_requests_total\": [\n      {\n        \"type\": \"counter\",\n        \"help\": \"\",\n        \"unit\": \"\"\n      }\n    ]\n  }\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.metadata"
       },
-      "specLocation": "prometheus/metadata/PrometheusMetadataResponse.ts#L23-L38"
+      "specLocation": "prometheus/metadata/PrometheusMetadataResponse.ts#L24-L63"
     },
     {
       "attachedBehaviors": [
@@ -64474,7 +64704,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Run a PromQL instant query.\n\nEvaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\nPOST requests carry the parameters as an `application/x-www-form-urlencoded` body and are accepted only on authenticated TLS connections.",
+      "description": "Run a PromQL instant query.\n\nEvaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "examples": {
         "PrometheusQueryRequestExample1": {
           "description": "Evaluate `up` at one instant.",
@@ -64495,7 +64725,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64533,9 +64763,10 @@
           }
         },
         {
-          "description": "The maximum number of series to return. `0` means no limit from the request.",
+          "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64545,9 +64776,10 @@
           }
         },
         {
-          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive and is capped by the `xpack.prometheus.query.timeout` cluster setting.",
+          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.",
           "name": "timeout",
           "required": false,
+          "serverDefault": "2m",
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64557,7 +64789,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/query/PrometheusQueryRequest.ts#L24-L77"
+      "specLocation": "prometheus/query/PrometheusQueryRequest.ts#L24-L90"
     },
     {
       "body": {
@@ -64610,12 +64842,94 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"vector\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"__name__\": \"up\",\n          \"job\": \"prometheus\",\n          \"instance\": \"localhost:9090\"\n        },\n        \"value\": [\n          1783635000,\n          \"1\"\n        ]\n      }\n    ]\n  }\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request or expression is not valid, including a non-positive `timeout`.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorResponseBase",
+                "namespace": "_types"
+              }
+            }
+          },
+          "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+          "statusCodes": [
+            406
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query timed out.",
+          "statusCodes": [
+            503
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.query"
       },
-      "specLocation": "prometheus/query/PrometheusQueryResponse.ts#L22-L34"
+      "specLocation": "prometheus/query/PrometheusQueryResponse.ts#L24-L75"
     },
     {
       "attachedBehaviors": [
@@ -64624,7 +64938,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Query Prometheus exemplars.\n\nGet the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.",
+      "description": "Query Prometheus exemplars.\n\nGet the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "examples": {
         "PrometheusQueryExemplarsRequestExample1": {
           "description": "Get the exemplars of `http_request_duration_seconds_bucket`.",
@@ -64645,7 +64959,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64695,9 +65009,10 @@
           }
         },
         {
-          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive and is capped by the `xpack.prometheus.query.timeout` cluster setting.",
+          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.",
           "name": "timeout",
           "required": false,
+          "serverDefault": "2m",
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64707,7 +65022,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/query_exemplars/PrometheusQueryExemplarsRequest.ts#L23-L74"
+      "specLocation": "prometheus/query_exemplars/PrometheusQueryExemplarsRequest.ts#L23-L85"
     },
     {
       "body": {
@@ -64749,12 +65064,94 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"seriesLabels\": {\n        \"__name__\": \"http_request_duration_seconds_bucket\",\n        \"job\": \"api\",\n        \"le\": \"0.5\"\n      },\n      \"exemplars\": [\n        {\n          \"labels\": {\n            \"trace_id\": \"4bf92f3577b34da6a3ce929d0e0e4736\"\n          },\n          \"value\": \"0.42\",\n          \"timestamp\": 1783634412.5\n        }\n      ]\n    }\n  ]\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request or expression is not valid, including a non-positive `timeout`.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorResponseBase",
+                "namespace": "_types"
+              }
+            }
+          },
+          "description": "\nForm-encoded POST is not accepted when security is disabled, HTTP TLS is not enabled on Elasticsearch, or the caller is anonymous.",
+          "statusCodes": [
+            406
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query timed out.",
+          "statusCodes": [
+            503
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.query_exemplars"
       },
-      "specLocation": "prometheus/query_exemplars/PrometheusQueryExemplarsResponse.ts#L22-L33"
+      "specLocation": "prometheus/query_exemplars/PrometheusQueryExemplarsResponse.ts#L24-L73"
     },
     {
       "attachedBehaviors": [
@@ -64763,7 +65160,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Run a PromQL range query.\n\nEvaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.",
+      "description": "Run a PromQL range query.\n\nEvaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "examples": {
         "PrometheusQueryRangeRequestExample1": {
           "description": "Evaluate `rate(http_requests_total[5m])` every 15 seconds over one minute.",
@@ -64784,7 +65181,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -64834,7 +65231,7 @@
           }
         },
         {
-          "description": "The resolution between samples, as a number of seconds or a duration such as `30s` or `1h30m`.",
+          "description": "The resolution between samples, as a number of seconds or a duration such as `30s` or `1h30m`.\nIf `(end - start) / step` is greater than 11,000, or the division overflows, the response is `400` with `errorType` `bad_data`.",
           "name": "step",
           "required": true,
           "type": {
@@ -64846,9 +65243,10 @@
           }
         },
         {
-          "description": "The maximum number of series to return. `0` means no limit from the request.",
+          "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64858,9 +65256,10 @@
           }
         },
         {
-          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive and is capped by the `xpack.prometheus.query.timeout` cluster setting.",
+          "description": "The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.",
           "name": "timeout",
           "required": false,
+          "serverDefault": "2m",
           "type": {
             "kind": "instance_of",
             "type": {
@@ -64870,7 +65269,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/query_range/PrometheusQueryRangeRequest.ts#L24-L83"
+      "specLocation": "prometheus/query_range/PrometheusQueryRangeRequest.ts#L24-L98"
     },
     {
       "body": {
@@ -64923,12 +65322,163 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"matrix\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"job\": \"api\",\n          \"instance\": \"api-1:8080\"\n        },\n        \"values\": [\n          [\n            1783634400,\n            \"0.5\"\n          ],\n          [\n            1783634415,\n            \"0.52\"\n          ],\n          [\n            1783634430,\n            \"0.51\"\n          ]\n        ]\n      }\n    ]\n  }\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request or expression is not valid, including a non-positive `timeout`.\nA range whose `(end - start) / step` is greater than 11,000 points per series also returns this status.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorResponseBase",
+                "namespace": "_types"
+              }
+            }
+          },
+          "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+          "statusCodes": [
+            406
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query timed out.",
+          "statusCodes": [
+            503
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.query_range"
       },
-      "specLocation": "prometheus/query_range/PrometheusQueryRangeResponse.ts#L22-L34"
+      "specLocation": "prometheus/query_range/PrometheusQueryRangeResponse.ts#L24-L76"
+    },
+    {
+      "attachedBehaviors": [
+        "CommonQueryParameters"
+      ],
+      "body": {
+        "codegenName": "write_message",
+        "kind": "value",
+        "value": {
+          "kind": "instance_of",
+          "type": {
+            "name": "PrometheusWriteMessage",
+            "namespace": "prometheus.remote_write"
+          }
+        }
+      },
+      "description": "Ingest Prometheus remote write data.\n\nIndex Prometheus time series into metrics data streams.\nThe request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).\nA message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.\nSamples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.\nIn 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.\nThe `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.",
+      "inherits": {
+        "type": {
+          "name": "RequestBase",
+          "namespace": "_types"
+        }
+      },
+      "kind": "request",
+      "name": {
+        "name": "Request",
+        "namespace": "prometheus.remote_write"
+      },
+      "path": [
+        {
+          "description": "The data stream dataset. The value is sanitized rather than rejected.",
+          "name": "dataset",
+          "required": false,
+          "serverDefault": "generic",
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "string",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
+          "description": "The data stream namespace. The value is sanitized rather than rejected.",
+          "name": "namespace",
+          "required": false,
+          "serverDefault": "default",
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "string",
+              "namespace": "_builtins"
+            }
+          }
+        }
+      ],
+      "query": [],
+      "specLocation": "prometheus/remote_write/PrometheusRemoteWriteRequest.ts#L24-L74"
+    },
+    {
+      "body": {
+        "kind": "no_body"
+      },
+      "kind": "response",
+      "name": {
+        "name": "Response",
+        "namespace": "prometheus.remote_write"
+      },
+      "specLocation": "prometheus/remote_write/PrometheusRemoteWriteResponse.ts#L22-L30"
     },
     {
       "attachedBehaviors": [
@@ -64937,7 +65487,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Find Prometheus series.\n\nGet the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.",
+      "description": "Find Prometheus series.\n\nGet the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
       "examples": {
         "PrometheusSeriesRequestExample1": {
           "description": "Find the series that match `up`.",
@@ -64958,7 +65508,7 @@
       },
       "path": [
         {
-          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.",
+          "description": "An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.",
           "name": "index",
           "required": false,
           "type": {
@@ -65012,9 +65562,10 @@
           }
         },
         {
-          "description": "The maximum number of series to return. `0` means no limit from the request.",
+          "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
           "name": "limit",
           "required": false,
+          "serverDefault": 0,
           "type": {
             "kind": "instance_of",
             "type": {
@@ -65024,7 +65575,7 @@
           }
         }
       ],
-      "specLocation": "prometheus/series/PrometheusSeriesRequest.ts#L24-L77"
+      "specLocation": "prometheus/series/PrometheusSeriesRequest.ts#L24-L86"
     },
     {
       "body": {
@@ -65092,12 +65643,78 @@
           "value": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"__name__\": \"up\",\n      \"job\": \"prometheus\",\n      \"instance\": \"localhost:9090\"\n    }\n  ]\n}"
         }
       },
+      "exceptions": [
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe request is not valid after the handler has started.\nA failure while reading parameters, such as a missing `match[]`, is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.",
+          "statusCodes": [
+            400
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe caller is not allowed to run the query.",
+          "statusCodes": [
+            403
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorResponseBase",
+                "namespace": "_types"
+              }
+            }
+          },
+          "description": "\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.",
+          "statusCodes": [
+            406
+          ]
+        },
+        {
+          "body": {
+            "kind": "value",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "ErrorBody",
+                "namespace": "prometheus._types"
+              }
+            }
+          },
+          "description": "\nThe query ran, but the response could not be written.",
+          "statusCodes": [
+            500
+          ]
+        }
+      ],
       "kind": "response",
       "name": {
         "name": "Response",
         "namespace": "prometheus.series"
       },
-      "specLocation": "prometheus/series/PrometheusSeriesResponse.ts#L22-L37"
+      "specLocation": "prometheus/series/PrometheusSeriesResponse.ts#L24-L71"
     },
     {
       "attachedBehaviors": [
@@ -83571,7 +84188,7 @@
         "name": "SearchType",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L301-L306"
+      "specLocation": "_types/common.ts#L302-L307"
     },
     {
       "kind": "interface",
@@ -87745,7 +88362,7 @@
         "name": "DistanceFeatureQuery",
         "namespace": "_types.query_dsl"
       },
-      "specLocation": "_types/query_dsl/specialized.ts#L75-L84",
+      "specLocation": "_types/query_dsl/specialized.ts#L74-L83",
       "type": {
         "items": [
           {
@@ -87801,7 +88418,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L60-L63"
+      "specLocation": "_types/query_dsl/specialized.ts#L59-L62"
     },
     {
       "generics": [
@@ -87863,7 +88480,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L38-L58"
+      "specLocation": "_types/query_dsl/specialized.ts#L37-L57"
     },
     {
       "inherits": {
@@ -87894,7 +88511,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L65-L68"
+      "specLocation": "_types/query_dsl/specialized.ts#L64-L67"
     },
     {
       "inherits": {
@@ -87925,7 +88542,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L70-L73"
+      "specLocation": "_types/query_dsl/specialized.ts#L69-L72"
     },
     {
       "extDocId": "query-dsl-exists-query",
@@ -94032,14 +94649,17 @@
           }
         },
         {
-          "description": "An array of stop words.\nAny word in this set is ignored.",
+          "description": "An array of stop words.\nAny word in this set is ignored.\nPredefined stop word lists such as `_english_` aren't expanded.",
           "name": "stop_words",
           "required": false,
           "type": {
-            "kind": "instance_of",
-            "type": {
-              "name": "StopWords",
-              "namespace": "_types.analysis"
+            "kind": "array_of",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
             }
           }
         },
@@ -94071,7 +94691,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L86-L166"
+      "specLocation": "_types/query_dsl/specialized.ts#L85-L166"
     },
     {
       "codegenNames": [
@@ -94241,158 +94861,6 @@
         "namespace": "_types"
       },
       "specLocation": "_types/common.ts#L109-L124"
-    },
-    {
-      "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts an array of stop words.",
-      "kind": "type_alias",
-      "name": {
-        "name": "StopWords",
-        "namespace": "_types.analysis"
-      },
-      "specLocation": "_types/analysis/StopWords.ts#L60-L67",
-      "type": {
-        "items": [
-          {
-            "kind": "instance_of",
-            "type": {
-              "name": "StopWordLanguage",
-              "namespace": "_types.analysis"
-            }
-          },
-          {
-            "kind": "array_of",
-            "value": {
-              "kind": "instance_of",
-              "type": {
-                "name": "string",
-                "namespace": "_builtins"
-              }
-            }
-          }
-        ],
-        "kind": "union_of"
-      }
-    },
-    {
-      "kind": "enum",
-      "members": [
-        {
-          "name": "_arabic_"
-        },
-        {
-          "name": "_armenian_"
-        },
-        {
-          "name": "_basque_"
-        },
-        {
-          "name": "_bengali_"
-        },
-        {
-          "name": "_brazilian_"
-        },
-        {
-          "name": "_bulgarian_"
-        },
-        {
-          "name": "_catalan_"
-        },
-        {
-          "name": "_cjk_"
-        },
-        {
-          "name": "_czech_"
-        },
-        {
-          "name": "_danish_"
-        },
-        {
-          "name": "_dutch_"
-        },
-        {
-          "name": "_english_"
-        },
-        {
-          "name": "_estonian_"
-        },
-        {
-          "name": "_finnish_"
-        },
-        {
-          "name": "_french_"
-        },
-        {
-          "name": "_galician_"
-        },
-        {
-          "name": "_german_"
-        },
-        {
-          "name": "_greek_"
-        },
-        {
-          "name": "_hindi_"
-        },
-        {
-          "name": "_hungarian_"
-        },
-        {
-          "name": "_indonesian_"
-        },
-        {
-          "name": "_irish_"
-        },
-        {
-          "name": "_italian_"
-        },
-        {
-          "name": "_latvian_"
-        },
-        {
-          "name": "_lithuanian_"
-        },
-        {
-          "name": "_norwegian_"
-        },
-        {
-          "name": "_persian_"
-        },
-        {
-          "name": "_portuguese_"
-        },
-        {
-          "name": "_romanian_"
-        },
-        {
-          "name": "_russian_"
-        },
-        {
-          "name": "_serbian_"
-        },
-        {
-          "name": "_sorani_"
-        },
-        {
-          "name": "_spanish_"
-        },
-        {
-          "name": "_swedish_"
-        },
-        {
-          "name": "_thai_"
-        },
-        {
-          "name": "_turkish_"
-        },
-        {
-          "name": "_none_"
-        }
-      ],
-      "name": {
-        "name": "StopWordLanguage",
-        "namespace": "_types.analysis"
-      },
-      "specLocation": "_types/analysis/StopWords.ts#L20-L58"
     },
     {
       "extDocId": "query-dsl-multi-match-query",
@@ -108318,7 +108786,7 @@
         "name": "SuggestMode",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L308-L321"
+      "specLocation": "_types/common.ts#L309-L322"
     },
     {
       "kind": "interface",
@@ -119520,7 +119988,7 @@
         "name": "ClusterInfoTarget",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L424-L430"
+      "specLocation": "_types/common.ts#L425-L431"
     },
     {
       "kind": "type_alias",
@@ -119528,7 +119996,7 @@
         "name": "ClusterInfoTargets",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L432-L432",
+      "specLocation": "_types/common.ts#L433-L433",
       "type": {
         "items": [
           {
@@ -119648,7 +120116,7 @@
         "name": "CommonStatsFlag",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L434-L488"
+      "specLocation": "_types/common.ts#L435-L489"
     },
     {
       "kind": "type_alias",
@@ -119656,7 +120124,7 @@
         "name": "CommonStatsFlags",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L490-L490",
+      "specLocation": "_types/common.ts#L491-L491",
       "type": {
         "items": [
           {
@@ -119991,7 +120459,7 @@
         "name": "Level",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L269-L273"
+      "specLocation": "_types/common.ts#L270-L274"
     },
     {
       "kind": "enum",
@@ -120208,7 +120676,7 @@
         "name": "NodeStatsLevel",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L275-L279"
+      "specLocation": "_types/common.ts#L276-L280"
     },
     {
       "kind": "enum",
@@ -120251,7 +120719,7 @@
         "name": "OpType",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L281-L290"
+      "specLocation": "_types/common.ts#L282-L291"
     },
     {
       "kind": "type_alias",
@@ -120343,7 +120811,7 @@
         "name": "Refresh",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L292-L299"
+      "specLocation": "_types/common.ts#L293-L300"
     },
     {
       "kind": "enum",
@@ -120545,7 +121013,7 @@
         "name": "Slices",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L407-L412",
+      "specLocation": "_types/common.ts#L408-L413",
       "type": {
         "items": [
           {
@@ -120578,7 +121046,7 @@
         "name": "SlicesCalculation",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L414-L422"
+      "specLocation": "_types/common.ts#L415-L423"
     },
     {
       "kind": "type_alias",
@@ -120626,7 +121094,7 @@
         "name": "ThreadSortOrder",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L336-L341"
+      "specLocation": "_types/common.ts#L337-L342"
     },
     {
       "kind": "enum",
@@ -120656,7 +121124,7 @@
         "name": "ThreadType",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L323-L334"
+      "specLocation": "_types/common.ts#L324-L335"
     },
     {
       "description": "Time of day, expressed as HH:MM:SS",
@@ -120850,7 +121318,7 @@
         "name": "WaitForActiveShardOptions",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L343-L347"
+      "specLocation": "_types/common.ts#L344-L348"
     },
     {
       "codegenNames": [
@@ -120909,7 +121377,7 @@
         "name": "WaitForEvents",
         "namespace": "_types"
       },
-      "specLocation": "_types/common.ts#L349-L356"
+      "specLocation": "_types/common.ts#L350-L357"
     },
     {
       "kind": "type_alias",
@@ -120962,7 +121430,7 @@
         "name": "Analyzer",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/analyzers.ts#L427-L480",
+      "specLocation": "_types/analysis/analyzers.ts#L429-L484",
       "type": {
         "items": [
           {
@@ -121038,7 +121506,21 @@
           {
             "kind": "instance_of",
             "type": {
+              "name": "PolishAnalyzer",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "instance_of",
+            "type": {
               "name": "KuromojiAnalyzer",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "SmartcnAnalyzer",
               "namespace": "_types.analysis"
             }
           },
@@ -121419,7 +121901,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L28-L35"
+      "specLocation": "_types/analysis/analyzers.ts#L30-L37"
     },
     {
       "kind": "interface",
@@ -121502,7 +121984,157 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L37-L64"
+      "specLocation": "_types/analysis/analyzers.ts#L39-L66"
+    },
+    {
+      "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts a single custom stop word, or an array of stop words that can include predefined lists.",
+      "kind": "type_alias",
+      "name": {
+        "name": "StopWords",
+        "namespace": "_types.analysis"
+      },
+      "specLocation": "_types/analysis/StopWords.ts#L65-L72",
+      "type": {
+        "items": [
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "StopWordLanguage",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "array_of",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
+            }
+          }
+        ],
+        "kind": "union_of"
+      }
+    },
+    {
+      "isOpen": true,
+      "kind": "enum",
+      "members": [
+        {
+          "name": "_arabic_"
+        },
+        {
+          "name": "_armenian_"
+        },
+        {
+          "name": "_basque_"
+        },
+        {
+          "name": "_bengali_"
+        },
+        {
+          "name": "_brazilian_"
+        },
+        {
+          "name": "_bulgarian_"
+        },
+        {
+          "name": "_catalan_"
+        },
+        {
+          "name": "_czech_"
+        },
+        {
+          "name": "_danish_"
+        },
+        {
+          "name": "_dutch_"
+        },
+        {
+          "name": "_english_"
+        },
+        {
+          "name": "_estonian_"
+        },
+        {
+          "name": "_finnish_"
+        },
+        {
+          "name": "_french_"
+        },
+        {
+          "name": "_galician_"
+        },
+        {
+          "name": "_german_"
+        },
+        {
+          "name": "_greek_"
+        },
+        {
+          "name": "_hindi_"
+        },
+        {
+          "name": "_hungarian_"
+        },
+        {
+          "name": "_indonesian_"
+        },
+        {
+          "name": "_irish_"
+        },
+        {
+          "name": "_italian_"
+        },
+        {
+          "name": "_latvian_"
+        },
+        {
+          "name": "_lithuanian_"
+        },
+        {
+          "name": "_norwegian_"
+        },
+        {
+          "name": "_persian_"
+        },
+        {
+          "name": "_portuguese_"
+        },
+        {
+          "name": "_romanian_"
+        },
+        {
+          "name": "_russian_"
+        },
+        {
+          "name": "_serbian_"
+        },
+        {
+          "name": "_sorani_"
+        },
+        {
+          "name": "_spanish_"
+        },
+        {
+          "name": "_swedish_"
+        },
+        {
+          "name": "_thai_"
+        },
+        {
+          "name": "_turkish_"
+        },
+        {
+          "name": "_none_"
+        }
+      ],
+      "name": {
+        "name": "StopWordLanguage",
+        "namespace": "_types.analysis"
+      },
+      "specLocation": "_types/analysis/StopWords.ts#L20-L63"
     },
     {
       "kind": "interface",
@@ -121535,7 +122167,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L66-L70"
+      "specLocation": "_types/analysis/analyzers.ts#L68-L72"
     },
     {
       "kind": "interface",
@@ -121604,7 +122236,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L323-L330"
+      "specLocation": "_types/analysis/analyzers.ts#L325-L332"
     },
     {
       "kind": "enum",
@@ -121719,7 +122351,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L332-L365"
+      "specLocation": "_types/analysis/analyzers.ts#L334-L367"
     },
     {
       "kind": "interface",
@@ -121752,7 +122384,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L367-L371"
+      "specLocation": "_types/analysis/analyzers.ts#L369-L373"
     },
     {
       "kind": "interface",
@@ -121808,7 +122440,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L382-L402"
+      "specLocation": "_types/analysis/analyzers.ts#L384-L404"
     },
     {
       "kind": "interface",
@@ -121866,7 +122498,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L404-L419"
+      "specLocation": "_types/analysis/analyzers.ts#L406-L421"
     },
     {
       "kind": "interface",
@@ -121899,7 +122531,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L421-L425"
+      "specLocation": "_types/analysis/analyzers.ts#L423-L427"
     },
     {
       "kind": "interface",
@@ -121977,6 +122609,25 @@
       "specLocation": "_types/analysis/icu-plugin.ts#L79-L82"
     },
     {
+      "description": "An analyzer for Polish text, provided by the `analysis-stempel` plugin.\nThe analyzer is not configurable.",
+      "kind": "interface",
+      "name": {
+        "name": "PolishAnalyzer",
+        "namespace": "_types.analysis"
+      },
+      "properties": [
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "kind": "literal_value",
+            "value": "polish"
+          }
+        }
+      ],
+      "specLocation": "_types/analysis/stempel-plugin.ts#L23-L29"
+    },
+    {
       "kind": "interface",
       "name": {
         "name": "KuromojiAnalyzer",
@@ -122036,6 +122687,25 @@
       "specLocation": "_types/analysis/kuromoji-plugin.ts#L58-L62"
     },
     {
+      "description": "An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the `analysis-smartcn` plugin.\nIt uses probabilistic knowledge to find the optimal word segmentation.\nThe analyzer is not configurable.",
+      "kind": "interface",
+      "name": {
+        "name": "SmartcnAnalyzer",
+        "namespace": "_types.analysis"
+      },
+      "properties": [
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "kind": "literal_value",
+            "value": "smartcn"
+          }
+        }
+      ],
+      "specLocation": "_types/analysis/smartcn-plugin.ts#L24-L31"
+    },
+    {
       "kind": "interface",
       "name": {
         "name": "SnowballAnalyzer",
@@ -122088,7 +122758,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L374-L380"
+      "specLocation": "_types/analysis/analyzers.ts#L376-L382"
     },
     {
       "kind": "enum",
@@ -122233,7 +122903,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L72-L77"
+      "specLocation": "_types/analysis/analyzers.ts#L74-L79"
     },
     {
       "kind": "interface",
@@ -122287,7 +122957,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L79-L84"
+      "specLocation": "_types/analysis/analyzers.ts#L81-L86"
     },
     {
       "kind": "interface",
@@ -122341,7 +123011,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L86-L91"
+      "specLocation": "_types/analysis/analyzers.ts#L88-L93"
     },
     {
       "kind": "interface",
@@ -122395,7 +123065,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L93-L98"
+      "specLocation": "_types/analysis/analyzers.ts#L95-L100"
     },
     {
       "kind": "interface",
@@ -122435,7 +123105,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L100-L104"
+      "specLocation": "_types/analysis/analyzers.ts#L102-L106"
     },
     {
       "kind": "interface",
@@ -122489,7 +123159,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L106-L111"
+      "specLocation": "_types/analysis/analyzers.ts#L108-L113"
     },
     {
       "kind": "interface",
@@ -122543,7 +123213,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L113-L118"
+      "specLocation": "_types/analysis/analyzers.ts#L115-L120"
     },
     {
       "kind": "interface",
@@ -122583,7 +123253,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L120-L124"
+      "specLocation": "_types/analysis/analyzers.ts#L122-L126"
     },
     {
       "kind": "interface",
@@ -122623,7 +123293,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L126-L130"
+      "specLocation": "_types/analysis/analyzers.ts#L128-L132"
     },
     {
       "kind": "interface",
@@ -122677,7 +123347,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L132-L137"
+      "specLocation": "_types/analysis/analyzers.ts#L134-L139"
     },
     {
       "kind": "interface",
@@ -122717,7 +123387,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L139-L143"
+      "specLocation": "_types/analysis/analyzers.ts#L141-L145"
     },
     {
       "kind": "interface",
@@ -122771,7 +123441,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L145-L150"
+      "specLocation": "_types/analysis/analyzers.ts#L147-L152"
     },
     {
       "kind": "interface",
@@ -122825,7 +123495,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L152-L157"
+      "specLocation": "_types/analysis/analyzers.ts#L154-L159"
     },
     {
       "kind": "interface",
@@ -122865,7 +123535,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L159-L163"
+      "specLocation": "_types/analysis/analyzers.ts#L161-L165"
     },
     {
       "kind": "interface",
@@ -122919,7 +123589,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L165-L170"
+      "specLocation": "_types/analysis/analyzers.ts#L167-L172"
     },
     {
       "kind": "interface",
@@ -122973,7 +123643,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L172-L177"
+      "specLocation": "_types/analysis/analyzers.ts#L174-L179"
     },
     {
       "kind": "interface",
@@ -123027,7 +123697,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L179-L184"
+      "specLocation": "_types/analysis/analyzers.ts#L181-L186"
     },
     {
       "kind": "interface",
@@ -123081,7 +123751,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L186-L191"
+      "specLocation": "_types/analysis/analyzers.ts#L188-L193"
     },
     {
       "kind": "interface",
@@ -123121,7 +123791,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L193-L197"
+      "specLocation": "_types/analysis/analyzers.ts#L195-L199"
     },
     {
       "kind": "interface",
@@ -123175,7 +123845,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L199-L204"
+      "specLocation": "_types/analysis/analyzers.ts#L201-L206"
     },
     {
       "kind": "interface",
@@ -123229,7 +123899,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L206-L211"
+      "specLocation": "_types/analysis/analyzers.ts#L208-L213"
     },
     {
       "kind": "interface",
@@ -123283,7 +123953,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L213-L218"
+      "specLocation": "_types/analysis/analyzers.ts#L215-L220"
     },
     {
       "kind": "interface",
@@ -123337,7 +124007,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L220-L225"
+      "specLocation": "_types/analysis/analyzers.ts#L222-L227"
     },
     {
       "kind": "interface",
@@ -123391,7 +124061,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L227-L232"
+      "specLocation": "_types/analysis/analyzers.ts#L229-L234"
     },
     {
       "kind": "interface",
@@ -123445,7 +124115,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L234-L239"
+      "specLocation": "_types/analysis/analyzers.ts#L236-L241"
     },
     {
       "kind": "interface",
@@ -123499,7 +124169,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L241-L246"
+      "specLocation": "_types/analysis/analyzers.ts#L243-L248"
     },
     {
       "kind": "interface",
@@ -123553,7 +124223,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L248-L253"
+      "specLocation": "_types/analysis/analyzers.ts#L250-L255"
     },
     {
       "kind": "interface",
@@ -123593,7 +124263,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L255-L259"
+      "specLocation": "_types/analysis/analyzers.ts#L257-L261"
     },
     {
       "kind": "interface",
@@ -123647,7 +124317,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L261-L266"
+      "specLocation": "_types/analysis/analyzers.ts#L263-L268"
     },
     {
       "kind": "interface",
@@ -123701,7 +124371,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L268-L273"
+      "specLocation": "_types/analysis/analyzers.ts#L270-L275"
     },
     {
       "kind": "interface",
@@ -123755,7 +124425,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L275-L280"
+      "specLocation": "_types/analysis/analyzers.ts#L277-L282"
     },
     {
       "kind": "interface",
@@ -123809,7 +124479,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L282-L287"
+      "specLocation": "_types/analysis/analyzers.ts#L284-L289"
     },
     {
       "kind": "interface",
@@ -123863,7 +124533,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L289-L294"
+      "specLocation": "_types/analysis/analyzers.ts#L291-L296"
     },
     {
       "kind": "interface",
@@ -123917,7 +124587,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L296-L301"
+      "specLocation": "_types/analysis/analyzers.ts#L298-L303"
     },
     {
       "kind": "interface",
@@ -123971,7 +124641,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L303-L308"
+      "specLocation": "_types/analysis/analyzers.ts#L305-L310"
     },
     {
       "kind": "interface",
@@ -124025,7 +124695,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L310-L315"
+      "specLocation": "_types/analysis/analyzers.ts#L312-L317"
     },
     {
       "kind": "interface",
@@ -124065,7 +124735,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L317-L321"
+      "specLocation": "_types/analysis/analyzers.ts#L319-L323"
     },
     {
       "codegenNames": [
@@ -124441,7 +125111,7 @@
         "name": "CjkBigramIgnoredScript",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L494-L499"
+      "specLocation": "_types/analysis/token_filters.ts#L499-L504"
     },
     {
       "kind": "enum",
@@ -124460,7 +125130,7 @@
         "name": "DelimitedPayloadEncoding",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L84-L88"
+      "specLocation": "_types/analysis/token_filters.ts#L89-L93"
     },
     {
       "kind": "enum",
@@ -124476,7 +125146,7 @@
         "name": "EdgeNGramSide",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L98-L101"
+      "specLocation": "_types/analysis/token_filters.ts#L103-L106"
     },
     {
       "kind": "enum",
@@ -124581,7 +125251,7 @@
         "name": "KeepTypesMode",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L307-L310"
+      "specLocation": "_types/analysis/token_filters.ts#L312-L315"
     },
     {
       "kind": "enum",
@@ -124600,7 +125270,7 @@
         "name": "LowercaseTokenFilterLanguages",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L379-L383"
+      "specLocation": "_types/analysis/token_filters.ts#L384-L388"
     },
     {
       "docId": "analysis-normalizers",
@@ -124841,7 +125511,7 @@
         "name": "SynonymFormat",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L146-L149"
+      "specLocation": "_types/analysis/token_filters.ts#L151-L154"
     },
     {
       "kind": "enum",
@@ -124869,7 +125539,7 @@
         "name": "TokenChar",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/tokenizers.ts#L60-L67"
+      "specLocation": "_types/analysis/tokenizers.ts#L61-L68"
     },
     {
       "codegenNames": [
@@ -124883,7 +125553,7 @@
         "name": "TokenFilter",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L612-L617",
+      "specLocation": "_types/analysis/token_filters.ts#L617-L622",
       "type": {
         "items": [
           {
@@ -124910,7 +125580,7 @@
         "name": "TokenFilterDefinition",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L619-L697",
+      "specLocation": "_types/analysis/token_filters.ts#L624-L706",
       "type": {
         "items": [
           {
@@ -125427,7 +126097,35 @@
           {
             "kind": "instance_of",
             "type": {
+              "name": "PolishStemTokenFilter",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "PolishStopTokenFilter",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "instance_of",
+            "type": {
               "name": "DictionaryDecompounderTokenFilter",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "SmartcnStopTokenFilter",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "SmartcnWordTokenFilter",
               "namespace": "_types.analysis"
             }
           }
@@ -125462,7 +126160,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L486-L488"
+      "specLocation": "_types/analysis/token_filters.ts#L491-L493"
     },
     {
       "kind": "interface",
@@ -125483,7 +126181,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L41-L43"
+      "specLocation": "_types/analysis/token_filters.ts#L46-L48"
     },
     {
       "inherits": {
@@ -125507,7 +126205,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L584-L586"
+      "specLocation": "_types/analysis/token_filters.ts#L589-L591"
     },
     {
       "inherits": {
@@ -125531,7 +126229,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L490-L492"
+      "specLocation": "_types/analysis/token_filters.ts#L495-L497"
     },
     {
       "inherits": {
@@ -125576,7 +126274,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L224-L228"
+      "specLocation": "_types/analysis/token_filters.ts#L229-L233"
     },
     {
       "inherits": {
@@ -125600,7 +126298,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L525-L527"
+      "specLocation": "_types/analysis/token_filters.ts#L530-L532"
     },
     {
       "inherits": {
@@ -125624,7 +126322,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L529-L531"
+      "specLocation": "_types/analysis/token_filters.ts#L534-L536"
     },
     {
       "inherits": {
@@ -125675,7 +126373,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L501-L507"
+      "specLocation": "_types/analysis/token_filters.ts#L506-L512"
     },
     {
       "inherits": {
@@ -125699,7 +126397,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L509-L511"
+      "specLocation": "_types/analysis/token_filters.ts#L514-L516"
     },
     {
       "inherits": {
@@ -125723,7 +126421,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L513-L515"
+      "specLocation": "_types/analysis/token_filters.ts#L518-L520"
     },
     {
       "inherits": {
@@ -125798,7 +126496,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L230-L252"
+      "specLocation": "_types/analysis/token_filters.ts#L235-L257"
     },
     {
       "inherits": {
@@ -125849,7 +126547,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L254-L260"
+      "specLocation": "_types/analysis/token_filters.ts#L259-L265"
     },
     {
       "inherits": {
@@ -125873,7 +126571,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L588-L590"
+      "specLocation": "_types/analysis/token_filters.ts#L593-L595"
     },
     {
       "inherits": {
@@ -125897,7 +126595,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L517-L519"
+      "specLocation": "_types/analysis/token_filters.ts#L522-L524"
     },
     {
       "inherits": {
@@ -125945,7 +126643,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L90-L96"
+      "specLocation": "_types/analysis/token_filters.ts#L95-L101"
     },
     {
       "inherits": {
@@ -125969,7 +126667,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L596-L598"
+      "specLocation": "_types/analysis/token_filters.ts#L601-L603"
     },
     {
       "inherits": {
@@ -126050,7 +126748,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L103-L113"
+      "specLocation": "_types/analysis/token_filters.ts#L108-L118"
     },
     {
       "inherits": {
@@ -126122,7 +126820,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L262-L279"
+      "specLocation": "_types/analysis/token_filters.ts#L267-L284"
     },
     {
       "inherits": {
@@ -126170,7 +126868,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L281-L287"
+      "specLocation": "_types/analysis/token_filters.ts#L286-L292"
     },
     {
       "inherits": {
@@ -126194,7 +126892,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L521-L523"
+      "specLocation": "_types/analysis/token_filters.ts#L526-L528"
     },
     {
       "inherits": {
@@ -126218,7 +126916,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L592-L594"
+      "specLocation": "_types/analysis/token_filters.ts#L597-L599"
     },
     {
       "inherits": {
@@ -126242,7 +126940,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L533-L535"
+      "specLocation": "_types/analysis/token_filters.ts#L538-L540"
     },
     {
       "inherits": {
@@ -126266,7 +126964,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L600-L602"
+      "specLocation": "_types/analysis/token_filters.ts#L605-L607"
     },
     {
       "inherits": {
@@ -126290,7 +126988,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L537-L539"
+      "specLocation": "_types/analysis/token_filters.ts#L542-L544"
     },
     {
       "inherits": {
@@ -126366,7 +127064,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L289-L305"
+      "specLocation": "_types/analysis/token_filters.ts#L294-L310"
     },
     {
       "inherits": {
@@ -126426,7 +127124,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L71-L82"
+      "specLocation": "_types/analysis/token_filters.ts#L76-L87"
     },
     {
       "inherits": {
@@ -126517,7 +127215,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L45-L65"
+      "specLocation": "_types/analysis/token_filters.ts#L50-L70"
     },
     {
       "inherits": {
@@ -126541,7 +127239,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L541-L543"
+      "specLocation": "_types/analysis/token_filters.ts#L546-L548"
     },
     {
       "inherits": {
@@ -126592,7 +127290,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L312-L318"
+      "specLocation": "_types/analysis/token_filters.ts#L317-L323"
     },
     {
       "inherits": {
@@ -126655,7 +127353,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L320-L335"
+      "specLocation": "_types/analysis/token_filters.ts#L325-L340"
     },
     {
       "inherits": {
@@ -126742,7 +127440,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L337-L357"
+      "specLocation": "_types/analysis/token_filters.ts#L342-L362"
     },
     {
       "inherits": {
@@ -126766,7 +127464,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L545-L547"
+      "specLocation": "_types/analysis/token_filters.ts#L550-L552"
     },
     {
       "inherits": {
@@ -126790,7 +127488,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L359-L361"
+      "specLocation": "_types/analysis/token_filters.ts#L364-L366"
     },
     {
       "inherits": {
@@ -126838,7 +127536,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L363-L369"
+      "specLocation": "_types/analysis/token_filters.ts#L368-L374"
     },
     {
       "inherits": {
@@ -126895,7 +127593,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L371-L377"
+      "specLocation": "_types/analysis/token_filters.ts#L376-L382"
     },
     {
       "inherits": {
@@ -126931,7 +127629,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L385-L389"
+      "specLocation": "_types/analysis/token_filters.ts#L390-L394"
     },
     {
       "inherits": {
@@ -127003,7 +127701,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L549-L562"
+      "specLocation": "_types/analysis/token_filters.ts#L554-L567"
     },
     {
       "inherits": {
@@ -127063,7 +127761,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L391-L397"
+      "specLocation": "_types/analysis/token_filters.ts#L396-L402"
     },
     {
       "inherits": {
@@ -127132,7 +127830,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L399-L407"
+      "specLocation": "_types/analysis/token_filters.ts#L404-L412"
     },
     {
       "inherits": {
@@ -127231,7 +127929,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L409-L415"
+      "specLocation": "_types/analysis/token_filters.ts#L414-L420"
     },
     {
       "inherits": {
@@ -127302,7 +128000,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L417-L426"
+      "specLocation": "_types/analysis/token_filters.ts#L422-L431"
     },
     {
       "inherits": {
@@ -127326,7 +128024,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L564-L566"
+      "specLocation": "_types/analysis/token_filters.ts#L569-L571"
     },
     {
       "inherits": {
@@ -127350,7 +128048,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L608-L610"
+      "specLocation": "_types/analysis/token_filters.ts#L613-L615"
     },
     {
       "inherits": {
@@ -127374,7 +128072,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L428-L430"
+      "specLocation": "_types/analysis/token_filters.ts#L433-L435"
     },
     {
       "inherits": {
@@ -127410,7 +128108,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L432-L436"
+      "specLocation": "_types/analysis/token_filters.ts#L437-L441"
     },
     {
       "inherits": {
@@ -127434,7 +128132,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L438-L440"
+      "specLocation": "_types/analysis/token_filters.ts#L443-L445"
     },
     {
       "inherits": {
@@ -127458,7 +128156,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L442-L444"
+      "specLocation": "_types/analysis/token_filters.ts#L447-L449"
     },
     {
       "inherits": {
@@ -127482,7 +128180,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L604-L606"
+      "specLocation": "_types/analysis/token_filters.ts#L609-L611"
     },
     {
       "inherits": {
@@ -127506,7 +128204,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L568-L570"
+      "specLocation": "_types/analysis/token_filters.ts#L573-L575"
     },
     {
       "inherits": {
@@ -127530,7 +128228,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L572-L574"
+      "specLocation": "_types/analysis/token_filters.ts#L577-L579"
     },
     {
       "inherits": {
@@ -127554,7 +128252,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L576-L578"
+      "specLocation": "_types/analysis/token_filters.ts#L581-L583"
     },
     {
       "inherits": {
@@ -127668,7 +128366,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L115-L129"
+      "specLocation": "_types/analysis/token_filters.ts#L120-L134"
     },
     {
       "inherits": {
@@ -127704,7 +128402,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L446-L450"
+      "specLocation": "_types/analysis/token_filters.ts#L451-L455"
     },
     {
       "inherits": {
@@ -127728,7 +128426,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L580-L582"
+      "specLocation": "_types/analysis/token_filters.ts#L585-L587"
     },
     {
       "inherits": {
@@ -127779,7 +128477,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L452-L458"
+      "specLocation": "_types/analysis/token_filters.ts#L457-L463"
     },
     {
       "inherits": {
@@ -127817,7 +128515,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L460-L464"
+      "specLocation": "_types/analysis/token_filters.ts#L465-L469"
     },
     {
       "inherits": {
@@ -127889,7 +128587,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L131-L144"
+      "specLocation": "_types/analysis/token_filters.ts#L136-L149"
     },
     {
       "inherits": {
@@ -127913,7 +128611,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L172-L174"
+      "specLocation": "_types/analysis/token_filters.ts#L177-L179"
     },
     {
       "inherits": {
@@ -128047,7 +128745,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L151-L170"
+      "specLocation": "_types/analysis/token_filters.ts#L156-L175"
     },
     {
       "inherits": {
@@ -128071,7 +128769,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L176-L178"
+      "specLocation": "_types/analysis/token_filters.ts#L181-L183"
     },
     {
       "inherits": {
@@ -128095,7 +128793,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L466-L468"
+      "specLocation": "_types/analysis/token_filters.ts#L471-L473"
     },
     {
       "inherits": {
@@ -128131,7 +128829,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L470-L474"
+      "specLocation": "_types/analysis/token_filters.ts#L475-L479"
     },
     {
       "inherits": {
@@ -128167,7 +128865,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L476-L480"
+      "specLocation": "_types/analysis/token_filters.ts#L481-L485"
     },
     {
       "inherits": {
@@ -128191,7 +128889,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L482-L484"
+      "specLocation": "_types/analysis/token_filters.ts#L487-L489"
     },
     {
       "inherits": {
@@ -128239,7 +128937,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L216-L222"
+      "specLocation": "_types/analysis/token_filters.ts#L221-L227"
     },
     {
       "inherits": {
@@ -128426,7 +129124,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L180-L210"
+      "specLocation": "_types/analysis/token_filters.ts#L185-L215"
     },
     {
       "inherits": {
@@ -128450,7 +129148,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L212-L214"
+      "specLocation": "_types/analysis/token_filters.ts#L217-L219"
     },
     {
       "inherits": {
@@ -128973,6 +129671,107 @@
       "specLocation": "_types/analysis/phonetic-plugin.ts#L64-L72"
     },
     {
+      "description": "Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin.\nThe token filter is not configurable.",
+      "inherits": {
+        "type": {
+          "name": "TokenFilterBase",
+          "namespace": "_types.analysis"
+        }
+      },
+      "kind": "interface",
+      "name": {
+        "name": "PolishStemTokenFilter",
+        "namespace": "_types.analysis"
+      },
+      "properties": [
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "kind": "literal_value",
+            "value": "polish_stem"
+          }
+        }
+      ],
+      "specLocation": "_types/analysis/stempel-plugin.ts#L31-L37"
+    },
+    {
+      "description": "Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin.",
+      "inherits": {
+        "type": {
+          "name": "TokenFilterBase",
+          "namespace": "_types.analysis"
+        }
+      },
+      "kind": "interface",
+      "name": {
+        "name": "PolishStopTokenFilter",
+        "namespace": "_types.analysis"
+      },
+      "properties": [
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "kind": "literal_value",
+            "value": "polish_stop"
+          }
+        },
+        {
+          "description": "The stop words to remove.\nThis filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words\nthat can include `_polish_` to add the predefined list to custom stop words.\nDefaults to `_polish_`.",
+          "name": "stopwords",
+          "required": false,
+          "serverDefault": "_polish_",
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "StopWords",
+              "namespace": "_types.analysis"
+            }
+          }
+        },
+        {
+          "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+          "name": "stopwords_path",
+          "required": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "string",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "ignore_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
+          "description": "If `true`, the last token of a stream is removed if it's a stop word.",
+          "name": "remove_trailing",
+          "required": false,
+          "serverDefault": true,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        }
+      ],
+      "specLocation": "_types/analysis/stempel-plugin.ts#L39-L67"
+    },
+    {
       "inherits": {
         "type": {
           "name": "CompoundWordTokenFilterBase",
@@ -128994,7 +129793,108 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L67-L69"
+      "specLocation": "_types/analysis/token_filters.ts#L72-L74"
+    },
+    {
+      "description": "Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin.",
+      "inherits": {
+        "type": {
+          "name": "TokenFilterBase",
+          "namespace": "_types.analysis"
+        }
+      },
+      "kind": "interface",
+      "name": {
+        "name": "SmartcnStopTokenFilter",
+        "namespace": "_types.analysis"
+      },
+      "properties": [
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "kind": "literal_value",
+            "value": "smartcn_stop"
+          }
+        },
+        {
+          "description": "The stop words to remove.\nThis filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words\nthat can include `_smartcn_` to add the predefined list to custom stop words.\nDefaults to `_smartcn_`.",
+          "name": "stopwords",
+          "required": false,
+          "serverDefault": "_smartcn_",
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "StopWords",
+              "namespace": "_types.analysis"
+            }
+          }
+        },
+        {
+          "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+          "name": "stopwords_path",
+          "required": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "string",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "ignore_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
+          "description": "If `true`, the last token of a stream is removed if it's a stop word.",
+          "name": "remove_trailing",
+          "required": false,
+          "serverDefault": true,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        }
+      ],
+      "specLocation": "_types/analysis/smartcn-plugin.ts#L49-L77"
+    },
+    {
+      "description": "Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility.",
+      "inherits": {
+        "type": {
+          "name": "TokenFilterBase",
+          "namespace": "_types.analysis"
+        }
+      },
+      "kind": "interface",
+      "name": {
+        "name": "SmartcnWordTokenFilter",
+        "namespace": "_types.analysis"
+      },
+      "properties": [
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "kind": "literal_value",
+            "value": "smartcn_word"
+          }
+        }
+      ],
+      "specLocation": "_types/analysis/smartcn-plugin.ts#L79-L84"
     },
     {
       "codegenNames": [
@@ -129008,7 +129908,7 @@
         "name": "Tokenizer",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/tokenizers.ts#L142-L147",
+      "specLocation": "_types/analysis/tokenizers.ts#L143-L148",
       "type": {
         "items": [
           {
@@ -129035,7 +129935,7 @@
         "name": "TokenizerDefinition",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/tokenizers.ts#L149-L172",
+      "specLocation": "_types/analysis/tokenizers.ts#L150-L175",
       "type": {
         "items": [
           {
@@ -129163,6 +130063,20 @@
               "name": "NoriTokenizer",
               "namespace": "_types.analysis"
             }
+          },
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "SmartcnTokenizer",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "SmartcnSentenceTokenizer",
+              "namespace": "_types.analysis"
+            }
           }
         ],
         "kind": "union_of"
@@ -129220,7 +130134,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L31-L38"
+      "specLocation": "_types/analysis/tokenizers.ts#L32-L39"
     },
     {
       "kind": "interface",
@@ -129241,7 +130155,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L27-L29"
+      "specLocation": "_types/analysis/tokenizers.ts#L28-L30"
     },
     {
       "inherits": {
@@ -129276,7 +130190,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L40-L46"
+      "specLocation": "_types/analysis/tokenizers.ts#L41-L47"
     },
     {
       "inherits": {
@@ -129349,7 +130263,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L48-L58"
+      "specLocation": "_types/analysis/tokenizers.ts#L49-L59"
     },
     {
       "inherits": {
@@ -129385,7 +130299,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L69-L75"
+      "specLocation": "_types/analysis/tokenizers.ts#L70-L76"
     },
     {
       "inherits": {
@@ -129409,7 +130323,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L77-L79"
+      "specLocation": "_types/analysis/tokenizers.ts#L78-L80"
     },
     {
       "inherits": {
@@ -129433,7 +130347,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L81-L83"
+      "specLocation": "_types/analysis/tokenizers.ts#L82-L84"
     },
     {
       "inherits": {
@@ -129506,7 +130420,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L85-L95"
+      "specLocation": "_types/analysis/tokenizers.ts#L86-L96"
     },
     {
       "inherits": {
@@ -129612,7 +130526,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L97-L104"
+      "specLocation": "_types/analysis/tokenizers.ts#L98-L105"
     },
     {
       "inherits": {
@@ -129669,7 +130583,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L106-L111"
+      "specLocation": "_types/analysis/tokenizers.ts#L107-L112"
     },
     {
       "inherits": {
@@ -129704,7 +130618,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L113-L116"
+      "specLocation": "_types/analysis/tokenizers.ts#L114-L117"
     },
     {
       "inherits": {
@@ -129739,7 +130653,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L118-L121"
+      "specLocation": "_types/analysis/tokenizers.ts#L119-L122"
     },
     {
       "inherits": {
@@ -129774,7 +130688,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L123-L126"
+      "specLocation": "_types/analysis/tokenizers.ts#L124-L127"
     },
     {
       "inherits": {
@@ -129798,7 +130712,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L128-L130"
+      "specLocation": "_types/analysis/tokenizers.ts#L129-L131"
     },
     {
       "inherits": {
@@ -129833,7 +130747,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L132-L135"
+      "specLocation": "_types/analysis/tokenizers.ts#L133-L136"
     },
     {
       "inherits": {
@@ -129868,7 +130782,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/tokenizers.ts#L137-L140"
+      "specLocation": "_types/analysis/tokenizers.ts#L138-L141"
     },
     {
       "inherits": {
@@ -130079,6 +130993,56 @@
         }
       ],
       "specLocation": "_types/analysis/nori-plugin.ts#L29-L35"
+    },
+    {
+      "description": "Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin.\nThe tokenizer is not configurable.",
+      "inherits": {
+        "type": {
+          "name": "TokenizerBase",
+          "namespace": "_types.analysis"
+        }
+      },
+      "kind": "interface",
+      "name": {
+        "name": "SmartcnTokenizer",
+        "namespace": "_types.analysis"
+      },
+      "properties": [
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "kind": "literal_value",
+            "value": "smartcn_tokenizer"
+          }
+        }
+      ],
+      "specLocation": "_types/analysis/smartcn-plugin.ts#L33-L39"
+    },
+    {
+      "description": "Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility.\nUse `smartcn_tokenizer` instead.",
+      "inherits": {
+        "type": {
+          "name": "TokenizerBase",
+          "namespace": "_types.analysis"
+        }
+      },
+      "kind": "interface",
+      "name": {
+        "name": "SmartcnSentenceTokenizer",
+        "namespace": "_types.analysis"
+      },
+      "properties": [
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "kind": "literal_value",
+            "value": "smartcn_sentence"
+          }
+        }
+      ],
+      "specLocation": "_types/analysis/smartcn-plugin.ts#L41-L47"
     },
     {
       "kind": "enum",
@@ -150471,6 +151435,44 @@
       "kind": "enum",
       "members": [
         {
+          "description": "HTTP `400`. The request or expression is not valid.",
+          "name": "bad_data"
+        },
+        {
+          "description": "HTTP `503`, `408`, or `504`. The query timed out or a gateway timed out.",
+          "name": "timeout"
+        },
+        {
+          "description": "Every other status, including HTTP `403` and `500`.",
+          "name": "execution"
+        }
+      ],
+      "name": {
+        "name": "ErrorType",
+        "namespace": "prometheus._types"
+      },
+      "specLocation": "prometheus/_types/ErrorBody.ts#L20-L36"
+    },
+    {
+      "description": "A Prometheus remote write 1.0 `WriteRequest` protobuf message, usually snappy-compressed.",
+      "kind": "type_alias",
+      "name": {
+        "name": "PrometheusWriteMessage",
+        "namespace": "prometheus.remote_write"
+      },
+      "specLocation": "prometheus/remote_write/types.ts#L20-L23",
+      "type": {
+        "kind": "instance_of",
+        "type": {
+          "name": "binary",
+          "namespace": "_builtins"
+        }
+      }
+    },
+    {
+      "kind": "enum",
+      "members": [
+        {
           "name": "global"
         },
         {
@@ -156772,7 +157774,7 @@
           }
         }
       ],
-      "specLocation": "_types/common.ts#L358-L371"
+      "specLocation": "_types/common.ts#L359-L372"
     },
     {
       "description": "The final result of a completed reindex operation, as stored in the task result.\nThis is the serialized form of `BulkByScrollResponse`.",
@@ -191841,7 +192843,7 @@
           }
         }
       ],
-      "specLocation": "_types/common.ts#L373-L405"
+      "specLocation": "_types/common.ts#L374-L406"
     },
     {
       "kind": "interface",
