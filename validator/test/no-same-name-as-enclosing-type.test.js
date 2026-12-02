@@ -93,6 +93,32 @@ ruleTester.run('no-same-name-as-enclosing-type', rule, {
       errors: [{ messageId: 'shouldNotUseClassNameForFieldNames' }]
     },
     {
+      name: 'other field name with the class name as codegen name',
+      code: `class MyClass {
+        /** @codegen_name myclass */
+        other: integer
+      }`,
+      errors: [{ messageId: 'shouldNotUseClassNameForFieldNames' }]
+    },
+    {
+      name: 'description before a codegen name that equals the class name',
+      code: `class MyClass {
+        /**
+         * Some description.
+         * @codegen_name myclass
+         */
+        myclass: integer
+      }`,
+      errors: [{ messageId: 'shouldNotUseClassNameForFieldNames' }]
+    },
+    {
+      name: 'field name with underscores',
+      code: `class MyClass {
+        my_class: integer
+      }`,
+      errors: [{ messageId: 'shouldNotUseClassNameForFieldNames' }]
+    },
+    {
       name: 'value body with the request type name as codegen name',
       code: `/** @rest_spec_name inference.chat_completion */
       export interface Request {
