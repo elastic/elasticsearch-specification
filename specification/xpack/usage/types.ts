@@ -123,6 +123,7 @@ export class EsqlLoggingConfig {
   thresholds?: Dictionary<string, Duration>
 }
 
+// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type -- the member data_streams has the name of the class, TODO: add a @codegen_name (#7138)
 export class DataStreams extends Base {
   data_streams: long
   indices_count: long

@@ -53,7 +53,7 @@ export class PipelineSettings {
    */
   'queue.checkpoint.writes': integer
 }
-// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type
+// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type -- the member pipeline has the name of the class, TODO: add a @codegen_name (#7138)
 export class Pipeline {
   /**
    * A description of the pipeline.
