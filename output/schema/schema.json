@@ -277451,7 +277451,7 @@
           }
         }
       ],
-      "specLocation": "security/get_service_accounts/types.ts#L40-L51"
+      "specLocation": "security/get_service_accounts/types.ts#L41-L52"
     },
     {
       "kind": "request",
@@ -277694,7 +277694,7 @@
           }
         }
       ],
-      "specLocation": "security/get_service_accounts/types.ts#L111-L135"
+      "specLocation": "security/get_service_accounts/types.ts#L112-L136"
     },
     {
       "kind": "interface",
@@ -277728,7 +277728,7 @@
           }
         }
       ],
-      "specLocation": "security/get_service_accounts/types.ts#L137-L147"
+      "specLocation": "security/get_service_accounts/types.ts#L138-L148"
     },
     {
       "kind": "type_alias",
@@ -277737,7 +277737,7 @@
         "name": "ServiceAccountInfo",
         "namespace": "security.get_service_accounts"
       },
-      "specLocation": "security/get_service_accounts/types.ts#L31-L38",
+      "specLocation": "security/get_service_accounts/types.ts#L32-L39",
       "type": {
         "kind": "union_of",
         "items": [
@@ -277759,6 +277759,7 @@
       },
       "variants": {
         "kind": "internal_tag",
+        "defaultTag": "built_in",
         "tag": "type"
       }
     },
@@ -277961,7 +277962,7 @@
           }
         }
       ],
-      "specLocation": "security/get_service_accounts/types.ts#L53-L109"
+      "specLocation": "security/get_service_accounts/types.ts#L54-L110"
     },
     {
       "kind": "interface",
