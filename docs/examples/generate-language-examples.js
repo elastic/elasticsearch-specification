@@ -20,7 +20,7 @@
 const fs = require('fs');
 const path = require('path');
 const { parseDocument: yamlParseDocument } = require('yaml');
-const { convertRequests, loadSchema, UnsupportedEndpointError } = require('@elastic/request-converter');
+const { convertRequests, loadSchema } = require('@elastic/request-converter');
 const {parseRequest} = require("@elastic/request-converter/dist/parse");
 const {JavaCaller} = require("java-caller");
 
@@ -48,9 +48,22 @@ let languageExamples = {};
 
 // Endpoints a client does not ship, by language slug. The coverage report marks them not applicable.
 const UNSUPPORTED_JSON = 'docs/examples/unsupportedEndpoints.json';
+// shortcut: request-converter 9.6.3 raises UnsupportedEndpointError only when the .NET bundle sends
+// the code (elastic/elasticsearch-net#9029); older bundles only say so in the message, and checkOnly
+// is also false for some malformed examples. Drop this once a bundle with the code is published.
+const NOT_IN_CLIENT = /does not yet support the '([^']+)' endpoint/;
 // java-request-converter exits with this status when the Java client has no method for the endpoint.
 const JAVA_UNSUPPORTED_ENDPOINT = 2;
 const unsupportedEndpoints = {};
+
+// The API name when `err` says the client doesn't ship the endpoint, otherwise undefined.
+function unsupportedApi(err) {
+  // Checked by name so it also works when the installed request-converter predates the class.
+  if (err.name === 'UnsupportedEndpointError') {
+    return err.api;
+  }
+  return NOT_IN_CLIENT.exec(err.message)?.[1];
+}
 
 async function generateLanguages(example) {
   const doc = yamlParseDocument(await fs.promises.readFile(example, 'utf8'));
@@ -79,8 +92,7 @@ async function generateLanguages(example) {
       if (!BEST_EFFORT_LANGUAGES.has(lang)) {
         throw err;
       }
-      // The .NET converter sends the code when the client doesn't ship the endpoint (elastic/elasticsearch-net#9029).
-      const api = err instanceof UnsupportedEndpointError && err.api;
+      const api = unsupportedApi(err);
       if (api) {
         (unsupportedEndpoints[SLUGS[lang]] ??= new Set()).add(api);
       }
