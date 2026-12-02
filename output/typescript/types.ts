@@ -21649,6 +21649,14 @@ export interface ProjectTagsTagsKeys {
 export type ProjectTagsTags = ProjectTagsTagsKeys
   & { [property: string]: string }
 
+export interface PrometheusErrorBody {
+  status: 'error'
+  errorType: PrometheusErrorType
+  error: string
+}
+
+export type PrometheusErrorType = 'bad_data' | 'timeout' | 'execution'
+
 export interface PrometheusQueryResult {
   resultType: string
   result: any[]
