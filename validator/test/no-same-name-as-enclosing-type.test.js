@@ -17,6 +17,7 @@
  * under the License.
  */
 import { RuleTester } from '@typescript-eslint/rule-tester'
+import { specFile, specRuleTester } from './_tester.js'
 import rule from '../rules/no-same-name-as-enclosing-type.js'
 
 const ruleTester = new RuleTester({
@@ -63,6 +64,13 @@ ruleTester.run('no-same-name-as-enclosing-type', rule, {
       code: `export interface Request {
         /** @codegen_name chat_completion_request */
         body: RequestChatCompletion
+      }`
+    },
+    {
+      name: 'response class outside the specification',
+      code: `class Response {
+        /** @codegen_name response */
+        body: integer
       }`
     }
   ],
@@ -126,8 +134,8 @@ ruleTester.run('no-same-name-as-enclosing-type', rule, {
         body: RequestChatCompletion
       }`,
       errors: [{
-        messageId: 'shouldNotUseRequestTypeNameForMemberNames',
-        data: { name: 'chat_completion_request', endpoint: 'inference.chat_completion' }
+        messageId: 'shouldNotUseEndpointTypeNameForMemberNames',
+        data: { name: 'chat_completion_request', kind: 'request', endpoint: 'inference.chat_completion' }
       }]
     },
     {
@@ -138,8 +146,8 @@ ruleTester.run('no-same-name-as-enclosing-type', rule, {
         body: SearchRequestBody
       }`,
       errors: [{
-        messageId: 'shouldNotUseRequestTypeNameForMemberNames',
-        data: { name: 'search_request', endpoint: 'search' }
+        messageId: 'shouldNotUseEndpointTypeNameForMemberNames',
+        data: { name: 'search_request', kind: 'request', endpoint: 'search' }
       }]
     },
     {
@@ -151,9 +159,48 @@ ruleTester.run('no-same-name-as-enclosing-type', rule, {
         }
       }`,
       errors: [{
-        messageId: 'shouldNotUseRequestTypeNameForMemberNames',
-        data: { name: 'chat_completion_request', endpoint: 'inference.chat_completion' }
+        messageId: 'shouldNotUseEndpointTypeNameForMemberNames',
+        data: { name: 'chat_completion_request', kind: 'request', endpoint: 'inference.chat_completion' }
       }]
     }
   ],
+})
+
+specRuleTester.run('no-same-name-as-enclosing-type for responses', rule, {
+  valid: [
+    {
+      name: 'value body with the codegen name response',
+      filename: specFile('_global/index/IndexResponse.ts'),
+      code: `export class Response {
+        /** @codegen_name response */
+        body: WriteResponseBase
+      }`
+    }
+  ],
+  invalid: [
+    {
+      name: 'value body with the response type name as codegen name',
+      filename: specFile('_global/index/IndexResponse.ts'),
+      code: `export class Response {
+        /** @codegen_name index_response */
+        body: WriteResponseBase
+      }`,
+      errors: [{
+        messageId: 'shouldNotUseEndpointTypeNameForMemberNames',
+        data: { name: 'index_response', kind: 'response', endpoint: 'index' }
+      }]
+    },
+    {
+      name: 'endpoint in a namespace',
+      filename: specFile('indices/create/IndicesCreateResponse.ts'),
+      code: `export class Response {
+        /** @codegen_name create_response */
+        body: IndicesCreateResponseBody
+      }`,
+      errors: [{
+        messageId: 'shouldNotUseEndpointTypeNameForMemberNames',
+        data: { name: 'create_response', kind: 'response', endpoint: 'indices.create' }
+      }]
+    }
+  ]
 })

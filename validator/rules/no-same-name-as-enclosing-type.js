@@ -18,7 +18,7 @@
  */
 import {ESLintUtils} from '@typescript-eslint/utils';
 import {getJsDoc, tagValue} from '../utils/jsdoc.js';
-import {isRequest, properties, propertyName, propertyType, requestSection} from '../utils/spec.js';
+import {isRequest, properties, propertyName, propertyType, requestSection, specNamespace} from '../utils/spec.js';
 
 const createRule = ESLintUtils.RuleCreator(name => `https://example.com/rule/${name}`)
 
@@ -41,12 +41,12 @@ function sameIdentifier(a, b) {
 }
 
 /**
- * The members of a request that a client puts on its request type: the path parts, the query parameters, the
- * properties of the body, and a body that is one value.
+ * The members of a request or a response that a client puts on its type for the endpoint: the properties of the
+ * given sections, and a body that is one value.
  */
-function requestMembers(request) {
-    const members = ['path_parts', 'query_parameters', 'body'].flatMap(section => requestSection(request, section))
-    const body = properties(request).find(property => propertyName(property) === 'body')
+function endpointTypeMembers(type, sections) {
+    const members = sections.flatMap(section => requestSection(type, section))
+    const body = properties(type).find(property => propertyName(property) === 'body')
     if (body != null && propertyType(body)?.type !== 'TSTypeLiteral') {
         members.push(body)
     }
@@ -56,15 +56,37 @@ function requestMembers(request) {
 export default createRule({
     name: 'no-same-name-as-enclosing-type',
     create(context) {
+        // The declaration of a request is `Request` and that of a response is `Response` for each endpoint. A
+        // client names the two types after the endpoint, so the type of `inference.chat_completion` and a member
+        // `chat_completion_request` get the same identifier.
+        function checkEndpointType(type, kind, endpoint, sections) {
+            const typeName = `${endpoint.split('.').pop()}_${kind}`
+            for (const member of endpointTypeMembers(type, sections)) {
+                const name = clientName(context.sourceCode, member)
+                if (sameIdentifier(name, typeName)) {
+                    context.report({
+                        node: member,
+                        messageId: 'shouldNotUseEndpointTypeNameForMemberNames',
+                        data: {name, kind, endpoint}
+                    })
+                }
+            }
+        }
+
         return {
             ClassDeclaration(node) {
                 if (!node.id || !node.id.name) {
                     return; // anonymous class - nothing to check
                 }
                 const className = node.id.name;
-                // A response class has the name `Response` for each endpoint, and a client names the type after
-                // the endpoint, so the class name is not the name of the client type.
                 if (className === 'Response') {
+                    // A response has no `@rest_spec_name`. The folders of its file give the endpoint name, which
+                    // the `rest-spec-name-matches-location` rule keeps equal to the name of the request.
+                    const folders = specNamespace(context.filename) ?? []
+                    const endpoint = (folders[0] === '_global' ? folders.slice(1) : folders).join('.')
+                    if (endpoint !== '') {
+                        checkEndpointType(node, 'response', endpoint, ['body'])
+                    }
                     return;
                 }
                 for (const member of properties(node)) {
@@ -85,25 +107,11 @@ export default createRule({
                 if (!isRequest(node)) {
                     return;
                 }
-                const sourceCode = context.sourceCode;
-                const endpoint = tagValue(getJsDoc(sourceCode, node), 'rest_spec_name')
-                if (endpoint == null) {
+                const endpoint = tagValue(getJsDoc(context.sourceCode, node), 'rest_spec_name')
+                if (!endpoint) {
                     return;
                 }
-                // The interface name is `Request` for each endpoint. A client names the request type after the
-                // endpoint, so the type of `inference.chat_completion` and a member `chat_completion_request` get
-                // the same identifier.
-                const typeName = `${endpoint.split('.').pop()}_request`
-                for (const member of requestMembers(node)) {
-                    const name = clientName(sourceCode, member)
-                    if (sameIdentifier(name, typeName)) {
-                        context.report({
-                            node: member,
-                            messageId: 'shouldNotUseRequestTypeNameForMemberNames',
-                            data: {name, endpoint}
-                        })
-                    }
-                }
+                checkEndpointType(node, 'request', endpoint, ['path_parts', 'query_parameters', 'body'])
             }
             ,
         }
@@ -111,12 +119,12 @@ export default createRule({
     meta:
         {
             docs: {
-                description: 'A class must not have a field with the name of the class, and a request must not have a member with the name `<endpoint>_request`. Both give a member with the name of its enclosing type, which is breaking for some client libraries. The name of a member is its `@codegen_name` when it has one, and the comparison ignores letter case and underscores.'
+                description: 'A class must not have a field with the name of the class, and a request or a response must not have a member with the name `<endpoint>_request` or `<endpoint>_response`. Each gives a member with the name of its enclosing type, which is breaking for some client libraries. The name of a member is its `@codegen_name` when it has one, and the comparison ignores letter case and underscores.'
             }
             ,
             messages: {
                 shouldNotUseClassNameForFieldNames: 'Class "{{class}}" has invalid fields. {{suggestion}}.',
-                shouldNotUseRequestTypeNameForMemberNames: 'The member "{{name}}" has the name that a client gives the request type of "{{endpoint}}". Use a different codegen name by commenting it with /** @codegen_name different_name */.'
+                shouldNotUseEndpointTypeNameForMemberNames: 'The member "{{name}}" has the name that a client gives the {{kind}} type of "{{endpoint}}". Use a different codegen name by commenting it with /** @codegen_name different_name */.'
             }
             ,
             type: 'suggestion',
