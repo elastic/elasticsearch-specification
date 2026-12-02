@@ -39,7 +39,32 @@ ruleTester.run('no-same-name-as-enclosing-type', rule, {
     `class MyClass { 
       /** @codegen_name new_name **/
       myclass: integer
-    }`
+    }`,
+    {
+      name: 'value body with a codegen name that differs from the request type name',
+      code: `/** @rest_spec_name inference.chat_completion */
+      export interface Request {
+        /** @codegen_name chat_completion */
+        body: RequestChatCompletion
+      }`
+    },
+    {
+      name: 'body property with the request type name and a different codegen name',
+      code: `/** @rest_spec_name inference.chat_completion */
+      export interface Request {
+        body: {
+          /** @codegen_name completion */
+          chat_completion_request: string
+        }
+      }`
+    },
+    {
+      name: 'request without a rest spec name',
+      code: `export interface Request {
+        /** @codegen_name chat_completion_request */
+        body: RequestChatCompletion
+      }`
+    }
   ],
   invalid: [
     {
@@ -66,6 +91,43 @@ ruleTester.run('no-same-name-as-enclosing-type', rule, {
         myclass: boolean 
         }`,
       errors: [{ messageId: 'shouldNotUseClassNameForFieldNames' }]
+    },
+    {
+      name: 'value body with the request type name as codegen name',
+      code: `/** @rest_spec_name inference.chat_completion */
+      export interface Request {
+        /** @codegen_name chat_completion_request */
+        body: RequestChatCompletion
+      }`,
+      errors: [{
+        messageId: 'shouldNotUseRequestTypeNameForMemberNames',
+        data: { name: 'chat_completion_request', endpoint: 'inference.chat_completion' }
+      }]
+    },
+    {
+      name: 'endpoint without a namespace',
+      code: `/** @rest_spec_name search */
+      export interface Request {
+        /** @codegen_name search_request */
+        body: SearchRequestBody
+      }`,
+      errors: [{
+        messageId: 'shouldNotUseRequestTypeNameForMemberNames',
+        data: { name: 'search_request', endpoint: 'search' }
+      }]
+    },
+    {
+      name: 'body property with the request type name',
+      code: `/** @rest_spec_name inference.chat_completion */
+      export interface Request {
+        body: {
+          chat_completion_request: string
+        }
+      }`,
+      errors: [{
+        messageId: 'shouldNotUseRequestTypeNameForMemberNames',
+        data: { name: 'chat_completion_request', endpoint: 'inference.chat_completion' }
+      }]
     }
   ],
 })

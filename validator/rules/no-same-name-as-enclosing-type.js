@@ -17,6 +17,8 @@
  * under the License.
  */
 import {ESLintUtils} from '@typescript-eslint/utils';
+import {getJsDoc, tagValue} from '../utils/jsdoc.js';
+import {isRequest, properties, propertyName, propertyType, requestSection} from '../utils/spec.js';
 
 const createRule = ESLintUtils.RuleCreator(name => `https://example.com/rule/${name}`)
 
@@ -38,6 +40,19 @@ function commentAboveFieldHasCodegenName(comments, field) {
     return false
 }
 
+/**
+ * The members of a request that a client puts on its request type: the path parts, the query parameters, the
+ * properties of the body, and a body that is one value.
+ */
+function requestMembers(request) {
+    const members = ['path_parts', 'query_parameters', 'body'].flatMap(section => requestSection(request, section))
+    const body = properties(request).find(property => propertyName(property) === 'body')
+    if (body != null && propertyType(body)?.type !== 'TSTypeLiteral') {
+        members.push(body)
+    }
+    return members
+}
+
 export default createRule({
     name: 'no-same-name-as-enclosing-type',
     create(context) {
@@ -57,7 +72,7 @@ export default createRule({
                         const fieldName = element.key.name
                         const field = element.key;
                         if (String(fieldName).toUpperCase() === className.toUpperCase()) {
-                            const sourceCode = context.getSourceCode();
+                            const sourceCode = context.sourceCode;
                             const commentsInside = sourceCode.getCommentsInside(node)
                             if (!commentsInside || commentsInside.length === 0 || !commentAboveFieldHasCodegenName(commentsInside, field)) {
                                 context.report({
@@ -74,16 +89,42 @@ export default createRule({
                 }
             }
             ,
+            TSInterfaceDeclaration(node) {
+                if (!isRequest(node)) {
+                    return;
+                }
+                const sourceCode = context.sourceCode;
+                const endpoint = tagValue(getJsDoc(sourceCode, node), 'rest_spec_name')
+                if (endpoint == null) {
+                    return;
+                }
+                // The interface name is `Request` for each endpoint. A client names the request type after the
+                // endpoint, so the type of `inference.chat_completion` and a member `chat_completion_request` get
+                // the same identifier.
+                const typeName = `${endpoint.split('.').pop()}_request`
+                for (const member of requestMembers(node)) {
+                    const name = tagValue(getJsDoc(sourceCode, member), 'codegen_name') ?? propertyName(member)
+                    if (name === typeName) {
+                        context.report({
+                            node: member,
+                            messageId: 'shouldNotUseRequestTypeNameForMemberNames',
+                            data: {name, endpoint}
+                        })
+                    }
+                }
+            }
+            ,
         }
     },
     meta:
         {
             docs: {
-                description: 'Classes having fields with the same name as the class is breaking for some client libraries.'
+                description: 'A class must not have a field with the name of the class, and a request must not have a member with the name `<endpoint>_request`. Both give a member with the name of its enclosing type, which is breaking for some client libraries.'
             }
             ,
             messages: {
-                shouldNotUseClassNameForFieldNames: 'Class "{{class}}" has invalid fields. {{suggestion}}.'
+                shouldNotUseClassNameForFieldNames: 'Class "{{class}}" has invalid fields. {{suggestion}}.',
+                shouldNotUseRequestTypeNameForMemberNames: 'The member "{{name}}" has the name that a client gives the request type of "{{endpoint}}". Use a different codegen name by commenting it with /** @codegen_name different_name */.'
             }
             ,
             type: 'suggestion',
