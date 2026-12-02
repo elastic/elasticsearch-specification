@@ -97,7 +97,7 @@ overlay-api-explorer: ## Apply overlays to OpenAPI documents for API Explorer, k
 	rm output/openapi/elasticsearch-openapi-docs.ae-tmp*.json
 
 generate-language-examples:
-	@npm update --prefix docs/examples @elastic/request-converter @elastic/request-converter-dotnet
+	@npm update --prefix docs/examples @elastic/request-converter @elastic/request-converter-cli @elastic/request-converter-dotnet
 	@node docs/examples/generate-language-examples.js
 	@npm run format:fix-examples --prefix compiler
 
