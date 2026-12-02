@@ -34255,7 +34255,7 @@
           "ml anomaly"
         ],
         "summary": "Reset an anomaly detection job",
-        "description": "All model state and results are deleted. The job is ready to start over as if\nit had just been created.\nIt is not currently possible to reset multiple jobs using wildcards or a\ncomma separated list.\n\n## Required authorization\n\n* Cluster privileges: `manage_ml`\n",
+        "description": "All model state and results are deleted. The job is ready to start over as if\nit had just been created.\nThe job must be closed. If it is open, the request returns a `409` conflict\nerror. To close it, use the close anomaly detection jobs API.\nIt is not currently possible to reset multiple jobs using wildcards or a\ncomma separated list.\n\n## Required authorization\n\n* Cluster privileges: `manage_ml`\n",
         "operationId": "ml-reset-job",
         "parameters": [
           {
