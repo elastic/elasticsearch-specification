@@ -28,10 +28,11 @@ export enum ServiceAccountType {
   user_managed
 }
 
+// Elasticsearch before 9.6.0 returns built-in accounts only and omits `type`, so an account without `type` is built-in.
 /**
  * The two kinds of service account describe their privileges differently.
  * A built-in account includes its role descriptor. A user-managed account includes its role names and whether it is enabled.
- * @variants internal tag='type'
+ * @variants internal tag='type' default='built_in'
  */
 export type ServiceAccountInfo =
   | BuiltInServiceAccount
