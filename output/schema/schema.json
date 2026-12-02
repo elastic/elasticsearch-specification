@@ -201720,7 +201720,7 @@
       ],
       "body": {
         "kind": "value",
-        "codegenName": "chat_completion_request",
+        "codegenName": "chat_completion",
         "value": {
           "kind": "instance_of",
           "type": {
@@ -201846,7 +201846,7 @@
       ],
       "body": {
         "kind": "value",
-        "codegenName": "chat_completion_request",
+        "codegenName": "chat_completion",
         "value": {
           "kind": "instance_of",
           "type": {
