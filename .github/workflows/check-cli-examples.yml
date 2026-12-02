@@ -1,0 +1,32 @@
+name: CLI example dry run
+
+# Runs the stored CLI samples with --dry-run. The command is parsed and the
+# inputs are checked. The request is not sent.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'specification/**/examples/**'
+      - 'docs/examples/**'
+      - '.github/workflows/check-cli-examples.yml'
+
+jobs:
+  cli-examples:
+    name: Dry run CLI examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install the Elastic CLI
+        run: npm install -g @elastic/cli@0.7.0
+
+      - name: Check the argument splitter
+        run: node docs/examples/check-cli-examples.mjs --self-check
+
+      - name: Dry run CLI examples
+        run: node docs/examples/check-cli-examples.mjs
