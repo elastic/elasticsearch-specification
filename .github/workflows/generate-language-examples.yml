@@ -65,6 +65,8 @@ jobs:
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v6
         with:
+          # github-actions[bot] cannot push to this repo. generate.yml uses the same secret.
+          token: ${{ secrets.PAT }}
           title: Update language examples
           body: 'Automated regeneration of the language examples.'
           commit-message: 'Update language examples'
