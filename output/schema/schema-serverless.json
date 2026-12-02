@@ -141980,7 +141980,7 @@
         "name": "FollowerIndexStatus",
         "namespace": "ccr.follow_info"
       },
-      "specLocation": "ccr/follow_info/types.ts#L37-L40"
+      "specLocation": "ccr/follow_info/types.ts#L38-L41"
     },
     {
       "kind": "enum",
@@ -142676,7 +142676,7 @@
         "name": "ShardState",
         "namespace": "cluster.stats"
       },
-      "specLocation": "cluster/stats/types.ts#L777-L786"
+      "specLocation": "cluster/stats/types.ts#L778-L787"
     },
     {
       "kind": "enum",
@@ -146443,7 +146443,7 @@
         "name": "IndexMetadataState",
         "namespace": "indices.stats"
       },
-      "specLocation": "indices/stats/types.ts#L236-L239"
+      "specLocation": "indices/stats/types.ts#L237-L240"
     },
     {
       "kind": "enum",
@@ -162732,7 +162732,7 @@
           }
         }
       ],
-      "specLocation": "cluster/_types/ComponentTemplate.ts#L33-L36"
+      "specLocation": "cluster/_types/ComponentTemplate.ts#L34-L37"
     },
     {
       "attachedBehaviors": [
@@ -162898,7 +162898,7 @@
           }
         }
       ],
-      "specLocation": "cluster/_types/ComponentTemplate.ts#L92-L96"
+      "specLocation": "cluster/_types/ComponentTemplate.ts#L93-L97"
     },
     {
       "kind": "interface",
@@ -163044,7 +163044,7 @@
           }
         }
       ],
-      "specLocation": "cluster/_types/ComponentTemplate.ts#L38-L71"
+      "specLocation": "cluster/_types/ComponentTemplate.ts#L39-L72"
     },
     {
       "kind": "interface",
@@ -163173,7 +163173,7 @@
           }
         }
       ],
-      "specLocation": "cluster/_types/ComponentTemplate.ts#L73-L90"
+      "specLocation": "cluster/_types/ComponentTemplate.ts#L74-L91"
     },
     {
       "attachedBehaviors": [
@@ -167048,7 +167048,7 @@
           }
         }
       ],
-      "specLocation": "cluster/_types/ComponentTemplate.ts#L98-L102"
+      "specLocation": "cluster/_types/ComponentTemplate.ts#L99-L103"
     },
     {
       "description": "Data stream lifecycle with rollover can be used to display the configuration including the default rollover conditions,\nif asked.",
