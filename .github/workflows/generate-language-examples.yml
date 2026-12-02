@@ -17,6 +17,9 @@ jobs:
     name: Generate Language Clients Example Requests For Docs
     runs-on: ubuntu-latest
     if: github.repository_owner == 'elastic'
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - name: Checkout specification
@@ -62,9 +65,16 @@ jobs:
       - name: Debug git status
         run: git status --porcelain
 
+      - name: Fetch ephemeral GitHub token
+        id: fetch-token
+        uses: elastic/ci-gh-actions/fetch-github-token@2feb1c6f5086cf8e06f61ef35e275abed3456f7b # v1.5.3
+        with:
+          vault-instance: ci-prod
+
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v6
         with:
+          token: ${{ steps.fetch-token.outputs.token }}
           title: Update language examples
           body: 'Automated regeneration of the language examples.'
           commit-message: 'Update language examples'
