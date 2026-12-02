@@ -75,6 +75,6 @@ export interface Request extends RequestBase {
      */
     timeout?: Duration
   }
-  /** @codegen_name chat_completion_request */
+  /** @codegen_name chat_completion */
   body: RequestChatCompletion
 }
