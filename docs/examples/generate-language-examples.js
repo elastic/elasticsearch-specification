@@ -122,6 +122,8 @@ async function generateLanguages(example) {
     const {status, stdout, stderr} = await java.run(args);
     if (status === JAVA_UNSUPPORTED_ENDPOINT) {
       (unsupportedEndpoints[SLUGS.Java] ??= new Set()).add(partialRequest.api);
+      // A Java example cached from before the client dropped the endpoint would count as covered.
+      alternatives = alternatives.filter(pair => pair.language !== "Java");
     }
     else if (status) {
       console.log(stderr);
@@ -179,6 +181,13 @@ async function main() {
   await loadSchema('output/schema/schema.json');
   if (fs.existsSync(EXAMPLES_JSON)) {
     languageExamples = JSON.parse(await fs.promises.readFile(EXAMPLES_JSON, 'utf8'));
+  }
+  // Without the jar, Java is skipped and its cached examples are kept, so keep its exclusions too.
+  if (!process.env.JAVA_ES_REQUEST_CONVERTER_JAR && fs.existsSync(UNSUPPORTED_JSON)) {
+    const previous = JSON.parse(await fs.promises.readFile(UNSUPPORTED_JSON, 'utf8'));
+    if (previous[SLUGS.Java]) {
+      unsupportedEndpoints[SLUGS.Java] = new Set(previous[SLUGS.Java]);
+    }
   }
   for await (const example of walkExamples('./specification/')) {
     try {
