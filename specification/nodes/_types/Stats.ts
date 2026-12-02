@@ -1298,7 +1298,7 @@ export class Scripting {
   contexts?: Context[]
 }
 
-// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type
+// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type -- the member context has the name of the class, TODO: add a @codegen_name (#7138)
 export class Context {
   context?: string
   compilations?: long

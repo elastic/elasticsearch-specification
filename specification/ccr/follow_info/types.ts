@@ -21,6 +21,7 @@ import { ByteSize, IndexName, Name } from '@_types/common'
 import { integer, long } from '@_types/Numeric'
 import { Duration } from '@_types/Time'
 
+// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type -- the member follower_index has the name of the class, TODO: add a @codegen_name (#7138)
 export class FollowerIndex {
   /** The name of the follower index. */
   follower_index: IndexName
