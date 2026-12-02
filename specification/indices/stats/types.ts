@@ -198,6 +198,7 @@ export class MappingStats {
   average_fields_per_segment: long
 }
 
+// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type -- the member shard_stats has the name of the class, TODO: add a @codegen_name (#7138)
 export class ShardStats {
   commit?: ShardCommit
   completion?: CompletionStats

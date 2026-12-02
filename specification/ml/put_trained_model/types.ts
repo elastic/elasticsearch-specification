@@ -105,7 +105,7 @@ export class AggregateOutput {
   exponent?: Weights
 }
 
-// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type
+// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type -- the member weights has the name of the class, TODO: add a @codegen_name (#7138)
 export class Weights {
   weights: double
 }
