@@ -69,6 +69,7 @@ async function generateLanguages(example) {
     languageExamples[example] = data.alternatives;
     delete data.alternatives;
   }
+  const partialRequest = await parseRequest(request);
   let alternatives = [];
   for (const lang of LANGUAGES) {
     try {
@@ -76,6 +77,8 @@ async function generateLanguages(example) {
         language: lang,
         code: (await convertRequests(request, lang, LANGUAGE_OPTIONS[lang] ?? {})).trim(),
       });
+      // The client ships the endpoint now.
+      unsupportedEndpoints[SLUGS[lang]]?.delete(partialRequest.api);
     } catch (err) {
       if (!BEST_EFFORT_LANGUAGES.has(lang)) {
         throw err;
@@ -96,7 +99,6 @@ async function generateLanguages(example) {
   // covers every language; when the variable is unset (e.g. local runs without the
   // jar) Java is simply skipped.
   if (process.env.JAVA_ES_REQUEST_CONVERTER_JAR) {
-    const partialRequest = await parseRequest(request);
     const java = new JavaCaller({
       minimumJavaVersion: 21,
       jar: process.env.JAVA_ES_REQUEST_CONVERTER_JAR,
@@ -136,6 +138,7 @@ async function generateLanguages(example) {
         language: "Java",
         code: stdout,
       });
+      unsupportedEndpoints[SLUGS.Java]?.delete(partialRequest.api);
       // replace old java examples
       alternatives = alternatives.filter(pair => pair.language !== "Java");
       alternatives = alternatives.concat(alternative_java);
@@ -183,11 +186,13 @@ async function main() {
   if (fs.existsSync(EXAMPLES_JSON)) {
     languageExamples = JSON.parse(await fs.promises.readFile(EXAMPLES_JSON, 'utf8'));
   }
-  // Without the jar, Java is skipped and its cached examples are kept, so keep its exclusions too.
-  if (!process.env.JAVA_ES_REQUEST_CONVERTER_JAR && fs.existsSync(UNSUPPORTED_JSON)) {
+  // Start from the previous exclusions: an endpoint leaves the list only when a conversion succeeds,
+  // so an endpoint without examples, or Java when the jar isn't set, keeps its exclusion.
+  // shortcut: an endpoint removed from the specification stays listed; the report ignores it.
+  if (fs.existsSync(UNSUPPORTED_JSON)) {
     const previous = JSON.parse(await fs.promises.readFile(UNSUPPORTED_JSON, 'utf8'));
-    if (previous[SLUGS.Java]) {
-      unsupportedEndpoints[SLUGS.Java] = new Set(previous[SLUGS.Java]);
+    for (const [slug, apis] of Object.entries(previous)) {
+      unsupportedEndpoints[slug] = new Set(apis);
     }
   }
   for await (const example of walkExamples('./specification/')) {
