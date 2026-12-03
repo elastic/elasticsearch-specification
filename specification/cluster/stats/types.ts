@@ -385,6 +385,7 @@ export class RuntimeFieldTypes {
   source_total: integer
 }
 
+// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type -- the member char_filter_types has the name of the class, TODO: add a @codegen_name (#7138)
 export class CharFilterTypes {
   /**
    * Contains statistics about analyzer types used in selected nodes.

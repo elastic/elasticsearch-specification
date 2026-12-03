@@ -19,7 +19,7 @@
 
 import { Metadata, Name } from '@_types/common'
 
-// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type
+// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type -- the member actions has the name of the class, TODO: add a @codegen_name (#7138)
 export class Actions {
   actions: string[]
   application?: string

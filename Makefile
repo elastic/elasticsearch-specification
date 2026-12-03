@@ -101,7 +101,7 @@ example-coverage: ## Write the example coverage report to output/example-coverag
 	@npm run example-coverage --silent --prefix compiler
 
 generate-language-examples:
-	@npm update --prefix docs/examples @elastic/request-converter @elastic/request-converter-dotnet
+	@npm update --prefix docs/examples @elastic/request-converter @elastic/request-converter-cli @elastic/request-converter-dotnet
 	@node docs/examples/generate-language-examples.js
 	@npm run format:fix-examples --prefix compiler
 

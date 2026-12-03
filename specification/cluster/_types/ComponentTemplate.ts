@@ -30,6 +30,7 @@ import { IndexSettings } from '@indices/_types/IndexSettings'
 import { OverloadOf } from '@spec_utils/behaviors'
 import { Dictionary } from '@spec_utils/Dictionary'
 
+// eslint-disable-next-line es-spec-validator/no-same-name-as-enclosing-type -- the member component_template has the name of the class, TODO: add a @codegen_name (#7138)
 export class ComponentTemplate {
   name: Name
   component_template: ComponentTemplateNodeWithRollover

@@ -1,9 +1,10 @@
 name: Generate Language Clients Example Requests For Docs
 
-# Regenerates the language examples for the API docs, including the Java
-# examples. Java requires the java-request-converter jar, which is built here
-# and passed to the generator via JAVA_ES_REQUEST_CONVERTER_JAR. The single
-# `generate-language-examples` target produces every language.
+# Regenerates the language examples for the API docs, including the Java and
+# CLI examples. Java requires the java-request-converter jar, which is built
+# here and passed to the generator via JAVA_ES_REQUEST_CONVERTER_JAR. CLI uses
+# the optional @elastic/request-converter-cli package from docs/examples.
+# The single `generate-language-examples` target produces every language.
 
 on:
   workflow_dispatch:
@@ -16,6 +17,9 @@ jobs:
     name: Generate Language Clients Example Requests For Docs
     runs-on: ubuntu-latest
     if: github.repository_owner == 'elastic'
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - name: Checkout specification
@@ -61,9 +65,16 @@ jobs:
       - name: Debug git status
         run: git status --porcelain
 
+      - name: Fetch ephemeral GitHub token
+        id: fetch-token
+        uses: elastic/ci-gh-actions/fetch-github-token@2feb1c6f5086cf8e06f61ef35e275abed3456f7b # v1.5.3
+        with:
+          vault-instance: ci-prod
+
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v6
         with:
+          token: ${{ steps.fetch-token.outputs.token }}
           title: Update language examples
           body: 'Automated regeneration of the language examples.'
           commit-message: 'Update language examples'

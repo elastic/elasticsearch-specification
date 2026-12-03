@@ -31,8 +31,9 @@ const SLUGS = Object.fromEntries(Object.entries(LANGUAGE_NAMES).map(([slug, lang
 
 // The C# converter runs out of process in a .NET WASM bundle and has known
 // endpoint-coverage gaps; a failed conversion skips that language for the
-// example instead of aborting the whole run.
-const BEST_EFFORT_LANGUAGES = new Set(['C#']);
+// example instead of aborting the whole run. CLI is the same when the schema
+// has no command for the API, or when @elastic/request-converter-cli is missing.
+const BEST_EFFORT_LANGUAGES = new Set(['C#', 'CLI']);
 
 const LANGUAGE_OPTIONS = {
   'C#': {

@@ -134203,7 +134203,7 @@
           }
         }
       ],
-      "specLocation": "ccr/follow_info/types.ts#L24-L35"
+      "specLocation": "ccr/follow_info/types.ts#L25-L36"
     },
     {
       "kind": "interface",
@@ -134333,7 +134333,7 @@
           }
         }
       ],
-      "specLocation": "ccr/follow_info/types.ts#L42-L88"
+      "specLocation": "ccr/follow_info/types.ts#L43-L89"
     },
     {
       "kind": "enum",
@@ -134349,7 +134349,7 @@
         "name": "FollowerIndexStatus",
         "namespace": "ccr.follow_info"
       },
-      "specLocation": "ccr/follow_info/types.ts#L37-L40"
+      "specLocation": "ccr/follow_info/types.ts#L38-L41"
     },
     {
       "kind": "request",
@@ -136280,7 +136280,7 @@
           }
         }
       ],
-      "specLocation": "cluster/_types/ComponentTemplate.ts#L33-L36"
+      "specLocation": "cluster/_types/ComponentTemplate.ts#L34-L37"
     },
     {
       "kind": "interface",
@@ -136426,7 +136426,7 @@
           }
         }
       ],
-      "specLocation": "cluster/_types/ComponentTemplate.ts#L38-L71"
+      "specLocation": "cluster/_types/ComponentTemplate.ts#L39-L72"
     },
     {
       "kind": "interface",
@@ -136592,7 +136592,7 @@
           }
         }
       ],
-      "specLocation": "cluster/_types/ComponentTemplate.ts#L92-L96"
+      "specLocation": "cluster/_types/ComponentTemplate.ts#L93-L97"
     },
     {
       "kind": "interface",
@@ -136721,7 +136721,7 @@
           }
         }
       ],
-      "specLocation": "cluster/_types/ComponentTemplate.ts#L73-L90"
+      "specLocation": "cluster/_types/ComponentTemplate.ts#L74-L91"
     },
     {
       "kind": "interface",
@@ -136870,7 +136870,7 @@
           }
         }
       ],
-      "specLocation": "cluster/_types/ComponentTemplate.ts#L98-L102"
+      "specLocation": "cluster/_types/ComponentTemplate.ts#L99-L103"
     },
     {
       "kind": "interface",
@@ -141883,7 +141883,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L857-L872"
+      "specLocation": "cluster/stats/types.ts#L858-L873"
     },
     {
       "kind": "interface",
@@ -141929,7 +141929,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L943-L950"
+      "specLocation": "cluster/stats/types.ts#L944-L951"
     },
     {
       "kind": "interface",
@@ -142127,7 +142127,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L907-L932"
+      "specLocation": "cluster/stats/types.ts#L908-L933"
     },
     {
       "kind": "interface",
@@ -142200,7 +142200,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L934-L941"
+      "specLocation": "cluster/stats/types.ts#L935-L942"
     },
     {
       "kind": "interface",
@@ -142364,7 +142364,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L388-L427"
+      "specLocation": "cluster/stats/types.ts#L389-L428"
     },
     {
       "kind": "interface",
@@ -142900,7 +142900,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L455-L458"
+      "specLocation": "cluster/stats/types.ts#L456-L459"
     },
     {
       "kind": "interface",
@@ -142982,7 +142982,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L460-L481"
+      "specLocation": "cluster/stats/types.ts#L461-L482"
     },
     {
       "kind": "interface",
@@ -143040,7 +143040,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L483-L500"
+      "specLocation": "cluster/stats/types.ts#L484-L501"
     },
     {
       "kind": "interface",
@@ -143134,7 +143134,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L502-L532"
+      "specLocation": "cluster/stats/types.ts#L503-L533"
     },
     {
       "kind": "interface",
@@ -143190,7 +143190,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L534-L543"
+      "specLocation": "cluster/stats/types.ts#L535-L544"
     },
     {
       "kind": "interface",
@@ -143382,7 +143382,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L545-L566"
+      "specLocation": "cluster/stats/types.ts#L546-L567"
     },
     {
       "kind": "interface",
@@ -143562,7 +143562,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L568-L601"
+      "specLocation": "cluster/stats/types.ts#L569-L602"
     },
     {
       "kind": "interface",
@@ -143653,7 +143653,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L614-L641"
+      "specLocation": "cluster/stats/types.ts#L615-L642"
     },
     {
       "kind": "interface",
@@ -143687,7 +143687,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L603-L612"
+      "specLocation": "cluster/stats/types.ts#L604-L613"
     },
     {
       "kind": "interface",
@@ -143721,7 +143721,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L643-L652"
+      "specLocation": "cluster/stats/types.ts#L644-L653"
     },
     {
       "kind": "interface",
@@ -143755,7 +143755,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L654-L663"
+      "specLocation": "cluster/stats/types.ts#L655-L664"
     },
     {
       "kind": "interface",
@@ -143789,7 +143789,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L665-L674"
+      "specLocation": "cluster/stats/types.ts#L666-L675"
     },
     {
       "kind": "interface",
@@ -143811,7 +143811,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L676-L682"
+      "specLocation": "cluster/stats/types.ts#L677-L683"
     },
     {
       "kind": "interface",
@@ -143857,7 +143857,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L684-L700"
+      "specLocation": "cluster/stats/types.ts#L685-L701"
     },
     {
       "kind": "interface",
@@ -143931,7 +143931,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L702-L708"
+      "specLocation": "cluster/stats/types.ts#L703-L709"
     },
     {
       "kind": "interface",
@@ -143977,7 +143977,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L710-L723"
+      "specLocation": "cluster/stats/types.ts#L711-L724"
     },
     {
       "kind": "interface",
@@ -144020,7 +144020,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L725-L728"
+      "specLocation": "cluster/stats/types.ts#L726-L729"
     },
     {
       "kind": "type_alias",
@@ -144762,7 +144762,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L853-L855"
+      "specLocation": "cluster/stats/types.ts#L854-L856"
     },
     {
       "kind": "interface",
@@ -144827,7 +144827,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L447-L453"
+      "specLocation": "cluster/stats/types.ts#L448-L454"
     },
     {
       "kind": "interface",
@@ -144863,7 +144863,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L429-L440"
+      "specLocation": "cluster/stats/types.ts#L430-L441"
     },
     {
       "kind": "interface",
@@ -144909,7 +144909,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L788-L801"
+      "specLocation": "cluster/stats/types.ts#L789-L802"
     },
     {
       "kind": "interface",
@@ -145051,7 +145051,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L803-L851"
+      "specLocation": "cluster/stats/types.ts#L804-L852"
     },
     {
       "kind": "interface",
@@ -145141,7 +145141,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L753-L758"
+      "specLocation": "cluster/stats/types.ts#L754-L759"
     },
     {
       "kind": "interface",
@@ -145334,7 +145334,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L874-L905"
+      "specLocation": "cluster/stats/types.ts#L875-L906"
     },
     {
       "kind": "interface",
@@ -145421,7 +145421,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L760-L768"
+      "specLocation": "cluster/stats/types.ts#L761-L769"
     },
     {
       "kind": "interface",
@@ -145486,7 +145486,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L770-L775"
+      "specLocation": "cluster/stats/types.ts#L771-L776"
     },
     {
       "kind": "request",
@@ -145937,7 +145937,7 @@
         "name": "ShardState",
         "namespace": "cluster.stats"
       },
-      "specLocation": "cluster/stats/types.ts#L777-L786"
+      "specLocation": "cluster/stats/types.ts#L778-L787"
     },
     {
       "kind": "interface",
@@ -146007,7 +146007,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L730-L751"
+      "specLocation": "cluster/stats/types.ts#L731-L752"
     },
     {
       "kind": "enum",
@@ -146233,7 +146233,7 @@
           }
         }
       ],
-      "specLocation": "cluster/stats/types.ts#L442-L445"
+      "specLocation": "cluster/stats/types.ts#L443-L446"
     },
     {
       "kind": "interface",
@@ -189368,7 +189368,7 @@
         "name": "IndexMetadataState",
         "namespace": "indices.stats"
       },
-      "specLocation": "indices/stats/types.ts#L236-L239"
+      "specLocation": "indices/stats/types.ts#L237-L240"
     },
     {
       "kind": "interface",
@@ -190955,7 +190955,7 @@
           }
         }
       ],
-      "specLocation": "indices/stats/types.ts#L201-L234"
+      "specLocation": "indices/stats/types.ts#L202-L235"
     },
     {
       "kind": "interface",
@@ -201720,7 +201720,7 @@
       ],
       "body": {
         "kind": "value",
-        "codegenName": "chat_completion_request",
+        "codegenName": "chat_completion",
         "value": {
           "kind": "instance_of",
           "type": {
@@ -201846,7 +201846,7 @@
       ],
       "body": {
         "kind": "value",
-        "codegenName": "chat_completion_request",
+        "codegenName": "chat_completion",
         "value": {
           "kind": "instance_of",
           "type": {
@@ -278948,7 +278948,7 @@
           }
         }
       ],
-      "specLocation": "security/get_service_accounts/types.ts#L40-L51"
+      "specLocation": "security/get_service_accounts/types.ts#L41-L52"
     },
     {
       "kind": "request",
@@ -279191,7 +279191,7 @@
           }
         }
       ],
-      "specLocation": "security/get_service_accounts/types.ts#L111-L135"
+      "specLocation": "security/get_service_accounts/types.ts#L112-L136"
     },
     {
       "kind": "interface",
@@ -279225,7 +279225,7 @@
           }
         }
       ],
-      "specLocation": "security/get_service_accounts/types.ts#L137-L147"
+      "specLocation": "security/get_service_accounts/types.ts#L138-L148"
     },
     {
       "kind": "type_alias",
@@ -279234,7 +279234,7 @@
         "name": "ServiceAccountInfo",
         "namespace": "security.get_service_accounts"
       },
-      "specLocation": "security/get_service_accounts/types.ts#L31-L38",
+      "specLocation": "security/get_service_accounts/types.ts#L32-L39",
       "type": {
         "kind": "union_of",
         "items": [
@@ -279256,6 +279256,7 @@
       },
       "variants": {
         "kind": "internal_tag",
+        "defaultTag": "built_in",
         "tag": "type"
       }
     },
@@ -279458,7 +279459,7 @@
           }
         }
       ],
-      "specLocation": "security/get_service_accounts/types.ts#L53-L109"
+      "specLocation": "security/get_service_accounts/types.ts#L54-L110"
     },
     {
       "kind": "interface",
@@ -316670,7 +316671,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L520-L522"
+      "specLocation": "xpack/usage/types.ts#L521-L523"
     },
     {
       "kind": "interface",
@@ -316906,7 +316907,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L524-L527"
+      "specLocation": "xpack/usage/types.ts#L525-L528"
     },
     {
       "kind": "interface",
@@ -316966,7 +316967,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L194-L199"
+      "specLocation": "xpack/usage/types.ts#L195-L200"
     },
     {
       "kind": "interface",
@@ -317000,7 +317001,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L201-L210"
+      "specLocation": "xpack/usage/types.ts#L202-L211"
     },
     {
       "kind": "interface",
@@ -317047,7 +317048,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L212-L228"
+      "specLocation": "xpack/usage/types.ts#L213-L229"
     },
     {
       "kind": "interface",
@@ -317075,7 +317076,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L187-L192"
+      "specLocation": "xpack/usage/types.ts#L188-L193"
     },
     {
       "kind": "interface",
@@ -317122,7 +317123,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L169-L185"
+      "specLocation": "xpack/usage/types.ts#L170-L186"
     },
     {
       "kind": "interface",
@@ -317234,7 +317235,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L131-L167"
+      "specLocation": "xpack/usage/types.ts#L132-L168"
     },
     {
       "kind": "interface",
@@ -317272,7 +317273,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L126-L129"
+      "specLocation": "xpack/usage/types.ts#L127-L130"
     },
     {
       "kind": "interface",
@@ -317392,7 +317393,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L230-L241"
+      "specLocation": "xpack/usage/types.ts#L231-L242"
     },
     {
       "kind": "interface",
@@ -317469,7 +317470,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L529-L539"
+      "specLocation": "xpack/usage/types.ts#L530-L540"
     },
     {
       "kind": "interface",
@@ -317539,7 +317540,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L541-L544"
+      "specLocation": "xpack/usage/types.ts#L542-L545"
     },
     {
       "kind": "interface",
@@ -317626,7 +317627,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L243-L251"
+      "specLocation": "xpack/usage/types.ts#L244-L252"
     },
     {
       "kind": "interface",
@@ -317691,7 +317692,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L253-L259"
+      "specLocation": "xpack/usage/types.ts#L254-L260"
     },
     {
       "kind": "interface",
@@ -317756,7 +317757,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L261-L267"
+      "specLocation": "xpack/usage/types.ts#L262-L268"
     },
     {
       "kind": "interface",
@@ -317788,7 +317789,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L269-L272"
+      "specLocation": "xpack/usage/types.ts#L270-L273"
     },
     {
       "kind": "interface",
@@ -317864,7 +317865,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L274-L281"
+      "specLocation": "xpack/usage/types.ts#L275-L282"
     },
     {
       "kind": "interface",
@@ -318075,7 +318076,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L546-L596"
+      "specLocation": "xpack/usage/types.ts#L547-L597"
     },
     {
       "kind": "interface",
@@ -318166,7 +318167,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L598-L603"
+      "specLocation": "xpack/usage/types.ts#L599-L604"
     },
     {
       "kind": "interface",
@@ -318296,7 +318297,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L605-L626"
+      "specLocation": "xpack/usage/types.ts#L606-L627"
     },
     {
       "kind": "interface",
@@ -318344,7 +318345,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L628-L630"
+      "specLocation": "xpack/usage/types.ts#L629-L631"
     },
     {
       "kind": "interface",
@@ -318403,7 +318404,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L767-L779"
+      "specLocation": "xpack/usage/types.ts#L768-L780"
     },
     {
       "kind": "interface",
@@ -318459,7 +318460,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L805-L815"
+      "specLocation": "xpack/usage/types.ts#L806-L816"
     },
     {
       "kind": "interface",
@@ -318486,7 +318487,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L297-L299"
+      "specLocation": "xpack/usage/types.ts#L298-L300"
     },
     {
       "kind": "interface",
@@ -318521,7 +318522,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L319-L322"
+      "specLocation": "xpack/usage/types.ts#L320-L323"
     },
     {
       "kind": "interface",
@@ -318553,7 +318554,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L314-L317"
+      "specLocation": "xpack/usage/types.ts#L315-L318"
     },
     {
       "kind": "interface",
@@ -318672,7 +318673,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L781-L803"
+      "specLocation": "xpack/usage/types.ts#L782-L804"
     },
     {
       "kind": "interface",
@@ -318725,7 +318726,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L324-L327"
+      "specLocation": "xpack/usage/types.ts#L325-L328"
     },
     {
       "kind": "interface",
@@ -318801,7 +318802,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L632-L638"
+      "specLocation": "xpack/usage/types.ts#L633-L639"
     },
     {
       "kind": "interface",
@@ -318930,7 +318931,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L640-L647"
+      "specLocation": "xpack/usage/types.ts#L641-L648"
     },
     {
       "kind": "interface",
@@ -318951,7 +318952,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L412-L414"
+      "specLocation": "xpack/usage/types.ts#L413-L415"
     },
     {
       "kind": "interface",
@@ -319005,7 +319006,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L334-L339"
+      "specLocation": "xpack/usage/types.ts#L335-L340"
     },
     {
       "kind": "interface",
@@ -319048,7 +319049,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L341-L345"
+      "specLocation": "xpack/usage/types.ts#L342-L346"
     },
     {
       "kind": "interface",
@@ -319069,7 +319070,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L351-L353"
+      "specLocation": "xpack/usage/types.ts#L352-L354"
     },
     {
       "kind": "interface",
@@ -319090,7 +319091,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L347-L349"
+      "specLocation": "xpack/usage/types.ts#L348-L350"
     },
     {
       "kind": "interface",
@@ -319150,7 +319151,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L355-L363"
+      "specLocation": "xpack/usage/types.ts#L356-L364"
     },
     {
       "kind": "interface",
@@ -319204,7 +319205,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L384-L389"
+      "specLocation": "xpack/usage/types.ts#L385-L390"
     },
     {
       "kind": "interface",
@@ -319225,7 +319226,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L391-L393"
+      "specLocation": "xpack/usage/types.ts#L392-L394"
     },
     {
       "kind": "interface",
@@ -319279,7 +319280,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L365-L370"
+      "specLocation": "xpack/usage/types.ts#L366-L371"
     },
     {
       "kind": "interface",
@@ -319322,7 +319323,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L395-L399"
+      "specLocation": "xpack/usage/types.ts#L396-L400"
     },
     {
       "kind": "interface",
@@ -319393,7 +319394,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L372-L382"
+      "specLocation": "xpack/usage/types.ts#L373-L383"
     },
     {
       "kind": "interface",
@@ -319491,7 +319492,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L401-L410"
+      "specLocation": "xpack/usage/types.ts#L402-L411"
     },
     {
       "kind": "interface",
@@ -319523,7 +319524,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L329-L332"
+      "specLocation": "xpack/usage/types.ts#L330-L333"
     },
     {
       "kind": "interface",
@@ -319572,7 +319573,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L649-L652"
+      "specLocation": "xpack/usage/types.ts#L650-L653"
     },
     {
       "kind": "interface",
@@ -319616,7 +319617,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L301-L304"
+      "specLocation": "xpack/usage/types.ts#L302-L305"
     },
     {
       "kind": "interface",
@@ -319681,7 +319682,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L306-L312"
+      "specLocation": "xpack/usage/types.ts#L307-L313"
     },
     {
       "kind": "interface",
@@ -319735,7 +319736,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L416-L421"
+      "specLocation": "xpack/usage/types.ts#L417-L422"
     },
     {
       "kind": "interface",
@@ -319921,7 +319922,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L685-L694"
+      "specLocation": "xpack/usage/types.ts#L686-L695"
     },
     {
       "kind": "interface",
@@ -319942,7 +319943,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L423-L425"
+      "specLocation": "xpack/usage/types.ts#L424-L426"
     },
     {
       "kind": "request",
@@ -320500,7 +320501,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L427-L430"
+      "specLocation": "xpack/usage/types.ts#L428-L431"
     },
     {
       "kind": "interface",
@@ -320530,7 +320531,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L432-L434"
+      "specLocation": "xpack/usage/types.ts#L433-L435"
     },
     {
       "kind": "interface",
@@ -320697,7 +320698,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L436-L451"
+      "specLocation": "xpack/usage/types.ts#L437-L452"
     },
     {
       "kind": "interface",
@@ -320746,7 +320747,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L696-L700"
+      "specLocation": "xpack/usage/types.ts#L697-L701"
     },
     {
       "kind": "interface",
@@ -320916,7 +320917,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L702-L715"
+      "specLocation": "xpack/usage/types.ts#L703-L716"
     },
     {
       "kind": "interface",
@@ -320959,7 +320960,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L453-L457"
+      "specLocation": "xpack/usage/types.ts#L454-L458"
     },
     {
       "kind": "interface",
@@ -320980,7 +320981,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L465-L467"
+      "specLocation": "xpack/usage/types.ts#L466-L468"
     },
     {
       "kind": "interface",
@@ -321134,7 +321135,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L469-L506"
+      "specLocation": "xpack/usage/types.ts#L470-L507"
     },
     {
       "kind": "interface",
@@ -321177,7 +321178,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L508-L512"
+      "specLocation": "xpack/usage/types.ts#L509-L513"
     },
     {
       "kind": "interface",
@@ -321220,7 +321221,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L459-L463"
+      "specLocation": "xpack/usage/types.ts#L460-L464"
     },
     {
       "kind": "interface",
@@ -321258,7 +321259,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L717-L720"
+      "specLocation": "xpack/usage/types.ts#L718-L721"
     },
     {
       "kind": "interface",
@@ -321318,7 +321319,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L654-L657"
+      "specLocation": "xpack/usage/types.ts#L655-L658"
     },
     {
       "kind": "interface",
@@ -321350,7 +321351,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L659-L662"
+      "specLocation": "xpack/usage/types.ts#L660-L663"
     },
     {
       "kind": "interface",
@@ -321399,7 +321400,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L722-L726"
+      "specLocation": "xpack/usage/types.ts#L723-L727"
     },
     {
       "kind": "interface",
@@ -321440,7 +321441,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L742-L754"
+      "specLocation": "xpack/usage/types.ts#L743-L755"
     },
     {
       "kind": "interface",
@@ -321481,7 +321482,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L728-L740"
+      "specLocation": "xpack/usage/types.ts#L729-L741"
     },
     {
       "kind": "interface",
@@ -321530,7 +321531,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L756-L760"
+      "specLocation": "xpack/usage/types.ts#L757-L761"
     },
     {
       "kind": "interface",
@@ -321571,7 +321572,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L680-L683"
+      "specLocation": "xpack/usage/types.ts#L681-L684"
     },
     {
       "kind": "interface",
@@ -321603,7 +321604,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L664-L666"
+      "specLocation": "xpack/usage/types.ts#L665-L667"
     },
     {
       "kind": "interface",
@@ -321690,7 +321691,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L668-L673"
+      "specLocation": "xpack/usage/types.ts#L669-L674"
     },
     {
       "kind": "interface",
@@ -321722,7 +321723,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L675-L678"
+      "specLocation": "xpack/usage/types.ts#L676-L679"
     },
     {
       "kind": "interface",
@@ -321760,7 +321761,7 @@
           }
         }
       ],
-      "specLocation": "xpack/usage/types.ts#L762-L765"
+      "specLocation": "xpack/usage/types.ts#L763-L766"
     },
     {
       "kind": "interface",

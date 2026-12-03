@@ -17,61 +17,101 @@
  * under the License.
  */
 import {ESLintUtils} from '@typescript-eslint/utils';
+import {getJsDoc, tagValue} from '../utils/jsdoc.js';
+import {isRequest, properties, propertyName, propertyType, requestSection, specNamespace} from '../utils/spec.js';
 
 const createRule = ESLintUtils.RuleCreator(name => `https://example.com/rule/${name}`)
 
 /**
- * Finds if selected field has a @codegen_name comment above
- * @param comments - Array of comments from the class
- * @param field - Definition of the field
- * @returns {boolean}
+ * The name that a client gives a member: its `@codegen_name` when it has one, and its own name when it has none.
  */
-function commentAboveFieldHasCodegenName(comments, field) {
-    for (const comment of comments) {
-        if (comment.loc.end.line === field.loc.start.line-1) { // checking the comment is one line above the field
-            if (comment.value && comment.value.includes("@codegen_name")){
-                const newName = comment.value.replaceAll("*","").trim().split(" ")[1]
-                if (newName !== field.name) return true
-            }
-        }
+function clientName(sourceCode, member) {
+    // A comment that ends with `**/` leaves a `*` after the value of the tag, so only the first word counts.
+    const codegenName = tagValue(getJsDoc(sourceCode, member), 'codegen_name')?.split(/\s+/)[0]
+    return codegenName || propertyName(member)
+}
+
+/**
+ * A client converts a name to the naming style of its language, so two names that differ only in letter case
+ * and underscores become one identifier.
+ */
+function sameIdentifier(a, b) {
+    const normalize = name => name.replaceAll('_', '').toLowerCase()
+    return normalize(a) === normalize(b)
+}
+
+/**
+ * The members of a request or a response that a client puts on its type for the endpoint: the properties of the
+ * given sections, and a body that is one value.
+ */
+function endpointTypeMembers(type, sections) {
+    const members = sections.flatMap(section => requestSection(type, section))
+    const body = properties(type).find(property => propertyName(property) === 'body')
+    if (body != null && propertyType(body)?.type !== 'TSTypeLiteral') {
+        members.push(body)
     }
-    return false
+    return members
 }
 
 export default createRule({
     name: 'no-same-name-as-enclosing-type',
     create(context) {
+        // The declaration of a request is `Request` and that of a response is `Response` for each endpoint. A
+        // client names the two types after the endpoint, so the type of `inference.chat_completion` and a member
+        // `chat_completion_request` get the same identifier.
+        function checkEndpointType(type, kind, endpoint, sections) {
+            const typeName = `${endpoint.split('.').pop()}_${kind}`
+            for (const member of endpointTypeMembers(type, sections)) {
+                const name = clientName(context.sourceCode, member)
+                if (sameIdentifier(name, typeName)) {
+                    context.report({
+                        node: member,
+                        messageId: 'shouldNotUseEndpointTypeNameForMemberNames',
+                        data: {name, kind, endpoint}
+                    })
+                }
+            }
+        }
+
         return {
             ClassDeclaration(node) {
                 if (!node.id || !node.id.name) {
                     return; // anonymous class - nothing to check
                 }
-                const services = ESLintUtils.getParserServices(context)
-                const tsClass = services.esTreeNodeToTSNodeMap.get(node);
-                if (!tsClass || !tsClass.members) {
-                    return; // no fields
-                }
                 const className = node.id.name;
-                for (const element of node.body.body) {
-                    if (element.type === "PropertyDefinition" && element.key.name && element.key.type === "Identifier") {
-                        const fieldName = element.key.name
-                        const field = element.key;
-                        if (String(fieldName).toUpperCase() === className.toUpperCase()) {
-                            const sourceCode = context.getSourceCode();
-                            const commentsInside = sourceCode.getCommentsInside(node)
-                            if (!commentsInside || commentsInside.length === 0 || !commentAboveFieldHasCodegenName(commentsInside, field)) {
-                                context.report({
-                                    node,
-                                    messageId: 'shouldNotUseClassNameForFieldNames',
-                                    data: {
-                                        class: className,
-                                        suggestion: 'Either change the class name, or if it\'s not possible, use a different codegen name for the field by commenting it with /** @codegen_name different_name **/.'
-                                    }
-                                })
+                if (className === 'Response') {
+                    // A response has no `@rest_spec_name`. The folders of its file give the endpoint name, which
+                    // the `rest-spec-name-matches-location` rule keeps equal to the name of the request.
+                    const folders = specNamespace(context.filename) ?? []
+                    const endpoint = (folders[0] === '_global' ? folders.slice(1) : folders).join('.')
+                    if (endpoint !== '') {
+                        checkEndpointType(node, 'response', endpoint, ['body'])
+                    }
+                    return;
+                }
+                for (const member of properties(node)) {
+                    if (sameIdentifier(clientName(context.sourceCode, member), className)) {
+                        context.report({
+                            node,
+                            messageId: 'shouldNotUseClassNameForFieldNames',
+                            data: {
+                                class: className,
+                                suggestion: 'Either change the class name, or if it\'s not possible, use a different codegen name for the field by commenting it with /** @codegen_name different_name **/.'
                             }
-                        }
+                        })
                     }
                 }
+            }
+            ,
+            TSInterfaceDeclaration(node) {
+                if (!isRequest(node)) {
+                    return;
+                }
+                const endpoint = tagValue(getJsDoc(context.sourceCode, node), 'rest_spec_name')
+                if (!endpoint) {
+                    return;
+                }
+                checkEndpointType(node, 'request', endpoint, ['path_parts', 'query_parameters', 'body'])
             }
             ,
         }
@@ -79,11 +119,12 @@ export default createRule({
     meta:
         {
             docs: {
-                description: 'Classes having fields with the same name as the class is breaking for some client libraries.'
+                description: 'A class must not have a field with the name of the class, and a request or a response must not have a member with the name `<endpoint>_request` or `<endpoint>_response`. Each gives a member with the name of its enclosing type, which is breaking for some client libraries. The name of a member is its `@codegen_name` when it has one, and the comparison ignores letter case and underscores.'
             }
             ,
             messages: {
-                shouldNotUseClassNameForFieldNames: 'Class "{{class}}" has invalid fields. {{suggestion}}.'
+                shouldNotUseClassNameForFieldNames: 'Class "{{class}}" has invalid fields. {{suggestion}}.',
+                shouldNotUseEndpointTypeNameForMemberNames: 'The member "{{name}}" has the name that a client gives the {{kind}} type of "{{endpoint}}". Use a different codegen name by commenting it with /** @codegen_name different_name */.'
             }
             ,
             type: 'suggestion',
