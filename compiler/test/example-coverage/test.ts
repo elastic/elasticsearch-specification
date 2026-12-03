@@ -18,7 +18,7 @@
  */
 
 import test from 'ava'
-import { analyze, annotation, cells, changedEndpoints, comparison, findings, fromJson, fullReport, hasChanges, removedEndpoints, toJson, Coverage, LANGUAGES } from '../../src/dump/example-coverage'
+import { analyze, annotation, cells, changedEndpoints, comparison, findings, fullReport, hasChanges, removedEndpoints, toJson, Coverage, LANGUAGES } from '../../src/dump/example-coverage'
 import * as model from '../../src/model/metamodel'
 
 // [endpoint name, visibility, request examples as [name, languages], response example count]
@@ -110,20 +110,9 @@ test('the full report has a section per namespace with totals and gaps', t => {
     responseLocation: 'specification/cat.count/Response.ts#L1-L2',
     requestExamples: { C1: LANGUAGES.filter(l => l !== 'C#') },
     okResponseExamples: 1,
-    responseExamples: 1,
     notInClient: [],
     cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, curl: 1, CLI: 1, 'C#': 0, Java: 1, Response: 1 }
   })
-})
-
-test('coverage.json reads back as a baseline', t => {
-  const base = coverage([['a', 'public', [['A1', ['curl', 'Python']]], 1], ['b', 'public', [], 0]], { java: ['a'] })
-  const pr = coverage([['a', 'public', [['A1', ['curl']]], 1]])
-  const stored = fromJson(JSON.parse(JSON.stringify(toJson(base))))
-  t.is(JSON.parse(JSON.stringify(toJson(stored))).endpoints.a.cells.Java, null)
-  t.deepEqual(findings(pr, stored), findings(pr, base))
-  t.is(comparison(pr, stored, findings(pr, base), 100), comparison(pr, base, findings(pr, base), 100))
-  t.throws(() => fromJson({ version: 2, endpoints: {} }))
 })
 
 test('the comparison lists only new and changed endpoints', t => {
@@ -150,13 +139,6 @@ test('a language whose client does not ship the endpoint is not applicable', t =
   t.deepEqual(messages(c, base), [])
   t.true(comparison(c, base, [], 100).includes('1/1 → **unsupported**'))
   t.true(comparison(c, base, [], 100).includes('| Cells unsupported by the client | 0 | 1 |'))
-})
-
-test('deleting the only example with a language is flagged, unless an example is new', t => {
-  const base = coverage([['a', 'public', [['A1', ['Python']], ['A2', ['curl']]], 1]])
-  t.deepEqual(messages(coverage([['a', 'public', [['A2', ['curl']]], 1]]), base), ['warning: `a` lost its Python examples'])
-  // A renamed example (A3) has no alternatives yet.
-  t.deepEqual(messages(coverage([['a', 'public', [['A2', ['curl']], ['A3', []]], 1]]), base), [])
 })
 
 test('removed and no longer public endpoints are reported', t => {
@@ -207,10 +189,4 @@ test('examples only shown in private flavors do not count', t => {
     {}
   )
   t.deepEqual([...(c.get('a')?.requestExamples.keys() ?? [])], ['Everywhere'])
-})
-
-test('examples for other status codes count for findings, not for the Response cell', t => {
-  const c = single({}, {}, { exceptions: [{ statusCodes: [400], examples: { Bad: {} } }] })
-  t.is(c.get('a')?.responseExamples, 1)
-  t.is(cells(c.get('a') as never).Response, 0)
 })

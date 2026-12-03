@@ -25,9 +25,7 @@
 // --unsupported (default docs/examples/unsupportedEndpoints.json) lists the
 // endpoints each client doesn't ship; their cells are unsupported and not counted.
 // Writes report.md and coverage.json to --output (default: output/example-coverage).
-// Only analyze() knows schema.json; everything else works on the coverage that
-// coverage.json holds, so another spec only needs to write that file.
-// With --baseline (a schema.json or a coverage.json) it also compares the schema with its base: it writes the
+// With --baseline (a schema.json) it also compares the schema with its base: it writes the
 // comparison to --report (or stdout) and, inside GitHub Actions, prints
 // annotations, writes the job summary and sets a `has_changes` step output.
 
@@ -60,8 +58,6 @@ export interface EndpointCoverage {
   requestExamples: Map<string, string[]>
   // examples of the 200 response
   okResponseExamples: number
-  // examples of any response, including other status codes
-  responseExamples: number
   // languages whose client doesn't ship the endpoint: not applicable
   notInClient: string[]
 }
@@ -99,7 +95,6 @@ export function analyze (schema: model.Model, unsupported: Unsupported = {}): Co
     // Only examples shown in at least one of the endpoint's public flavors count.
     const shown = (examples?: Record<string, model.Example>): Array<[string, model.Example]> =>
       Object.entries(examples ?? {}).filter(([, ex]) => ex.availability == null || Object.keys(ex.availability).some(f => flavors.includes(f)))
-    const okResponseExamples = shown(response?.examples).length
     const location = (type?: model.Request | model.Response): string | undefined => type == null ? undefined : `specification/${type.specLocation}`
     coverage.set(endpoint.name, {
       namespace: endpoint.name.includes('.') ? endpoint.name.split('.')[0] : '_global',
@@ -107,9 +102,7 @@ export function analyze (schema: model.Model, unsupported: Unsupported = {}): Co
       requestLocation: location(request),
       responseLocation: location(response),
       requestExamples: new Map(shown(request?.examples).map(([name, ex]) => [name, (ex.alternatives ?? []).map(a => a.language)])),
-      okResponseExamples,
-      // Examples for other status codes live on the exceptions.
-      responseExamples: (response?.exceptions ?? []).reduce((n, e) => n + shown(e.examples).length, okResponseExamples),
+      okResponseExamples: shown(response?.examples).length,
       notInClient: notInClient(endpoint.name)
     })
   }
@@ -147,26 +140,14 @@ export function findings (pr: Coverage, base: Coverage): Finding[] {
     if (e.requestExamples.size === 0 && !(knownGap && before.requestExamples.size === 0)) {
       out.push({ level: 'warning', location: e.requestLocation, message: `\`${name}\` has no request examples` })
     }
-    if (e.responseExamples === 0 && !(knownGap && before.responseExamples === 0)) {
+    if (e.okResponseExamples === 0 && !(knownGap && before.okResponseExamples === 0)) {
       out.push({ level: 'notice', location: e.responseLocation, message: `\`${name}\` has no response examples` })
     }
-    const reported = new Set<string>()
     for (const [example, langs] of e.requestExamples) {
       // New and renamed examples have no alternatives until the generate-language-examples workflow runs again.
       const lost = (before?.requestExamples.get(example) ?? []).filter(l => !langs.includes(l) && !e.notInClient.includes(l))
-      lost.forEach(l => reported.add(l))
       if (lost.length > 0) {
         out.push({ level: 'warning', location: e.requestLocation, message: `\`${example}\` (\`${name}\`) lost its ${lost.join(', ')} examples` })
-      }
-    }
-    // A deleted example can take an endpoint's only sample in a language with it. Skipped when the
-    // PR adds or renames an example, since that one has no alternatives yet.
-    const onlyExistingExamples = [...e.requestExamples.keys()].every(ex => before?.requestExamples.has(ex) === true)
-    if (knownGap && e.requestExamples.size > 0 && onlyExistingExamples) {
-      const [was, now] = [cells(before), cells(e)]
-      const lost = LANGUAGES.filter(l => was[l] === 1 && now[l] === 0 && !reported.has(l))
-      if (lost.length > 0) {
-        out.push({ level: 'warning', location: e.requestLocation, message: `\`${name}\` lost its ${lost.join(', ')} examples` })
       }
     }
   }
@@ -233,7 +214,7 @@ export function fullReport (coverage: Coverage): string {
   return lines.join('\n') + '\n'
 }
 
-// The public endpoints' coverage, for tooling and as a baseline: fromJson() reads it back.
+// The public endpoints' coverage, for tooling such as docs-actions' example coverage action.
 // A cell is null when the column doesn't apply.
 export function toJson (coverage: Coverage): object {
   const endpoints = publicEndpoints(coverage)
@@ -251,12 +232,6 @@ export function toJson (coverage: Coverage): object {
       }]
     }))
   }
-}
-
-export function fromJson (json: any): Coverage {
-  if (json.version !== COVERAGE_VERSION) throw new Error(`Unsupported coverage.json version: ${String(json.version)}`)
-  return new Map(Object.entries(json.endpoints).map(([name, { cells: _, ...e }]: [string, any]) =>
-    [name, { ...e, requestExamples: new Map(Object.entries(e.requestExamples)) }]))
 }
 
 // Public endpoints in `pr` that are new, gain or lose their request examples, or whose cells differ from `base`.
@@ -343,12 +318,10 @@ export function annotation ({ level, location, message }: Finding): string {
   return `::${level}${props}::${message.replace(/`/g, '').replace(/%/g, '%25')}`
 }
 
-// `path` is a schema.json or a coverage.json. A missing unsupported-endpoints file
-// (for example on an older base branch) means none.
-async function load (path: string, unsupportedPath: string): Promise<Coverage> {
-  const json = JSON.parse(await readFile(path, 'utf8'))
-  if (json.version != null) return fromJson(json)
-  return analyze(json, await readFile(unsupportedPath, 'utf8').then(JSON.parse, () => ({})))
+// A missing unsupported-endpoints file (for example on an older base branch) means none.
+async function load (schemaPath: string, unsupportedPath: string): Promise<Coverage> {
+  const schema = JSON.parse(await readFile(schemaPath, 'utf8'))
+  return analyze(schema, await readFile(unsupportedPath, 'utf8').then(JSON.parse, () => ({})))
 }
 
 async function run (): Promise<void> {
