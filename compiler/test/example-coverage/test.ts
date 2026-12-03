@@ -141,15 +141,15 @@ test('a language whose client does not ship the endpoint is not applicable', t =
   const unsupported = { csharp: ['cat.help'] }
   const c = coverage([['cat.help', 'public', [['H1', LANGUAGES.filter(l => l !== 'C#')]], 1]], unsupported)
   const report = fullReport(c)
-  t.true(report.includes('| `cat.help` | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 0/0 | 1/1 | 1/1 | 8/8 |'))
+  t.true(report.includes('| `cat.help` | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | unsupported | 1/1 | 1/1 | 8/8 |'))
   t.true(report.includes('**Total: 8/8 (100.0%)**'))
-  t.true(report.includes('- Not in client, not counted: `cat.help` (C#)'))
+  t.true(report.includes('- Unsupported by the client, not counted: `cat.help` (C#)'))
   t.false(report.includes('Missing languages'))
   // Losing C# to "not in client" is not a lost language.
   const base = coverage([['cat.help', 'public', [['H1', LANGUAGES]], 1]])
   t.deepEqual(messages(c, base), [])
-  t.true(comparison(c, base, [], 100).includes('1/1 → **0/0**'))
-  t.true(comparison(c, base, [], 100).includes('| Cells not counted (0/0) | 0 | 1 |'))
+  t.true(comparison(c, base, [], 100).includes('1/1 → **unsupported**'))
+  t.true(comparison(c, base, [], 100).includes('| Cells unsupported by the client | 0 | 1 |'))
 })
 
 test('deleting the only example with a language is flagged, unless an example is new', t => {
