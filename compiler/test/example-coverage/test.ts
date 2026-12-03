@@ -18,7 +18,7 @@
  */
 
 import test from 'ava'
-import { analyze, cells, fullReport, toJson, Coverage, LANGUAGES } from '../../src/dump/example-coverage'
+import { analyze, cells, toJson, Coverage, LANGUAGES } from '../../src/dump/example-coverage'
 import * as model from '../../src/model/metamodel'
 
 // [endpoint name, visibility, request examples as [name, languages], response example count]
@@ -56,15 +56,8 @@ test('a language counts once any request example has it', t => {
   t.deepEqual(cells(c as never), { Python: 1, JavaScript: 0, Ruby: 0, PHP: 0, Java: 0, 'C#': 0, curl: 1, CLI: 0, Response: 1 })
 })
 
-test('the full report has a section per namespace with totals and gaps', t => {
+test('coverage.json has the public endpoints, their cells and totals', t => {
   const c = coverage([['cat.help', 'public', [], 0], ['cat.count', 'public', [['C1', LANGUAGES.filter(l => l !== 'C#')]], 1], ['search', 'public', [['S1', LANGUAGES]], 1], ['hidden', 'private', [], 0]])
-  const report = fullReport(c)
-  t.true(report.includes('**Total: 17/27 (63.0%)**'))
-  t.true(report.includes('| `cat.help` | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/9 |'))
-  t.true(report.includes('## _global'))
-  t.true(report.includes('Section total: 8/18'))
-  t.true(report.includes('- No request example: `cat.help`\n- Missing languages: `cat.count` (C#)\n- No response example: `cat.help`'))
-  t.false(report.includes('hidden'))
   const json = toJson(c) as any
   t.like(json, { version: 1, columns: [...LANGUAGES, 'Response'], found: 17, required: 27 })
   t.deepEqual(Object.keys(json.endpoints), ['cat.count', 'cat.help', 'search'])
@@ -84,11 +77,7 @@ test('the full report has a section per namespace with totals and gaps', t => {
 test('a language whose client does not ship the endpoint is not applicable', t => {
   const unsupported = { csharp: ['cat.help'] }
   const c = coverage([['cat.help', 'public', [['H1', LANGUAGES.filter(l => l !== 'C#')]], 1]], unsupported)
-  const report = fullReport(c)
-  t.true(report.includes('| `cat.help` | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | unsupported | 1/1 | 1/1 | 8/8 |'))
-  t.true(report.includes('**Total: 8/8 (100.0%)**'))
-  t.true(report.includes('- Unsupported by the client, not counted: `cat.help` (C#)'))
-  t.false(report.includes('Missing languages'))
+  t.like(toJson(c), { found: 8, required: 8 })
   t.is((toJson(c) as any).endpoints['cat.help'].cells['C#'], null)
 })
 

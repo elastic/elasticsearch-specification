@@ -52,6 +52,16 @@ jobs:
         make transform-to-openapi
         make filter-for-serverless
 
+    # The shared action renders the full report from coverage.json, as for the other products' specs.
+    # Branches without the coverage script have no coverage.json.
+    - name: Write the example coverage report
+      if: hashFiles('output/example-coverage/coverage.json') != ''
+      uses: elastic/docs-actions/openapi/example-coverage@v1
+      with:
+        spec-path: output/example-coverage/coverage.json
+        report-path: output/example-coverage/report.md
+        comment: 'false'
+
     - name: Check for Changed Files
       id: changes
       run: |
