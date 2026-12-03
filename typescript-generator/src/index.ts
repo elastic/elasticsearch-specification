@@ -17,8 +17,6 @@
  * under the License.
  */
 
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
-
 import assert from 'assert'
 import { writeFileSync, readFileSync } from 'fs'
 import { join } from 'path'
@@ -359,7 +357,7 @@ function replaceGenerics (value: M.ValueOf, map: Map<M.TypeName, M.ValueOf>): M.
 }
 
 function lookupBehavior (type: M.Interface, name: string): M.Inherits | null {
-  if (!type.attachedBehaviors?.includes(name)) return null // eslint-disable-line
+  if (!type.attachedBehaviors?.includes(name)) return null
   if (Array.isArray(type.behaviors)) {
     const behavior = type.behaviors.find(i => i.type.name === name)
     if (behavior != null) return behavior
