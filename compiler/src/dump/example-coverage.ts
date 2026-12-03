@@ -38,8 +38,9 @@ const COVERAGE_VERSION = 1
 // Language slug -> name, shared with docs/examples/generate-language-examples.js.
 const SLUGS: Record<string, string> = JSON.parse(readFileSync(join(__dirname, '..', '..', '..', 'docs', 'examples', 'languages.json'), 'utf8'))
 export const LANGUAGES = Object.values(SLUGS)
-// Each public endpoint needs one example per language, and a 200-response example.
-export const COLUMNS = [...LANGUAGES, 'Response']
+// Each public endpoint needs a request example, one alternative per language, and a 200-response example.
+// The Request column also makes a first request example a change before its alternatives are generated.
+export const COLUMNS = [...LANGUAGES, 'Request', 'Response']
 
 // Language slug -> endpoints that client doesn't ship (docs/examples/unsupportedEndpoints.json).
 export type Unsupported = Record<string, string[]>
@@ -108,6 +109,7 @@ export function cells (e: EndpointCoverage): Record<string, number> {
     const has = examples.some(langs => langs.includes(l))
     if (has || !e.notInClient.includes(l)) out[l] = has ? 1 : 0
   }
+  out.Request = e.requestExamples.size > 0 ? 1 : 0
   out.Response = e.okResponseExamples > 0 ? 1 : 0
   return out
 }
