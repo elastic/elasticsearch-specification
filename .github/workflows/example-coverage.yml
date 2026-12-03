@@ -1,7 +1,8 @@
 name: Example coverage
 
-# Compiles the schema for the PR and for its base, then reports which public
-# endpoints change example coverage and warns about new gaps. Never fails the
+# Compiles the schema for the PR and for its base, measures the example coverage
+# of each, and compares them with elastic/docs-actions' openapi/example-coverage
+# action: warnings on new gaps, the job summary and a PR comment. Never fails the
 # build. The full report for each branch is in output/example-coverage.
 
 on:
@@ -16,7 +17,7 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write # To create/update the PR comment
+  pull-requests: write # For the action's pull request comment
 
 jobs:
   example-coverage:
@@ -71,36 +72,22 @@ jobs:
           npm ci --prefix compiler
           npm run generate-schema --prefix compiler -- --spec ../specification/ --output "$RUNNER_TEMP/pr/"
 
-      # npm runs the script from compiler/, so every path is absolute.
-      - name: Check example coverage
-        id: coverage
+      # npm runs the script from compiler/, so every path is absolute. The base's coverage is measured
+      # with this pull request's script, since the base may not have it, and goes under the base
+      # checkout because the action takes paths relative to the workspace.
+      - name: Measure example coverage
         run: |
           npm run example-coverage --silent --prefix compiler -- \
+            --schema "$RUNNER_TEMP/base/schema/schema.json" \
+            --unsupported "$GITHUB_WORKSPACE/base/docs/examples/unsupportedEndpoints.json" \
+            --output "$GITHUB_WORKSPACE/base/output/example-coverage/"
+          npm run example-coverage --silent --prefix compiler -- \
             --schema "$RUNNER_TEMP/pr/schema/schema.json" \
-            --baseline "$RUNNER_TEMP/base/schema/schema.json" \
-            --baseline-unsupported "$GITHUB_WORKSPACE/base/docs/examples/unsupportedEndpoints.json" \
-            --output "$RUNNER_TEMP/report/" \
-            --report "$RUNNER_TEMP/example-coverage.md"
+            --output "$GITHUB_WORKSPACE/output/example-coverage/"
 
-      # Fork PRs get a read-only token: they still get annotations and the job summary.
-      - name: Find existing comment
-        if: github.event.pull_request.head.repo.full_name == github.repository
-        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad # v4.0.0
-        id: find-comment
+      # Warnings on new gaps, the job summary, and the pull request comment (not for forks).
+      - name: Compare with the base
+        uses: elastic/docs-actions/openapi/example-coverage@v1
         with:
-          issue-number: ${{ github.event.pull_request.number }}
-          comment-author: 'github-actions[bot]'
-          body-includes: '<!-- example-coverage-report -->'
-
-      # Comment only when there's something to say, or to clear an earlier report.
-      - name: Create or update comment
-        if: >-
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          (steps.coverage.outputs.has_changes == 'true' || steps.find-comment.outputs.comment-id != '')
-        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          comment-id: ${{ steps.find-comment.outputs.comment-id }}
-          issue-number: ${{ github.event.pull_request.number }}
-          body-path: ${{ runner.temp }}/example-coverage.md
-          edit-mode: replace
+          spec-path: output/example-coverage/coverage.json
+          base-path: base/output/example-coverage/coverage.json

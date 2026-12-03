@@ -20,23 +20,18 @@
 // Reports the example coverage of the public endpoints in a compiled schema.
 //
 // Usage: npm run example-coverage --prefix compiler -- [--schema <schema.json>] [--unsupported <json>] [--output <dir>]
-//          [--baseline <schema.json> [--baseline-unsupported <json>] [--report <comparison.md>]]
 //
 // --unsupported (default docs/examples/unsupportedEndpoints.json) lists the
 // endpoints each client doesn't ship; their cells are unsupported and not counted.
 // Writes report.md and coverage.json to --output (default: output/example-coverage).
-// With --baseline (a schema.json) it also compares the schema with its base: it writes the
-// comparison to --report (or stdout) and, inside GitHub Actions, prints
-// annotations, writes the job summary and sets a `has_changes` step output.
+// The pull request check compares two coverage.json files with elastic/docs-actions' openapi/example-coverage action.
 
 import { readFileSync } from 'fs'
-import { readFile, writeFile, appendFile, mkdir } from 'fs/promises'
+import { readFile, writeFile, mkdir } from 'fs/promises'
 import { join } from 'path'
 import { argv } from 'zx'
 import * as model from '../model/metamodel'
 
-export const MARKER = '<!-- example-coverage-report -->'
-const MAX_LISTED = 100 // keeps the PR comment under GitHub's size limit
 const COVERAGE_VERSION = 1
 
 // Language slug -> name, shared with docs/examples/generate-language-examples.js.
@@ -64,12 +59,6 @@ export interface EndpointCoverage {
 
 // endpoint name -> coverage
 export type Coverage = Map<string, EndpointCoverage>
-
-export interface Finding {
-  level: 'warning' | 'notice'
-  location?: string
-  message: string
-}
 
 // The flavors in which something shows up in the public docs. A missing
 // availability means unrestricted; an empty one means no flavor, as in
@@ -130,34 +119,6 @@ const requiredOf = (endpoints: Array<[string, EndpointCoverage]>): number => end
 const pct = (n: number, d: number): string => d === 0 ? 'n/a' : `${n}/${d} (${(100 * n / d).toFixed(1)}%)`
 const publicEndpoints = (c: Coverage): Array<[string, EndpointCoverage]> =>
   [...c].filter(([, e]) => e.public).sort(([a], [b]) => a.localeCompare(b))
-
-// Coverage problems in `pr` that `base` didn't already have.
-export function findings (pr: Coverage, base: Coverage): Finding[] {
-  const out: Finding[] = []
-  for (const [name, e] of publicEndpoints(pr)) {
-    const before = base.get(name)
-    const knownGap = before?.public === true
-    if (e.requestExamples.size === 0 && !(knownGap && before.requestExamples.size === 0)) {
-      out.push({ level: 'warning', location: e.requestLocation, message: `\`${name}\` has no request examples` })
-    }
-    if (e.okResponseExamples === 0 && !(knownGap && before.okResponseExamples === 0)) {
-      out.push({ level: 'notice', location: e.responseLocation, message: `\`${name}\` has no response examples` })
-    }
-    for (const [example, langs] of e.requestExamples) {
-      // New and renamed examples have no alternatives until the generate-language-examples workflow runs again.
-      const lost = (before?.requestExamples.get(example) ?? []).filter(l => !langs.includes(l) && !e.notInClient.includes(l))
-      if (lost.length > 0) {
-        out.push({ level: 'warning', location: e.requestLocation, message: `\`${example}\` (\`${name}\`) lost its ${lost.join(', ')} examples` })
-      }
-    }
-  }
-  return out
-}
-
-// Endpoints public in `base` that `pr` removes or makes private in every flavor.
-export function removedEndpoints (pr: Coverage, base: Coverage): string[] {
-  return publicEndpoints(base).filter(([name]) => pr.get(name)?.public !== true).map(([name]) => name)
-}
 
 // Gaps grouped by reason, each listing the affected endpoints.
 function gaps (endpoints: Array<[string, EndpointCoverage]>): Map<string, string[]> {
@@ -236,90 +197,6 @@ export function toJson (coverage: Coverage): object {
   }
 }
 
-// Public endpoints in `pr` that are new, gain or lose their request examples, or whose cells differ from `base`.
-export function changedEndpoints (pr: Coverage, base: Coverage): string[] {
-  return publicEndpoints(pr)
-    .filter(([name, e]) => {
-      const before = base.get(name)
-      return before?.public !== true ||
-        (before.requestExamples.size > 0) !== (e.requestExamples.size > 0) ||
-        COLUMNS.some(col => cells(before)[col] !== cells(e)[col])
-    })
-    .map(([name]) => name)
-}
-
-// Whether `pr` changes anything the comparison reports.
-export function hasChanges (pr: Coverage, base: Coverage, found: Finding[]): boolean {
-  return found.length > 0 || changedEndpoints(pr, base).length > 0 || removedEndpoints(pr, base).length > 0
-}
-
-// The pull request comment: totals, the endpoints whose cells changed, and the findings.
-export function comparison (pr: Coverage, base: Coverage, found: Finding[], limit: number): string {
-  const totals = (c: Coverage): string[] => {
-    const endpoints = publicEndpoints(c)
-    return [
-      pct(foundOf(endpoints), requiredOf(endpoints)),
-      pct(endpoints.filter(([, e]) => e.requestExamples.size > 0).length, endpoints.length),
-      pct(endpoints.filter(([, e]) => e.okResponseExamples > 0).length, endpoints.length),
-      String(endpoints.length * COLUMNS.length - requiredOf(endpoints))
-    ]
-  }
-  const [prTotals, baseTotals] = [totals(pr), totals(base)]
-  const labels = ['Cells covered', 'With a request example', 'With a 200-response example', 'Cells unsupported by the client']
-  const lines = [
-    MARKER,
-    '## Example coverage',
-    '',
-    '| Public endpoints | Base | This PR |',
-    '| --- | --- | --- |',
-    ...labels.map((label, i) => `| ${label} | ${baseTotals[i]} | ${prTotals[i]} |`),
-    '',
-    'Each cell is found/required. A cell is unsupported when the client doesn\'t ship the endpoint (`docs/examples/unsupportedEndpoints.json`), so it doesn\'t count as a gap.',
-    ''
-  ]
-  const changed = changedEndpoints(pr, base)
-  const removed = removedEndpoints(pr, base)
-  if (!hasChanges(pr, base, found)) {
-    lines.push('No example coverage changes.')
-  }
-  if (changed.length > 0) {
-    lines.push('<details>', `<summary><strong>${changed.length} changed endpoint${changed.length === 1 ? '' : 's'}</strong></summary>`, '', ...header)
-    for (const name of changed.slice(0, limit)) {
-      const e = pr.get(name) as EndpointCoverage
-      const now = cells(e)
-      const was = base.get(name)?.public === true ? base.get(name) as EndpointCoverage : undefined
-      const before = was == null ? undefined : cells(was)
-      const diff = (col: string): string => before == null || before[col] === now[col] ? cell(now, col) : `${cell(before, col)} → **${cell(now, col)}**`
-      const tag = was == null ? ' (new)' : was.requestExamples.size === 0 && e.requestExamples.size > 0 ? ' (first request example)' : ''
-      lines.push(`| \`${name}\`${tag} | ${COLUMNS.map(diff).join(' | ')} | ${sum(now)}/${required(now)} |`)
-    }
-    if (changed.length > limit) lines.push('', `…and ${changed.length - limit} more, see the job summary.`)
-    lines.push('', '</details>', '')
-  }
-  if (removed.length > 0) {
-    lines.push(`### ${removed.length} removed or no longer public endpoint${removed.length === 1 ? '' : 's'}`, '')
-    lines.push(removed.slice(0, limit).map(name => `\`${name}\``).join(', ') + (removed.length > limit ? `, …and ${removed.length - limit} more` : ''), '')
-  }
-  if (found.length > 0) {
-    lines.push(`### ${found.length} finding${found.length === 1 ? '' : 's'}`, '')
-    for (const f of found.slice(0, limit)) {
-      lines.push(`- ${f.level === 'warning' ? ':warning:' : ':information_source:'} ${f.message}`)
-    }
-    if (found.length > limit) lines.push(`- …and ${found.length - limit} more, see the job summary.`)
-    lines.push('')
-  }
-  lines.push('> Language examples are generated by the `generate-language-examples` workflow, which runs on demand, so new or renamed request examples aren\'t expected to have them yet.')
-  return lines.join('\n') + '\n'
-}
-
-// A GitHub Actions workflow command.
-export function annotation ({ level, location, message }: Finding): string {
-  const [file, lines] = (location ?? '').split('#L')
-  const line = parseInt(lines, 10)
-  const props = file !== '' ? ` file=${file},line=${Number.isNaN(line) ? 1 : line},title=Example coverage` : ''
-  return `::${level}${props}::${message.replace(/`/g, '').replace(/%/g, '%25')}`
-}
-
 // A missing unsupported-endpoints file (for example on an older base branch) means none.
 async function load (schemaPath: string, unsupportedPath: string): Promise<Coverage> {
   const schema = JSON.parse(await readFile(schemaPath, 'utf8'))
@@ -333,22 +210,6 @@ async function run (): Promise<void> {
   await mkdir(outputDir, { recursive: true })
   await writeFile(join(outputDir, 'report.md'), fullReport(pr))
   await writeFile(join(outputDir, 'coverage.json'), JSON.stringify(toJson(pr), null, 2) + '\n')
-  if (argv.baseline == null) return
-
-  const base = await load(argv.baseline, argv['baseline-unsupported'] ?? '')
-  const found = findings(pr, base)
-  if (process.env.GITHUB_ACTIONS === 'true') found.forEach(f => console.log(annotation(f)))
-  if (argv.report != null) {
-    await writeFile(argv.report, comparison(pr, base, found, MAX_LISTED))
-  } else {
-    process.stdout.write(comparison(pr, base, found, Infinity))
-  }
-  if (process.env.GITHUB_STEP_SUMMARY != null) {
-    await appendFile(process.env.GITHUB_STEP_SUMMARY, comparison(pr, base, found, Infinity))
-  }
-  if (process.env.GITHUB_OUTPUT != null) {
-    await appendFile(process.env.GITHUB_OUTPUT, `has_changes=${String(hasChanges(pr, base, found))}\n`)
-  }
 }
 
 if (require.main === module) {

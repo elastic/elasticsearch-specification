@@ -18,7 +18,7 @@
  */
 
 import test from 'ava'
-import { analyze, annotation, cells, changedEndpoints, comparison, findings, fullReport, hasChanges, removedEndpoints, toJson, Coverage, LANGUAGES } from '../../src/dump/example-coverage'
+import { analyze, cells, fullReport, toJson, Coverage, LANGUAGES } from '../../src/dump/example-coverage'
 import * as model from '../../src/model/metamodel'
 
 // [endpoint name, visibility, request examples as [name, languages], response example count]
@@ -51,41 +51,6 @@ function coverage (entries: Entry[], unsupported = {}): Coverage {
   return analyze({ types, endpoints } as unknown as model.Model, unsupported)
 }
 
-const messages = (pr: Coverage, base: Coverage): string[] => findings(pr, base).map(f => `${f.level}: ${f.message}`)
-
-test('existing gaps are not reported again', t => {
-  const c = coverage([['a', 'public', [], 0]])
-  t.deepEqual(messages(c, c), [])
-})
-
-test('new public endpoint without examples is flagged', t => {
-  const pr = coverage([['a', 'public', [], 0], ['b', 'private', [], 0]])
-  t.deepEqual(messages(pr, coverage([])), [
-    'warning: `a` has no request examples',
-    'notice: `a` has no response examples'
-  ])
-})
-
-test('endpoint made public without examples is flagged', t => {
-  const base = coverage([['a', 'private', [], 1]])
-  const pr = coverage([['a', 'public', [], 1]])
-  t.deepEqual(messages(pr, base), ['warning: `a` has no request examples'])
-})
-
-test('removed examples and lost languages are flagged', t => {
-  const base = coverage([['a', 'public', [['A1', ['curl', 'Python']]], 1], ['b', 'public', [['B1', []]], 1]])
-  const pr = coverage([['a', 'public', [['A1', ['curl']]], 1], ['b', 'public', [], 1]])
-  t.deepEqual(messages(pr, base), [
-    'warning: `A1` (`a`) lost its Python examples',
-    'warning: `b` has no request examples'
-  ])
-})
-
-test('annotations point at the spec file', t => {
-  const [finding] = findings(coverage([['a', 'public', [], 1]]), coverage([]))
-  t.is(annotation(finding), '::warning file=specification/a/Request.ts,line=5,title=Example coverage::a has no request examples')
-})
-
 test('a language counts once any request example has it', t => {
   const c = coverage([['a', 'public', [['A1', ['curl']], ['A2', ['Python']]], 1]]).get('a')
   t.deepEqual(cells(c as never), { Python: 1, JavaScript: 0, Ruby: 0, PHP: 0, Java: 0, 'C#': 0, curl: 1, CLI: 0, Response: 1 })
@@ -116,17 +81,6 @@ test('the full report has a section per namespace with totals and gaps', t => {
   })
 })
 
-test('the comparison lists only new and changed endpoints', t => {
-  const base = coverage([['a', 'public', [['A1', ['curl']]], 1], ['b', 'public', [], 0]])
-  const pr = coverage([['a', 'public', [], 1], ['b', 'public', [], 0], ['c', 'public', [], 0]])
-  t.deepEqual(changedEndpoints(pr, base), ['a', 'c'])
-  const body = comparison(pr, base, findings(pr, base), 100)
-  t.true(body.includes('| `a` | 0/1 | 0/1 | 0/1 | 0/1 | 1/1 → **0/1** | 0/1 | 0/1 | 0/1 | 1/1 | 1/9 |'))
-  t.true(body.includes('| `c` (new) |'))
-  t.true(body.includes('<details>\n<summary><strong>2 changed endpoints</strong></summary>'))
-  t.true(comparison(base, base, [], 100).includes('No example coverage changes.'))
-})
-
 test('a language whose client does not ship the endpoint is not applicable', t => {
   const unsupported = { csharp: ['cat.help'] }
   const c = coverage([['cat.help', 'public', [['H1', LANGUAGES.filter(l => l !== 'C#')]], 1]], unsupported)
@@ -135,29 +89,7 @@ test('a language whose client does not ship the endpoint is not applicable', t =
   t.true(report.includes('**Total: 8/8 (100.0%)**'))
   t.true(report.includes('- Unsupported by the client, not counted: `cat.help` (C#)'))
   t.false(report.includes('Missing languages'))
-  // Losing C# to "not in client" is not a lost language.
-  const base = coverage([['cat.help', 'public', [['H1', LANGUAGES]], 1]])
-  t.deepEqual(messages(c, base), [])
-  t.true(comparison(c, base, [], 100).includes('1/1 → **unsupported**'))
-  t.true(comparison(c, base, [], 100).includes('| Cells unsupported by the client | 0 | 1 |'))
-})
-
-test('removed and no longer public endpoints are reported', t => {
-  const base = coverage([['a', 'public', [], 0], ['b', 'public', [], 0]])
-  const pr = coverage([['b', 'private', [], 0]])
-  t.deepEqual(removedEndpoints(pr, base), ['a', 'b'])
-  t.true(hasChanges(pr, base, findings(pr, base)))
-  const body = comparison(pr, base, findings(pr, base), 100)
-  t.true(body.includes('### 2 removed or no longer public endpoints'))
-  t.false(body.includes('No example coverage changes.'))
-})
-
-test('a first request example without alternatives is a change', t => {
-  const base = coverage([['a', 'public', [], 1]])
-  const pr = coverage([['a', 'public', [['A1', []]], 1]])
-  t.deepEqual(changedEndpoints(pr, base), ['a'])
-  t.true(hasChanges(pr, base, findings(pr, base)))
-  t.true(comparison(pr, base, [], 100).includes('| `a` (first request example) |'))
+  t.is((toJson(c) as any).endpoints['cat.help'].cells['C#'], null)
 })
 
 test('each slug maps to its language column', t => {
