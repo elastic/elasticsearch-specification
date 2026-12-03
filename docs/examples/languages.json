@@ -4,6 +4,7 @@
   "ruby": "Ruby",
   "php": "PHP",
   "curl": "curl",
+  "cli": "CLI",
   "csharp": "C#",
   "java": "Java"
 }

@@ -88,20 +88,20 @@ test('annotations point at the spec file', t => {
 
 test('a language counts once any request example has it', t => {
   const c = coverage([['a', 'public', [['A1', ['curl']], ['A2', ['Python']]], 1]]).get('a')
-  t.deepEqual(cells(c as never), { Python: 1, JavaScript: 0, Ruby: 0, PHP: 0, Java: 0, 'C#': 0, curl: 1, Response: 1 })
+  t.deepEqual(cells(c as never), { Python: 1, JavaScript: 0, Ruby: 0, PHP: 0, Java: 0, 'C#': 0, curl: 1, CLI: 0, Response: 1 })
 })
 
 test('the full report has a section per namespace with totals and gaps', t => {
   const c = coverage([['cat.help', 'public', [], 0], ['cat.count', 'public', [['C1', LANGUAGES.filter(l => l !== 'C#')]], 1], ['search', 'public', [['S1', LANGUAGES]], 1], ['hidden', 'private', [], 0]])
   const report = fullReport(c)
-  t.true(report.includes('**Total: 15/24 (62.5%)**'))
-  t.true(report.includes('| `cat.help` | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/8 |'))
+  t.true(report.includes('**Total: 17/27 (63.0%)**'))
+  t.true(report.includes('| `cat.help` | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/9 |'))
   t.true(report.includes('## _global'))
-  t.true(report.includes('Section total: 7/16'))
+  t.true(report.includes('Section total: 8/18'))
   t.true(report.includes('- No request example: `cat.help`\n- Missing languages: `cat.count` (C#)\n- No response example: `cat.help`'))
   t.false(report.includes('hidden'))
   const json = toJson(c) as any
-  t.like(json, { version: 1, columns: [...LANGUAGES, 'Response'], found: 15, required: 24 })
+  t.like(json, { version: 1, columns: [...LANGUAGES, 'Response'], found: 17, required: 27 })
   t.deepEqual(Object.keys(json.endpoints), ['cat.count', 'cat.help', 'search'])
   t.deepEqual(json.endpoints['cat.count'], {
     namespace: 'cat',
@@ -112,7 +112,7 @@ test('the full report has a section per namespace with totals and gaps', t => {
     okResponseExamples: 1,
     responseExamples: 1,
     notInClient: [],
-    cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, curl: 1, 'C#': 0, Java: 1, Response: 1 }
+    cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, curl: 1, CLI: 1, 'C#': 0, Java: 1, Response: 1 }
   })
 })
 
@@ -131,8 +131,9 @@ test('the comparison lists only new and changed endpoints', t => {
   const pr = coverage([['a', 'public', [], 1], ['b', 'public', [], 0], ['c', 'public', [], 0]])
   t.deepEqual(changedEndpoints(pr, base), ['a', 'c'])
   const body = comparison(pr, base, findings(pr, base), 100)
-  t.true(body.includes('| `a` | 0/1 | 0/1 | 0/1 | 0/1 | 1/1 → **0/1** | 0/1 | 0/1 | 1/1 | 1/8 |'))
+  t.true(body.includes('| `a` | 0/1 | 0/1 | 0/1 | 0/1 | 1/1 → **0/1** | 0/1 | 0/1 | 0/1 | 1/1 | 1/9 |'))
   t.true(body.includes('| `c` (new) |'))
+  t.true(body.includes('<details>\n<summary><strong>2 changed endpoints</strong></summary>'))
   t.true(comparison(base, base, [], 100).includes('No example coverage changes.'))
 })
 
@@ -140,14 +141,15 @@ test('a language whose client does not ship the endpoint is not applicable', t =
   const unsupported = { csharp: ['cat.help'] }
   const c = coverage([['cat.help', 'public', [['H1', LANGUAGES.filter(l => l !== 'C#')]], 1]], unsupported)
   const report = fullReport(c)
-  t.true(report.includes('| `cat.help` | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 0/0 | 1/1 | 1/1 | 7/7 |'))
-  t.true(report.includes('**Total: 7/7 (100.0%)**'))
+  t.true(report.includes('| `cat.help` | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 0/0 | 1/1 | 1/1 | 8/8 |'))
+  t.true(report.includes('**Total: 8/8 (100.0%)**'))
   t.true(report.includes('- Not in client, not counted: `cat.help` (C#)'))
   t.false(report.includes('Missing languages'))
   // Losing C# to "not in client" is not a lost language.
   const base = coverage([['cat.help', 'public', [['H1', LANGUAGES]], 1]])
   t.deepEqual(messages(c, base), [])
   t.true(comparison(c, base, [], 100).includes('1/1 → **0/0**'))
+  t.true(comparison(c, base, [], 100).includes('| Cells not counted (0/0) | 0 | 1 |'))
 })
 
 test('deleting the only example with a language is flagged, unless an example is new', t => {

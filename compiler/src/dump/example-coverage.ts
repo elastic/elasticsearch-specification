@@ -283,17 +283,21 @@ export function comparison (pr: Coverage, base: Coverage, found: Finding[], limi
     return [
       pct(foundOf(endpoints), requiredOf(endpoints)),
       pct(endpoints.filter(([, e]) => e.requestExamples.size > 0).length, endpoints.length),
-      pct(endpoints.filter(([, e]) => e.okResponseExamples > 0).length, endpoints.length)
+      pct(endpoints.filter(([, e]) => e.okResponseExamples > 0).length, endpoints.length),
+      String(endpoints.length * COLUMNS.length - requiredOf(endpoints))
     ]
   }
   const [prTotals, baseTotals] = [totals(pr), totals(base)]
+  const labels = ['Cells covered', 'With a request example', 'With a 200-response example', 'Cells not counted (0/0)']
   const lines = [
     MARKER,
     '## Example coverage',
     '',
     '| Public endpoints | Base | This PR |',
     '| --- | --- | --- |',
-    ...['Cells covered', 'With a request example', 'With a 200-response example'].map((label, i) => `| ${label} | ${baseTotals[i]} | ${prTotals[i]} |`),
+    ...labels.map((label, i) => `| ${label} | ${baseTotals[i]} | ${prTotals[i]} |`),
+    '',
+    'Each cell is found/required. A cell is 0/0 when the client doesn\'t ship the endpoint (`docs/examples/unsupportedEndpoints.json`), so it doesn\'t count as a gap.',
     ''
   ]
   const changed = changedEndpoints(pr, base)
@@ -302,7 +306,7 @@ export function comparison (pr: Coverage, base: Coverage, found: Finding[], limi
     lines.push('No example coverage changes.')
   }
   if (changed.length > 0) {
-    lines.push(`### ${changed.length} changed endpoint${changed.length === 1 ? '' : 's'}`, '', ...header)
+    lines.push('<details>', `<summary><strong>${changed.length} changed endpoint${changed.length === 1 ? '' : 's'}</strong></summary>`, '', ...header)
     for (const name of changed.slice(0, limit)) {
       const e = pr.get(name) as EndpointCoverage
       const now = cells(e)
@@ -313,7 +317,7 @@ export function comparison (pr: Coverage, base: Coverage, found: Finding[], limi
       lines.push(`| \`${name}\`${tag} | ${COLUMNS.map(diff).join(' | ')} | ${sum(now)}/${required(now)} |`)
     }
     if (changed.length > limit) lines.push('', `…and ${changed.length - limit} more, see the job summary.`)
-    lines.push('')
+    lines.push('', '</details>', '')
   }
   if (removed.length > 0) {
     lines.push(`### ${removed.length} removed or no longer public endpoint${removed.length === 1 ? '' : 's'}`, '')
