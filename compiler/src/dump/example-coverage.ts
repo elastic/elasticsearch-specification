@@ -227,6 +227,8 @@ export function toJson (coverage: Coverage): object {
       const c = cells(e)
       return [name, {
         ...e,
+        // Where a gap is fixed: the request, since that's where examples and their alternatives go.
+        location: e.requestLocation,
         cells: Object.fromEntries(COLUMNS.map(col => [col, c[col] ?? null])),
         requestExamples: Object.fromEntries(e.requestExamples)
       }]

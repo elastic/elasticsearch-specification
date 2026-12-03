@@ -111,6 +111,7 @@ test('the full report has a section per namespace with totals and gaps', t => {
     requestExamples: { C1: LANGUAGES.filter(l => l !== 'C#') },
     okResponseExamples: 1,
     notInClient: [],
+    location: 'specification/cat.count/Request.ts#L5-L9',
     cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, curl: 1, CLI: 1, 'C#': 0, Java: 1, Response: 1 }
   })
 })
