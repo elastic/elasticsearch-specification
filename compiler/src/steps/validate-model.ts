@@ -66,7 +66,7 @@ export default async function validateModel (apiModel: model.Model, errors: Vali
 
   // Current endpoint context. Start with an undefined one for common type definitions
   let currentEndpoint: string | undefined
-  let currentPart: 'request'|'response' = 'request'
+  let currentPart: 'request' | 'response' = 'request'
 
   function setRootContext (endpoint: string, what: 'request' | 'response'): void {
     currentEndpoint = endpoint
@@ -155,7 +155,7 @@ export default async function validateModel (apiModel: model.Model, errors: Vali
   ]) {
     const typeName = {
       namespace: '_builtins',
-      name: name
+      name
     }
     typeDefByName.set(fqn(typeName), {
       kind: 'interface',
@@ -240,7 +240,7 @@ export default async function validateModel (apiModel: model.Model, errors: Vali
 
           const re = /{([^}]+)}/g
           let m
-          while ((m = re.exec(url.path)) != null) { // eslint-disable-line no-cond-assign
+          while ((m = re.exec(url.path)) != null) {
             urlProperties.add(m[1])
           }
         }
@@ -368,7 +368,7 @@ export default async function validateModel (apiModel: model.Model, errors: Vali
 
       default:
         // @ts-expect-error
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+
         throw new Error(`Unknown kind: ${typeDef.kind}`)
     }
 
@@ -409,7 +409,7 @@ export default async function validateModel (apiModel: model.Model, errors: Vali
         break
       default:
         // @ts-expect-error
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+
         throw new Error(`Unknown kind: ${typeDef.body.kind}`)
     }
     context.pop()
@@ -436,7 +436,7 @@ export default async function validateModel (apiModel: model.Model, errors: Vali
         break
       default:
         // @ts-expect-error
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+
         throw new Error(`Unknown kind: ${typeDef.body.kind}`)
     }
 
@@ -817,7 +817,7 @@ export default async function validateModel (apiModel: model.Model, errors: Vali
 
       default:
         // @ts-expect-error
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+
         throw new Error(`Unknown kind: ${valueOf.kind}`)
     }
     context.pop()
