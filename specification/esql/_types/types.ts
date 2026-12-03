@@ -267,6 +267,17 @@ export class EsqlQuerySettings {
    * @availability serverless stability=tech_preview
    */
   exemplars?: EsqlExemplars
+  /**
+   * The value of a query parameter that stands for "Any", meaning that the parameter matches everything.
+   * It is only interpreted in the query: a parameter used as the value of a setting is always used as a plain value.
+   * A condition of a `WHERE` with such a parameter, like `emp_no == ?x`, is evaluated as true, alone or combined with others by `AND` and `OR`.
+   * Using it as a condition anywhere else, like in an `EVAL`, or negating it, like in `NOT emp_no == ?x` or `emp_no != ?x`, is an error.
+   * It must not be empty.
+   * @server_default __ANY__
+   * @availability stack since=9.7.0 stability=stable
+   * @availability serverless stability=stable
+   */
+  param_any_value?: string
 }
 
 /**
