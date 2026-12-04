@@ -32,6 +32,9 @@ export class Response {
     data: string[]
     /**
      * Warnings, such as a notice that the results were truncated because of `limit`.
+     *
+     * On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `label names are limited to the most recent [1d] of the time range`.
+     * The bracketed value is the limit in effect, `[1d]` by default.
      */
     warnings?: string[]
   }
