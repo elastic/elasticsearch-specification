@@ -39,6 +39,7 @@ function coverage (entries: Entry[], unsupported = {}): Coverage {
       kind: 'response',
       name: ref('Response'),
       specLocation: `${name}/Response.ts#L1-L2`,
+      body: { kind: 'properties', properties: [] },
       examples: Object.fromEntries(Array.from({ length: responses }, (_, i) => [`R${i}`, {}]))
     })
     endpoints.push({
@@ -93,7 +94,7 @@ function single (endpoint: object, request: object, response: object): Coverage 
   return analyze({
     types: [
       { kind: 'request', name: ref('Request'), specLocation: 'a/Request.ts#L1-L2', ...request },
-      { kind: 'response', name: ref('Response'), specLocation: 'a/Response.ts#L1-L2', ...response }
+      { kind: 'response', name: ref('Response'), specLocation: 'a/Response.ts#L1-L2', body: { kind: 'properties', properties: [] }, ...response }
     ],
     endpoints: [{ name: 'a', availability: { stack: {} }, request: ref('Request'), response: ref('Response'), ...endpoint }]
   } as unknown as model.Model)
@@ -116,4 +117,10 @@ test('examples only shown in private flavors do not count', t => {
 test('the Request column counts a request example, with or without alternatives', t => {
   t.is(cells(coverage([['a', 'public', [['A1', []]], 0]]).get('a') as never).Request, 1)
   t.is(cells(coverage([['a', 'public', [], 0]]).get('a') as never).Request, 0)
+})
+
+test('a response without a body has no Response cell', t => {
+  const c = single({}, {}, { body: { kind: 'no_body' } })
+  t.false('Response' in cells(c.get('a') as never))
+  t.is((toJson(c) as any).endpoints.a.cells.Response, null)
 })

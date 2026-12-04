@@ -53,8 +53,8 @@ export interface EndpointCoverage {
   responseLocation?: string
   // example name -> languages of its alternatives
   requestExamples: Map<string, string[]>
-  // examples of the 200 response
-  okResponseExamples: number
+  // examples of the 200 response; undefined when the response has no body
+  okResponseExamples?: number
   // languages whose client doesn't ship the endpoint: not applicable
   notInClient: string[]
 }
@@ -93,7 +93,7 @@ export function analyze (schema: model.Model, unsupported: Unsupported = {}): Co
       requestLocation: location(request),
       responseLocation: location(response),
       requestExamples: new Map(shown(request?.examples).map(([name, ex]) => [name, (ex.alternatives ?? []).map(a => a.language)])),
-      okResponseExamples: shown(response?.examples).length,
+      okResponseExamples: response?.body.kind === 'no_body' ? undefined : shown(response?.examples).length,
       notInClient: notInClient(endpoint.name)
     })
   }
@@ -110,7 +110,7 @@ export function cells (e: EndpointCoverage): Record<string, number> {
     if (has || !e.notInClient.includes(l)) out[l] = has ? 1 : 0
   }
   out.Request = e.requestExamples.size > 0 ? 1 : 0
-  out.Response = e.okResponseExamples > 0 ? 1 : 0
+  if (e.okResponseExamples != null) out.Response = e.okResponseExamples > 0 ? 1 : 0
   return out
 }
 
