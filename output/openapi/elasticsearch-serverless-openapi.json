@@ -61031,6 +61031,7 @@
             "swedish": "#/components/schemas/_types.analysis.SwedishAnalyzer",
             "thai": "#/components/schemas/_types.analysis.ThaiAnalyzer",
             "turkish": "#/components/schemas/_types.analysis.TurkishAnalyzer",
+            "ukrainian": "#/components/schemas/_types.analysis.UkrainianAnalyzer",
             "whitespace": "#/components/schemas/_types.analysis.WhitespaceAnalyzer"
           }
         },
@@ -61187,6 +61188,9 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.ThaiAnalyzer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.UkrainianAnalyzer"
           }
         ]
       },
@@ -61652,6 +61656,23 @@
           },
           "user_dictionary": {
             "type": "string"
+          },
+          "stopwords": {
+            "description": "A predefined stop words list like `_english_`, or an array of stop words.\nDefaults to the Japanese stop words from the Lucene `JapaneseAnalyzer`.\nThe `_japanese_` list is only available on the `ja_stop` token filter.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/_types.analysis.StopWords"
+              }
+            ]
+          },
+          "stopwords_path": {
+            "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+            "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -62806,6 +62827,45 @@
           },
           "stopwords_path": {
             "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "_types.analysis.UkrainianAnalyzer": {
+        "description": "An analyzer for Ukrainian text that uses the Morfologik stemmer, provided by the `analysis-ukrainian` plugin.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ukrainian"
+            ]
+          },
+          "stopwords": {
+            "description": "A predefined stop words list like `_english_`, or an array of stop words.\nDefaults to the Ukrainian stop words from the Lucene `UkrainianMorfologikAnalyzer`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/_types.analysis.StopWords"
+              }
+            ]
+          },
+          "stopwords_path": {
+            "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+            "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
+          "stem_exclusion": {
+            "description": "Words that aren't stemmed.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
