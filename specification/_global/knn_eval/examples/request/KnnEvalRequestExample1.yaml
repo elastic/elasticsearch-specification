@@ -1,6 +1,7 @@
 summary: Evaluate kNN search settings
 description: >
-  Run `POST my-index/_knn_eval` to compare the recall of two `visit_percentage` values on a `bbq_disk` field, using 100 query vectors sampled from the stored documents.
+  Run `POST my-index/_knn_eval` to compare the recall of two `visit_percentage` values on a `bbq_disk` field, using 100 query
+  vectors sampled from the stored documents.
 method_request: 'POST my-index/_knn_eval'
 value: |-
   {
