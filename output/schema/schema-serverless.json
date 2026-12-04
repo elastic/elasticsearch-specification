@@ -121430,7 +121430,7 @@
         "name": "Analyzer",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/analyzers.ts#L430-L486",
+      "specLocation": "_types/analysis/analyzers.ts#L441-L497",
       "type": {
         "items": [
           {
@@ -122243,7 +122243,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L326-L333"
+      "specLocation": "_types/analysis/analyzers.ts#L337-L344"
     },
     {
       "kind": "enum",
@@ -122358,7 +122358,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L335-L368"
+      "specLocation": "_types/analysis/analyzers.ts#L346-L379"
     },
     {
       "kind": "interface",
@@ -122391,7 +122391,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L370-L374"
+      "specLocation": "_types/analysis/analyzers.ts#L381-L385"
     },
     {
       "kind": "interface",
@@ -122447,7 +122447,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L385-L405"
+      "specLocation": "_types/analysis/analyzers.ts#L396-L416"
     },
     {
       "kind": "interface",
@@ -122505,7 +122505,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L407-L422"
+      "specLocation": "_types/analysis/analyzers.ts#L418-L433"
     },
     {
       "kind": "interface",
@@ -122538,7 +122538,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L424-L428"
+      "specLocation": "_types/analysis/analyzers.ts#L435-L439"
     },
     {
       "kind": "interface",
@@ -122802,7 +122802,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L377-L383"
+      "specLocation": "_types/analysis/analyzers.ts#L388-L394"
     },
     {
       "kind": "enum",
@@ -123260,6 +123260,7 @@
       "specLocation": "_types/analysis/analyzers.ts#L116-L121"
     },
     {
+      "description": "A legacy analyzer that Elasticsearch keeps for backward compatibility.\nIt behaves like the `standard` analyzer with English stop words and ignores its settings.",
       "kind": "interface",
       "name": {
         "name": "ChineseAnalyzer",
@@ -123275,6 +123276,7 @@
           }
         },
         {
+          "description": "Ignored by Elasticsearch. The analyzer always uses the English stop words.",
           "name": "stopwords",
           "required": false,
           "type": {
@@ -123286,6 +123288,7 @@
           }
         },
         {
+          "description": "Ignored by Elasticsearch. The analyzer always uses the English stop words.",
           "name": "stopwords_path",
           "required": false,
           "type": {
@@ -123297,7 +123300,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L123-L127"
+      "specLocation": "_types/analysis/analyzers.ts#L123-L138"
     },
     {
       "kind": "interface",
@@ -123337,7 +123340,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L129-L133"
+      "specLocation": "_types/analysis/analyzers.ts#L140-L144"
     },
     {
       "kind": "interface",
@@ -123391,7 +123394,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L135-L140"
+      "specLocation": "_types/analysis/analyzers.ts#L146-L151"
     },
     {
       "kind": "interface",
@@ -123431,7 +123434,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L142-L146"
+      "specLocation": "_types/analysis/analyzers.ts#L153-L157"
     },
     {
       "kind": "interface",
@@ -123485,7 +123488,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L148-L153"
+      "specLocation": "_types/analysis/analyzers.ts#L159-L164"
     },
     {
       "kind": "interface",
@@ -123539,7 +123542,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L155-L160"
+      "specLocation": "_types/analysis/analyzers.ts#L166-L171"
     },
     {
       "kind": "interface",
@@ -123579,7 +123582,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L162-L166"
+      "specLocation": "_types/analysis/analyzers.ts#L173-L177"
     },
     {
       "kind": "interface",
@@ -123633,7 +123636,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L168-L173"
+      "specLocation": "_types/analysis/analyzers.ts#L179-L184"
     },
     {
       "kind": "interface",
@@ -123687,7 +123690,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L175-L180"
+      "specLocation": "_types/analysis/analyzers.ts#L186-L191"
     },
     {
       "kind": "interface",
@@ -123741,7 +123744,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L182-L187"
+      "specLocation": "_types/analysis/analyzers.ts#L193-L198"
     },
     {
       "kind": "interface",
@@ -123795,7 +123798,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L189-L194"
+      "specLocation": "_types/analysis/analyzers.ts#L200-L205"
     },
     {
       "kind": "interface",
@@ -123835,7 +123838,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L196-L200"
+      "specLocation": "_types/analysis/analyzers.ts#L207-L211"
     },
     {
       "kind": "interface",
@@ -123889,7 +123892,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L202-L207"
+      "specLocation": "_types/analysis/analyzers.ts#L213-L218"
     },
     {
       "kind": "interface",
@@ -123943,7 +123946,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L209-L214"
+      "specLocation": "_types/analysis/analyzers.ts#L220-L225"
     },
     {
       "kind": "interface",
@@ -123997,7 +124000,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L216-L221"
+      "specLocation": "_types/analysis/analyzers.ts#L227-L232"
     },
     {
       "kind": "interface",
@@ -124051,7 +124054,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L223-L228"
+      "specLocation": "_types/analysis/analyzers.ts#L234-L239"
     },
     {
       "kind": "interface",
@@ -124105,7 +124108,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L230-L235"
+      "specLocation": "_types/analysis/analyzers.ts#L241-L246"
     },
     {
       "kind": "interface",
@@ -124159,7 +124162,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L237-L242"
+      "specLocation": "_types/analysis/analyzers.ts#L248-L253"
     },
     {
       "kind": "interface",
@@ -124213,7 +124216,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L244-L249"
+      "specLocation": "_types/analysis/analyzers.ts#L255-L260"
     },
     {
       "kind": "interface",
@@ -124267,7 +124270,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L251-L256"
+      "specLocation": "_types/analysis/analyzers.ts#L262-L267"
     },
     {
       "kind": "interface",
@@ -124307,7 +124310,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L258-L262"
+      "specLocation": "_types/analysis/analyzers.ts#L269-L273"
     },
     {
       "kind": "interface",
@@ -124361,7 +124364,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L264-L269"
+      "specLocation": "_types/analysis/analyzers.ts#L275-L280"
     },
     {
       "kind": "interface",
@@ -124415,7 +124418,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L271-L276"
+      "specLocation": "_types/analysis/analyzers.ts#L282-L287"
     },
     {
       "kind": "interface",
@@ -124469,7 +124472,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L278-L283"
+      "specLocation": "_types/analysis/analyzers.ts#L289-L294"
     },
     {
       "kind": "interface",
@@ -124523,7 +124526,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L285-L290"
+      "specLocation": "_types/analysis/analyzers.ts#L296-L301"
     },
     {
       "kind": "interface",
@@ -124577,7 +124580,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L292-L297"
+      "specLocation": "_types/analysis/analyzers.ts#L303-L308"
     },
     {
       "kind": "interface",
@@ -124631,7 +124634,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L299-L304"
+      "specLocation": "_types/analysis/analyzers.ts#L310-L315"
     },
     {
       "kind": "interface",
@@ -124685,7 +124688,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L306-L311"
+      "specLocation": "_types/analysis/analyzers.ts#L317-L322"
     },
     {
       "kind": "interface",
@@ -124739,7 +124742,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L313-L318"
+      "specLocation": "_types/analysis/analyzers.ts#L324-L329"
     },
     {
       "kind": "interface",
@@ -124779,7 +124782,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L320-L324"
+      "specLocation": "_types/analysis/analyzers.ts#L331-L335"
     },
     {
       "description": "An analyzer for Ukrainian text that uses the Morfologik stemmer, provided by the `analysis-ukrainian` plugin.",
