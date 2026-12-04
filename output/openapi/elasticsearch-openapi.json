@@ -79968,6 +79968,7 @@
         ]
       },
       "_types.analysis.ChineseAnalyzer": {
+        "description": "A legacy analyzer that Elasticsearch keeps for backward compatibility.\nIt behaves like the `standard` analyzer with English stop words and ignores its settings.",
         "type": "object",
         "properties": {
           "type": {
@@ -79977,6 +79978,7 @@
             ]
           },
           "stopwords": {
+            "description": "Ignored by Elasticsearch. The analyzer always uses the English stop words.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/_types.analysis.StopWords"
@@ -79984,6 +79986,7 @@
             ]
           },
           "stopwords_path": {
+            "description": "Ignored by Elasticsearch. The analyzer always uses the English stop words.",
             "type": "string"
           }
         },
