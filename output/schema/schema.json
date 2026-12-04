@@ -84747,7 +84747,7 @@
         "name": "Analyzer",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/analyzers.ts#L441-L497",
+      "specLocation": "_types/analysis/analyzers.ts#L646-L702",
       "type": {
         "kind": "union_of",
         "items": [
@@ -85186,6 +85186,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -85200,7 +85213,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L75-L80"
+      "specLocation": "_types/analysis/analyzers.ts#L80-L90"
     },
     {
       "kind": "interface",
@@ -85288,6 +85301,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -85302,7 +85328,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L82-L87"
+      "specLocation": "_types/analysis/analyzers.ts#L92-L102"
     },
     {
       "kind": "interface",
@@ -85387,6 +85413,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -85401,7 +85440,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L89-L94"
+      "specLocation": "_types/analysis/analyzers.ts#L104-L114"
     },
     {
       "kind": "interface",
@@ -85441,6 +85480,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -85455,7 +85507,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L96-L101"
+      "specLocation": "_types/analysis/analyzers.ts#L116-L126"
     },
     {
       "kind": "interface",
@@ -85517,9 +85569,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L103-L107"
+      "specLocation": "_types/analysis/analyzers.ts#L128-L137"
     },
     {
       "kind": "interface",
@@ -85583,6 +85648,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -85597,7 +85675,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L109-L114"
+      "specLocation": "_types/analysis/analyzers.ts#L139-L149"
     },
     {
       "kind": "interface",
@@ -85637,6 +85715,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -85651,7 +85742,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L116-L121"
+      "specLocation": "_types/analysis/analyzers.ts#L151-L161"
     },
     {
       "kind": "type_alias",
@@ -85850,7 +85941,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L123-L138"
+      "specLocation": "_types/analysis/analyzers.ts#L163-L178"
     },
     {
       "kind": "interface",
@@ -85888,9 +85979,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L140-L144"
+      "specLocation": "_types/analysis/analyzers.ts#L180-L189"
     },
     {
       "kind": "enum",
@@ -86464,6 +86568,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -86478,7 +86595,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L146-L151"
+      "specLocation": "_types/analysis/analyzers.ts#L191-L201"
     },
     {
       "kind": "interface",
@@ -86540,9 +86657,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L153-L157"
+      "specLocation": "_types/analysis/analyzers.ts#L203-L212"
     },
     {
       "kind": "interface",
@@ -86697,6 +86827,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -86711,7 +86854,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L159-L164"
+      "specLocation": "_types/analysis/analyzers.ts#L214-L224"
     },
     {
       "kind": "interface",
@@ -87029,6 +87172,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -87043,7 +87199,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L166-L171"
+      "specLocation": "_types/analysis/analyzers.ts#L226-L236"
     },
     {
       "kind": "interface",
@@ -87081,9 +87237,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L173-L177"
+      "specLocation": "_types/analysis/analyzers.ts#L238-L247"
     },
     {
       "kind": "interface",
@@ -87164,9 +87333,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L40-L67"
+      "specLocation": "_types/analysis/analyzers.ts#L40-L72"
     },
     {
       "kind": "interface",
@@ -87254,6 +87436,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -87268,7 +87463,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L179-L184"
+      "specLocation": "_types/analysis/analyzers.ts#L249-L259"
     },
     {
       "kind": "interface",
@@ -87332,6 +87527,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -87346,7 +87554,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L186-L191"
+      "specLocation": "_types/analysis/analyzers.ts#L261-L271"
     },
     {
       "kind": "interface",
@@ -87410,6 +87618,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -87424,7 +87645,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L193-L198"
+      "specLocation": "_types/analysis/analyzers.ts#L273-L283"
     },
     {
       "kind": "interface",
@@ -87464,6 +87685,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -87478,7 +87712,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L200-L205"
+      "specLocation": "_types/analysis/analyzers.ts#L285-L295"
     },
     {
       "kind": "interface",
@@ -87564,9 +87798,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L207-L211"
+      "specLocation": "_types/analysis/analyzers.ts#L297-L306"
     },
     {
       "kind": "interface",
@@ -87606,6 +87853,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -87620,7 +87880,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L213-L218"
+      "specLocation": "_types/analysis/analyzers.ts#L308-L318"
     },
     {
       "kind": "interface",
@@ -87722,6 +87982,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -87736,7 +88009,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L220-L225"
+      "specLocation": "_types/analysis/analyzers.ts#L320-L330"
     },
     {
       "kind": "interface",
@@ -88464,6 +88737,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -88478,7 +88764,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L227-L232"
+      "specLocation": "_types/analysis/analyzers.ts#L332-L342"
     },
     {
       "kind": "interface",
@@ -88518,6 +88804,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -88532,7 +88831,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L234-L239"
+      "specLocation": "_types/analysis/analyzers.ts#L344-L354"
     },
     {
       "kind": "interface",
@@ -88572,6 +88871,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -88586,7 +88898,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L241-L246"
+      "specLocation": "_types/analysis/analyzers.ts#L356-L366"
     },
     {
       "kind": "interface",
@@ -88621,7 +88933,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/kuromoji-plugin.ts#L48-L51"
+      "specLocation": "_types/analysis/kuromoji-plugin.ts#L57-L60"
     },
     {
       "kind": "interface",
@@ -88808,7 +89120,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L69-L73"
+      "specLocation": "_types/analysis/analyzers.ts#L74-L78"
     },
     {
       "kind": "interface",
@@ -88973,6 +89285,34 @@
           }
         },
         {
+          "description": "User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together.",
+          "name": "user_dictionary_rules",
+          "required": false,
+          "type": {
+            "kind": "array_of",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
+            }
+          }
+        },
+        {
+          "description": "If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.",
+          "name": "lenient",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "mode",
           "required": false,
           "type": {
@@ -89032,7 +89372,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/kuromoji-plugin.ts#L26-L46"
+      "specLocation": "_types/analysis/kuromoji-plugin.ts#L26-L55"
     },
     {
       "kind": "interface",
@@ -89078,7 +89418,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/kuromoji-plugin.ts#L53-L57"
+      "specLocation": "_types/analysis/kuromoji-plugin.ts#L62-L66"
     },
     {
       "kind": "interface",
@@ -89116,7 +89456,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/kuromoji-plugin.ts#L59-L62"
+      "specLocation": "_types/analysis/kuromoji-plugin.ts#L68-L71"
     },
     {
       "kind": "interface",
@@ -89151,7 +89491,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/kuromoji-plugin.ts#L64-L67"
+      "specLocation": "_types/analysis/kuromoji-plugin.ts#L73-L76"
     },
     {
       "kind": "interface",
@@ -89186,7 +89526,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/kuromoji-plugin.ts#L69-L72"
+      "specLocation": "_types/analysis/kuromoji-plugin.ts#L78-L81"
     },
     {
       "kind": "enum",
@@ -89205,7 +89545,7 @@
         "name": "KuromojiTokenizationMode",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/kuromoji-plugin.ts#L74-L78"
+      "specLocation": "_types/analysis/kuromoji-plugin.ts#L83-L87"
     },
     {
       "kind": "interface",
@@ -89307,9 +89647,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.",
+          "name": "lenient",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/kuromoji-plugin.ts#L80-L89"
+      "specLocation": "_types/analysis/kuromoji-plugin.ts#L89-L103"
     },
     {
       "kind": "interface",
@@ -89349,6 +89702,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -89363,7 +89729,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L248-L253"
+      "specLocation": "_types/analysis/analyzers.ts#L368-L378"
     },
     {
       "kind": "interface",
@@ -89532,6 +89898,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -89546,7 +89925,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L255-L260"
+      "specLocation": "_types/analysis/analyzers.ts#L380-L390"
     },
     {
       "kind": "interface",
@@ -90035,7 +90414,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L337-L344"
+      "specLocation": "_types/analysis/analyzers.ts#L522-L529"
     },
     {
       "kind": "enum",
@@ -90238,6 +90617,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -90252,7 +90644,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L262-L267"
+      "specLocation": "_types/analysis/analyzers.ts#L392-L402"
     },
     {
       "kind": "interface",
@@ -90452,9 +90844,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L346-L379"
+      "specLocation": "_types/analysis/analyzers.ts#L531-L569"
     },
     {
       "kind": "interface",
@@ -90737,9 +91142,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L269-L273"
+      "specLocation": "_types/analysis/analyzers.ts#L404-L413"
     },
     {
       "kind": "interface",
@@ -91203,6 +91621,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -91217,7 +91648,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L275-L280"
+      "specLocation": "_types/analysis/analyzers.ts#L415-L425"
     },
     {
       "kind": "interface",
@@ -91341,6 +91772,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -91355,7 +91799,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L282-L287"
+      "specLocation": "_types/analysis/analyzers.ts#L427-L437"
     },
     {
       "kind": "interface",
@@ -91395,6 +91839,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -91409,7 +91866,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L289-L294"
+      "specLocation": "_types/analysis/analyzers.ts#L439-L449"
     },
     {
       "kind": "interface",
@@ -91521,6 +91978,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -91535,7 +92005,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L296-L301"
+      "specLocation": "_types/analysis/analyzers.ts#L451-L461"
     },
     {
       "kind": "interface",
@@ -91706,7 +92176,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L381-L385"
+      "specLocation": "_types/analysis/analyzers.ts#L571-L575"
     },
     {
       "kind": "interface",
@@ -91999,9 +92469,22 @@
               "namespace": "_types.analysis"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L388-L394"
+      "specLocation": "_types/analysis/analyzers.ts#L578-L589"
     },
     {
       "kind": "enum",
@@ -92168,6 +92651,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -92182,7 +92678,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L303-L308"
+      "specLocation": "_types/analysis/analyzers.ts#L463-L473"
     },
     {
       "kind": "interface",
@@ -92246,6 +92742,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -92260,7 +92769,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L310-L315"
+      "specLocation": "_types/analysis/analyzers.ts#L475-L485"
     },
     {
       "kind": "interface",
@@ -92314,9 +92823,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L396-L416"
+      "specLocation": "_types/analysis/analyzers.ts#L591-L616"
     },
     {
       "kind": "interface",
@@ -92496,9 +93018,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L418-L433"
+      "specLocation": "_types/analysis/analyzers.ts#L618-L638"
     },
     {
       "kind": "interface",
@@ -92760,6 +93295,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -92774,7 +93322,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L317-L322"
+      "specLocation": "_types/analysis/analyzers.ts#L487-L497"
     },
     {
       "kind": "enum",
@@ -93010,9 +93558,22 @@
               "namespace": "_builtins"
             }
           }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L331-L335"
+      "specLocation": "_types/analysis/analyzers.ts#L511-L520"
     },
     {
       "kind": "interface",
@@ -93994,6 +94555,19 @@
           }
         },
         {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "stopwords_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
           "name": "stem_exclusion",
           "required": false,
           "type": {
@@ -94008,7 +94582,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L324-L329"
+      "specLocation": "_types/analysis/analyzers.ts#L499-L509"
     },
     {
       "kind": "interface",
@@ -94207,7 +94781,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L435-L439"
+      "specLocation": "_types/analysis/analyzers.ts#L640-L644"
     },
     {
       "kind": "interface",
