@@ -5283,7 +5283,7 @@ export interface AnalysisClassicTokenizer extends AnalysisTokenizerBase {
 
 export interface AnalysisCommonGramsTokenFilter extends AnalysisTokenFilterBase {
   type: 'common_grams'
-  common_words?: string[]
+  common_words?: string | string[]
   common_words_path?: string
   ignore_case?: boolean
   query_mode?: boolean
@@ -5383,7 +5383,7 @@ export interface AnalysisEdgeNGramTokenizer extends AnalysisTokenizerBase {
 
 export interface AnalysisElisionTokenFilter extends AnalysisTokenFilterBase {
   type: 'elision'
-  articles?: string[]
+  articles?: string | string[]
   articles_path?: string
   articles_case?: SpecUtilsStringified<boolean>
 }
