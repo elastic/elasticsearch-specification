@@ -78486,8 +78486,8 @@
             "type": {
               "kind": "instance_of",
               "type": {
-                "name": "Routing",
-                "namespace": "_types"
+                "name": "string",
+                "namespace": "_builtins"
               }
             }
           },
@@ -83040,7 +83040,7 @@
         "name": "ResponseItem",
         "namespace": "_global.mget"
       },
-      "specLocation": "_global/mget/types.ts#L67-L70",
+      "specLocation": "_global/mget/types.ts#L66-L69",
       "type": {
         "items": [
           {
@@ -83333,7 +83333,7 @@
           }
         }
       ],
-      "specLocation": "_global/mget/types.ts#L72-L76"
+      "specLocation": "_global/mget/types.ts#L71-L75"
     },
     {
       "attachedBehaviors": [
@@ -83490,7 +83490,7 @@
         "name": "RequestItem",
         "namespace": "_global.msearch"
       },
-      "specLocation": "_global/msearch/types.ts#L33-L36",
+      "specLocation": "_global/msearch/types.ts#L32-L35",
       "type": {
         "items": [
           {
@@ -83599,14 +83599,14 @@
           }
         },
         {
-          "description": "A custom value used to route operations to a specific shard.\nNot allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead.",
+          "description": "A custom value used to route operations to a specific shard, or multiple comma separated values.\nNot allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead.",
           "name": "routing",
           "required": false,
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Routing",
-              "namespace": "_types"
+              "name": "string",
+              "namespace": "_builtins"
             }
           }
         },
@@ -83655,7 +83655,7 @@
           }
         }
       ],
-      "specLocation": "_global/msearch/types.ts#L38-L80"
+      "specLocation": "_global/msearch/types.ts#L37-L79"
     },
     {
       "kind": "type_alias",
@@ -83760,37 +83760,6 @@
           "name": "string",
           "namespace": "_builtins"
         }
-      }
-    },
-    {
-      "description": "Only to be used in query and path parameters, as the array form is actually a csv",
-      "kind": "type_alias",
-      "name": {
-        "name": "Routing",
-        "namespace": "_types"
-      },
-      "specLocation": "_types/common.ts#L68-L71",
-      "type": {
-        "items": [
-          {
-            "kind": "instance_of",
-            "type": {
-              "name": "string",
-              "namespace": "_builtins"
-            }
-          },
-          {
-            "kind": "array_of",
-            "value": {
-              "kind": "instance_of",
-              "type": {
-                "name": "string",
-                "namespace": "_builtins"
-              }
-            }
-          }
-        ],
-        "kind": "union_of"
       }
     },
     {
@@ -87983,7 +87952,7 @@
         "name": "DistanceFeatureQuery",
         "namespace": "_types.query_dsl"
       },
-      "specLocation": "_types/query_dsl/specialized.ts#L76-L85",
+      "specLocation": "_types/query_dsl/specialized.ts#L75-L84",
       "type": {
         "items": [
           {
@@ -88039,7 +88008,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L61-L64"
+      "specLocation": "_types/query_dsl/specialized.ts#L60-L63"
     },
     {
       "generics": [
@@ -88101,7 +88070,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L39-L59"
+      "specLocation": "_types/query_dsl/specialized.ts#L38-L58"
     },
     {
       "inherits": {
@@ -88132,7 +88101,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L66-L69"
+      "specLocation": "_types/query_dsl/specialized.ts#L65-L68"
     },
     {
       "inherits": {
@@ -88163,7 +88132,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L71-L74"
+      "specLocation": "_types/query_dsl/specialized.ts#L70-L73"
     },
     {
       "extDocId": "query-dsl-exists-query",
@@ -94306,7 +94275,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L87-L167"
+      "specLocation": "_types/query_dsl/specialized.ts#L86-L166"
     },
     {
       "codegenNames": [
@@ -94321,7 +94290,7 @@
         "name": "Like",
         "namespace": "_types.query_dsl"
       },
-      "specLocation": "_types/query_dsl/specialized.ts#L193-L198",
+      "specLocation": "_types/query_dsl/specialized.ts#L192-L197",
       "type": {
         "items": [
           {
@@ -94424,8 +94393,8 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Routing",
-              "namespace": "_types"
+              "name": "string",
+              "namespace": "_builtins"
             }
           }
         },
@@ -94453,7 +94422,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L169-L191"
+      "specLocation": "_types/query_dsl/specialized.ts#L168-L190"
     },
     {
       "kind": "enum",
@@ -95164,7 +95133,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L200-L240"
+      "specLocation": "_types/query_dsl/specialized.ts#L199-L239"
     },
     {
       "extDocId": "query-dsl-pinned-query",
@@ -95225,7 +95194,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L242-L262",
+      "specLocation": "_types/query_dsl/specialized.ts#L241-L261",
       "variants": {
         "kind": "container"
       }
@@ -95262,7 +95231,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L264-L273"
+      "specLocation": "_types/query_dsl/specialized.ts#L263-L272"
     },
     {
       "extDocId": "query-dsl-prefix-query",
@@ -96099,7 +96068,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L304-L330"
+      "specLocation": "_types/query_dsl/specialized.ts#L303-L329"
     },
     {
       "inherits": {
@@ -96127,7 +96096,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L286-L291"
+      "specLocation": "_types/query_dsl/specialized.ts#L285-L290"
     },
     {
       "kind": "interface",
@@ -96136,7 +96105,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L275-L275"
+      "specLocation": "_types/query_dsl/specialized.ts#L274-L274"
     },
     {
       "inherits": {
@@ -96164,7 +96133,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L279-L284"
+      "specLocation": "_types/query_dsl/specialized.ts#L278-L283"
     },
     {
       "inherits": {
@@ -96179,7 +96148,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L277-L277"
+      "specLocation": "_types/query_dsl/specialized.ts#L276-L276"
     },
     {
       "inherits": {
@@ -96219,7 +96188,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L293-L302"
+      "specLocation": "_types/query_dsl/specialized.ts#L292-L301"
     },
     {
       "extDocId": "query-dsl-regexp-query",
@@ -96385,7 +96354,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L393-L401"
+      "specLocation": "_types/query_dsl/specialized.ts#L392-L400"
     },
     {
       "extDocId": "query-dsl-script-query",
@@ -96415,7 +96384,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L332-L341"
+      "specLocation": "_types/query_dsl/specialized.ts#L331-L340"
     },
     {
       "extDocId": "query-dsl-script-score-query",
@@ -96469,7 +96438,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L343-L360"
+      "specLocation": "_types/query_dsl/specialized.ts#L342-L359"
     },
     {
       "extDocId": "query-dsl-semantic-query",
@@ -96572,7 +96541,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L362-L376"
+      "specLocation": "_types/query_dsl/specialized.ts#L361-L375"
     },
     {
       "kind": "interface",
@@ -96618,7 +96587,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L378-L391"
+      "specLocation": "_types/query_dsl/specialized.ts#L377-L390"
     },
     {
       "extDocId": "query-dsl-simple-query-string-query",
@@ -109259,7 +109228,7 @@
         "name": "ResponseItem",
         "namespace": "_global.msearch"
       },
-      "specLocation": "_global/msearch/types.ts#L87-L90",
+      "specLocation": "_global/msearch/types.ts#L86-L89",
       "type": {
         "items": [
           {
@@ -109329,7 +109298,7 @@
           }
         }
       ],
-      "specLocation": "_global/msearch/types.ts#L92-L94"
+      "specLocation": "_global/msearch/types.ts#L91-L93"
     },
     {
       "generics": [
@@ -120605,6 +120574,37 @@
         "namespace": "_types"
       },
       "specLocation": "_types/Result.ts#L20-L26"
+    },
+    {
+      "description": "Only to be used in query and path parameters, as the array form is actually a csv",
+      "kind": "type_alias",
+      "name": {
+        "name": "Routing",
+        "namespace": "_types"
+      },
+      "specLocation": "_types/common.ts#L68-L71",
+      "type": {
+        "items": [
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "string",
+              "namespace": "_builtins"
+            }
+          },
+          {
+            "kind": "array_of",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
+            }
+          }
+        ],
+        "kind": "union_of"
+      }
     },
     {
       "codegenNames": [
@@ -156897,8 +156897,8 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Routing",
-              "namespace": "_types"
+              "name": "string",
+              "namespace": "_builtins"
             }
           }
         },
@@ -187326,8 +187326,8 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Routing",
-              "namespace": "_types"
+              "name": "string",
+              "namespace": "_builtins"
             }
           }
         },
@@ -187378,7 +187378,7 @@
           }
         }
       ],
-      "specLocation": "_global/mget/types.ts#L33-L65"
+      "specLocation": "_global/mget/types.ts#L32-L64"
     },
     {
       "kind": "interface",
@@ -198931,7 +198931,7 @@
           }
         }
       ],
-      "specLocation": "_global/msearch/types.ts#L82-L85"
+      "specLocation": "_global/msearch/types.ts#L81-L84"
     },
     {
       "kind": "interface",
@@ -199055,8 +199055,8 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Routing",
-              "namespace": "_types"
+              "name": "string",
+              "namespace": "_builtins"
             }
           }
         },
@@ -199098,7 +199098,7 @@
           }
         }
       ],
-      "specLocation": "_global/mtermvectors/types.ts#L36-L104"
+      "specLocation": "_global/mtermvectors/types.ts#L35-L103"
     },
     {
       "kind": "interface",
@@ -199295,7 +199295,7 @@
           }
         }
       ],
-      "specLocation": "_global/mtermvectors/types.ts#L106-L114"
+      "specLocation": "_global/mtermvectors/types.ts#L105-L113"
     },
     {
       "kind": "interface",
