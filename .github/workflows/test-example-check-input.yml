@@ -1,0 +1,40 @@
+name: test-example-check-input
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'docs/examples/**'
+      - '.github/workflows/test-example-check-input.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/examples/**'
+      - '.github/workflows/test-example-check-input.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-example-check-input-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install example tools
+        run: npm ci --prefix docs/examples
+
+      - name: Unit tests
+        run: node --test docs/examples/build-check-input.test.mjs
