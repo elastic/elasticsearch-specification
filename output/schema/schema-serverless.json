@@ -125226,7 +125226,7 @@
         "name": "CjkBigramIgnoredScript",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L499-L504"
+      "specLocation": "_types/analysis/token_filters.ts#L501-L506"
     },
     {
       "kind": "enum",
@@ -125366,7 +125366,7 @@
         "name": "KeepTypesMode",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L312-L315"
+      "specLocation": "_types/analysis/token_filters.ts#L314-L317"
     },
     {
       "kind": "enum",
@@ -125385,7 +125385,7 @@
         "name": "LowercaseTokenFilterLanguages",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L384-L388"
+      "specLocation": "_types/analysis/token_filters.ts#L386-L390"
     },
     {
       "docId": "analysis-normalizers",
@@ -125668,7 +125668,7 @@
         "name": "TokenFilter",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L617-L622",
+      "specLocation": "_types/analysis/token_filters.ts#L619-L624",
       "type": {
         "items": [
           {
@@ -125695,7 +125695,7 @@
         "name": "TokenFilterDefinition",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L624-L706",
+      "specLocation": "_types/analysis/token_filters.ts#L626-L708",
       "type": {
         "items": [
           {
@@ -126275,7 +126275,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L491-L493"
+      "specLocation": "_types/analysis/token_filters.ts#L493-L495"
     },
     {
       "kind": "interface",
@@ -126320,7 +126320,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L589-L591"
+      "specLocation": "_types/analysis/token_filters.ts#L591-L593"
     },
     {
       "inherits": {
@@ -126344,7 +126344,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L495-L497"
+      "specLocation": "_types/analysis/token_filters.ts#L497-L499"
     },
     {
       "inherits": {
@@ -126413,7 +126413,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L530-L532"
+      "specLocation": "_types/analysis/token_filters.ts#L532-L534"
     },
     {
       "inherits": {
@@ -126437,7 +126437,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L534-L536"
+      "specLocation": "_types/analysis/token_filters.ts#L536-L538"
     },
     {
       "inherits": {
@@ -126488,7 +126488,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L506-L512"
+      "specLocation": "_types/analysis/token_filters.ts#L508-L514"
     },
     {
       "inherits": {
@@ -126512,7 +126512,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L514-L516"
+      "specLocation": "_types/analysis/token_filters.ts#L516-L518"
     },
     {
       "inherits": {
@@ -126536,7 +126536,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L518-L520"
+      "specLocation": "_types/analysis/token_filters.ts#L520-L522"
     },
     {
       "inherits": {
@@ -126560,18 +126560,30 @@
           }
         },
         {
-          "description": "A list of tokens. The filter generates bigrams for these tokens.\nEither this or the `common_words_path` parameter is required.",
+          "description": "A list of tokens. The filter generates bigrams for these tokens.\nAlso accepts a single token, or a predefined stop words list like `_english_`.\nEither this or the `common_words_path` parameter is required.",
           "name": "common_words",
           "required": false,
           "type": {
-            "kind": "array_of",
-            "value": {
-              "kind": "instance_of",
-              "type": {
-                "name": "string",
-                "namespace": "_builtins"
+            "items": [
+              {
+                "kind": "instance_of",
+                "type": {
+                  "name": "string",
+                  "namespace": "_builtins"
+                }
+              },
+              {
+                "kind": "array_of",
+                "value": {
+                  "kind": "instance_of",
+                  "type": {
+                    "name": "string",
+                    "namespace": "_builtins"
+                  }
+                }
               }
-            }
+            ],
+            "kind": "union_of"
           }
         },
         {
@@ -126611,7 +126623,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L235-L257"
+      "specLocation": "_types/analysis/token_filters.ts#L235-L258"
     },
     {
       "inherits": {
@@ -126662,7 +126674,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L259-L265"
+      "specLocation": "_types/analysis/token_filters.ts#L260-L266"
     },
     {
       "inherits": {
@@ -126686,7 +126698,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L593-L595"
+      "specLocation": "_types/analysis/token_filters.ts#L595-L597"
     },
     {
       "inherits": {
@@ -126710,7 +126722,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L522-L524"
+      "specLocation": "_types/analysis/token_filters.ts#L524-L526"
     },
     {
       "inherits": {
@@ -126782,7 +126794,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L601-L603"
+      "specLocation": "_types/analysis/token_filters.ts#L603-L605"
     },
     {
       "inherits": {
@@ -126887,18 +126899,30 @@
           }
         },
         {
-          "description": "List of elisions to remove.\nTo be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.\nFor custom `elision` filters, either this parameter or `articles_path` must be specified.",
+          "description": "List of elisions to remove.\nTo be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.\nAlso accepts a single elision.\nFor custom `elision` filters, either this parameter or `articles_path` must be specified.",
           "name": "articles",
           "required": false,
           "type": {
-            "kind": "array_of",
-            "value": {
-              "kind": "instance_of",
-              "type": {
-                "name": "string",
-                "namespace": "_builtins"
+            "items": [
+              {
+                "kind": "instance_of",
+                "type": {
+                  "name": "string",
+                  "namespace": "_builtins"
+                }
+              },
+              {
+                "kind": "array_of",
+                "value": {
+                  "kind": "instance_of",
+                  "type": {
+                    "name": "string",
+                    "namespace": "_builtins"
+                  }
+                }
               }
-            }
+            ],
+            "kind": "union_of"
           }
         },
         {
@@ -126935,7 +126959,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L267-L284"
+      "specLocation": "_types/analysis/token_filters.ts#L268-L286"
     },
     {
       "inherits": {
@@ -126983,7 +127007,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L286-L292"
+      "specLocation": "_types/analysis/token_filters.ts#L288-L294"
     },
     {
       "inherits": {
@@ -127007,7 +127031,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L526-L528"
+      "specLocation": "_types/analysis/token_filters.ts#L528-L530"
     },
     {
       "inherits": {
@@ -127031,7 +127055,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L597-L599"
+      "specLocation": "_types/analysis/token_filters.ts#L599-L601"
     },
     {
       "inherits": {
@@ -127055,7 +127079,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L538-L540"
+      "specLocation": "_types/analysis/token_filters.ts#L540-L542"
     },
     {
       "inherits": {
@@ -127079,7 +127103,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L605-L607"
+      "specLocation": "_types/analysis/token_filters.ts#L607-L609"
     },
     {
       "inherits": {
@@ -127103,7 +127127,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L542-L544"
+      "specLocation": "_types/analysis/token_filters.ts#L544-L546"
     },
     {
       "inherits": {
@@ -127179,7 +127203,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L294-L310"
+      "specLocation": "_types/analysis/token_filters.ts#L296-L312"
     },
     {
       "inherits": {
@@ -127354,7 +127378,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L546-L548"
+      "specLocation": "_types/analysis/token_filters.ts#L548-L550"
     },
     {
       "inherits": {
@@ -127405,7 +127429,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L317-L323"
+      "specLocation": "_types/analysis/token_filters.ts#L319-L325"
     },
     {
       "inherits": {
@@ -127468,7 +127492,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L325-L340"
+      "specLocation": "_types/analysis/token_filters.ts#L327-L342"
     },
     {
       "inherits": {
@@ -127555,7 +127579,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L342-L362"
+      "specLocation": "_types/analysis/token_filters.ts#L344-L364"
     },
     {
       "inherits": {
@@ -127579,7 +127603,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L550-L552"
+      "specLocation": "_types/analysis/token_filters.ts#L552-L554"
     },
     {
       "inherits": {
@@ -127603,7 +127627,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L364-L366"
+      "specLocation": "_types/analysis/token_filters.ts#L366-L368"
     },
     {
       "inherits": {
@@ -127651,7 +127675,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L368-L374"
+      "specLocation": "_types/analysis/token_filters.ts#L370-L376"
     },
     {
       "inherits": {
@@ -127708,7 +127732,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L376-L382"
+      "specLocation": "_types/analysis/token_filters.ts#L378-L384"
     },
     {
       "inherits": {
@@ -127744,7 +127768,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L390-L394"
+      "specLocation": "_types/analysis/token_filters.ts#L392-L396"
     },
     {
       "inherits": {
@@ -127816,7 +127840,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L554-L567"
+      "specLocation": "_types/analysis/token_filters.ts#L556-L569"
     },
     {
       "inherits": {
@@ -127876,7 +127900,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L396-L402"
+      "specLocation": "_types/analysis/token_filters.ts#L398-L404"
     },
     {
       "inherits": {
@@ -127945,7 +127969,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L404-L412"
+      "specLocation": "_types/analysis/token_filters.ts#L406-L414"
     },
     {
       "inherits": {
@@ -128044,7 +128068,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L414-L420"
+      "specLocation": "_types/analysis/token_filters.ts#L416-L422"
     },
     {
       "inherits": {
@@ -128115,7 +128139,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L422-L431"
+      "specLocation": "_types/analysis/token_filters.ts#L424-L433"
     },
     {
       "inherits": {
@@ -128139,7 +128163,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L569-L571"
+      "specLocation": "_types/analysis/token_filters.ts#L571-L573"
     },
     {
       "inherits": {
@@ -128163,7 +128187,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L613-L615"
+      "specLocation": "_types/analysis/token_filters.ts#L615-L617"
     },
     {
       "inherits": {
@@ -128187,7 +128211,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L433-L435"
+      "specLocation": "_types/analysis/token_filters.ts#L435-L437"
     },
     {
       "inherits": {
@@ -128223,7 +128247,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L437-L441"
+      "specLocation": "_types/analysis/token_filters.ts#L439-L443"
     },
     {
       "inherits": {
@@ -128247,7 +128271,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L443-L445"
+      "specLocation": "_types/analysis/token_filters.ts#L445-L447"
     },
     {
       "inherits": {
@@ -128271,7 +128295,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L447-L449"
+      "specLocation": "_types/analysis/token_filters.ts#L449-L451"
     },
     {
       "inherits": {
@@ -128295,7 +128319,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L609-L611"
+      "specLocation": "_types/analysis/token_filters.ts#L611-L613"
     },
     {
       "inherits": {
@@ -128319,7 +128343,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L573-L575"
+      "specLocation": "_types/analysis/token_filters.ts#L575-L577"
     },
     {
       "inherits": {
@@ -128343,7 +128367,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L577-L579"
+      "specLocation": "_types/analysis/token_filters.ts#L579-L581"
     },
     {
       "inherits": {
@@ -128367,7 +128391,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L581-L583"
+      "specLocation": "_types/analysis/token_filters.ts#L583-L585"
     },
     {
       "inherits": {
@@ -128517,7 +128541,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L451-L455"
+      "specLocation": "_types/analysis/token_filters.ts#L453-L457"
     },
     {
       "inherits": {
@@ -128541,7 +128565,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L585-L587"
+      "specLocation": "_types/analysis/token_filters.ts#L587-L589"
     },
     {
       "inherits": {
@@ -128592,7 +128616,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L457-L463"
+      "specLocation": "_types/analysis/token_filters.ts#L459-L465"
     },
     {
       "inherits": {
@@ -128630,7 +128654,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L465-L469"
+      "specLocation": "_types/analysis/token_filters.ts#L467-L471"
     },
     {
       "inherits": {
@@ -128908,7 +128932,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L471-L473"
+      "specLocation": "_types/analysis/token_filters.ts#L473-L475"
     },
     {
       "inherits": {
@@ -128944,7 +128968,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L475-L479"
+      "specLocation": "_types/analysis/token_filters.ts#L477-L481"
     },
     {
       "inherits": {
@@ -128980,7 +129004,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L481-L485"
+      "specLocation": "_types/analysis/token_filters.ts#L483-L487"
     },
     {
       "inherits": {
@@ -129004,7 +129028,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L487-L489"
+      "specLocation": "_types/analysis/token_filters.ts#L489-L491"
     },
     {
       "inherits": {
