@@ -11,6 +11,7 @@ actions:
       description: >
         Use the Elasticsearch Serverless API to ingest, search, and analyze data in serverless projects.
 
+
         To browse all Elasticsearch documentation, go to the [Elasticsearch documentation hub](https://www.elastic.co/docs/products/elasticsearch).
 
         ## Documentation source and versions

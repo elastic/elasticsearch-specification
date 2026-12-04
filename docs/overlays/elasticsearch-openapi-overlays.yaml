@@ -12,6 +12,7 @@ actions:
       description: >
         Use the Elasticsearch API to ingest, search, and analyze data, and manage your clusters.
 
+
         To browse all Elasticsearch documentation, go to the [Elasticsearch documentation hub](https://www.elastic.co/docs/products/elasticsearch).
 
         ## Documentation source and versions
