@@ -89313,6 +89313,7 @@
     },
     {
       "kind": "enum",
+      "isOpen": true,
       "members": [
         {
           "name": "_arabic_"
@@ -89334,9 +89335,6 @@
         },
         {
           "name": "_catalan_"
-        },
-        {
-          "name": "_cjk_"
         },
         {
           "name": "_czech_"
@@ -89430,16 +89428,16 @@
         "name": "StopWordLanguage",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/StopWords.ts#L20-L58"
+      "specLocation": "_types/analysis/StopWords.ts#L20-L63"
     },
     {
       "kind": "type_alias",
-      "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts an array of stop words.",
+      "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts a single custom stop word, or an array of stop words that can include predefined lists.",
       "name": {
         "name": "StopWords",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/StopWords.ts#L60-L66",
+      "specLocation": "_types/analysis/StopWords.ts#L65-L71",
       "type": {
         "kind": "union_of",
         "items": [
@@ -98476,7 +98474,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L71-L74"
+      "specLocation": "_types/query_dsl/specialized.ts#L70-L73"
     },
     {
       "kind": "interface",
@@ -98790,7 +98788,7 @@
         "name": "DistanceFeatureQuery",
         "namespace": "_types.query_dsl"
       },
-      "specLocation": "_types/query_dsl/specialized.ts#L76-L85",
+      "specLocation": "_types/query_dsl/specialized.ts#L75-L84",
       "type": {
         "kind": "union_of",
         "items": [
@@ -98885,7 +98883,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L39-L59"
+      "specLocation": "_types/query_dsl/specialized.ts#L38-L58"
     },
     {
       "kind": "interface",
@@ -99694,7 +99692,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L66-L69"
+      "specLocation": "_types/query_dsl/specialized.ts#L65-L68"
     },
     {
       "kind": "interface",
@@ -102138,14 +102136,17 @@
           }
         },
         {
-          "description": "An array of stop words.\nAny word in this set is ignored.",
+          "description": "An array of stop words.\nAny word in this set is ignored.\nPredefined stop word lists such as `_english_` aren't expanded.",
           "name": "stop_words",
           "required": false,
           "type": {
-            "kind": "instance_of",
-            "type": {
-              "name": "StopWords",
-              "namespace": "_types.analysis"
+            "kind": "array_of",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
             }
           }
         },
@@ -102177,7 +102178,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L87-L167"
+      "specLocation": "_types/query_dsl/specialized.ts#L86-L167"
     },
     {
       "kind": "interface",
@@ -106695,7 +106696,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L61-L64"
+      "specLocation": "_types/query_dsl/specialized.ts#L60-L63"
     },
     {
       "kind": "interface",
@@ -191824,7 +191825,7 @@
           }
         },
         {
-          "description": "The URL endpoint to use for the requests.\nIt can be changed for testing purposes.\nDefault value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,\n`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.",
+          "description": "The URL endpoint to use for the requests.\nYou can use this setting to point the endpoint at another server that follows the OpenAI API shape, such as a locally hosted LLM or an OpenAI-compatible gateway.\nSpecify the full endpoint URL, including the path.\nFor an example, refer to [Using OpenAI compatible models with the Inference API](https://www.elastic.co/docs/solutions/search/semantic-search/using-openai-compatible-models).\nDefault value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,\n`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.",
           "name": "url",
           "required": false,
           "type": {
@@ -191836,7 +191837,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2162-L2249"
+      "specLocation": "inference/_types/CommonTypes.ts#L2162-L2251"
     },
     {
       "kind": "enum",
@@ -191849,7 +191850,7 @@
         "name": "OpenAIServiceType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2283-L2285"
+      "specLocation": "inference/_types/CommonTypes.ts#L2285-L2287"
     },
     {
       "kind": "enum",
@@ -191868,7 +191869,7 @@
         "name": "OpenAISimilarityType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2251-L2255"
+      "specLocation": "inference/_types/CommonTypes.ts#L2253-L2257"
     },
     {
       "kind": "interface",
@@ -191913,7 +191914,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2257-L2274"
+      "specLocation": "inference/_types/CommonTypes.ts#L2259-L2276"
     },
     {
       "kind": "enum",
@@ -191935,7 +191936,7 @@
         "name": "OpenAITaskType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2276-L2281"
+      "specLocation": "inference/_types/CommonTypes.ts#L2278-L2283"
     },
     {
       "kind": "interface",
@@ -192017,7 +192018,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2287-L2320"
+      "specLocation": "inference/_types/CommonTypes.ts#L2289-L2322"
     },
     {
       "kind": "enum",
@@ -192030,7 +192031,7 @@
         "name": "OpenShiftAiServiceType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2329-L2331"
+      "specLocation": "inference/_types/CommonTypes.ts#L2331-L2333"
     },
     {
       "kind": "enum",
@@ -192049,7 +192050,7 @@
         "name": "OpenShiftAiSimilarityType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2333-L2337"
+      "specLocation": "inference/_types/CommonTypes.ts#L2335-L2339"
     },
     {
       "kind": "interface",
@@ -192083,7 +192084,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2339-L2348"
+      "specLocation": "inference/_types/CommonTypes.ts#L2341-L2350"
     },
     {
       "kind": "enum",
@@ -192105,7 +192106,7 @@
         "name": "OpenShiftAiTaskType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2322-L2327"
+      "specLocation": "inference/_types/CommonTypes.ts#L2324-L2329"
     },
     {
       "kind": "interface",
@@ -193592,7 +193593,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2350-L2381"
+      "specLocation": "inference/_types/CommonTypes.ts#L2352-L2383"
     },
     {
       "kind": "enum",
@@ -193605,7 +193606,7 @@
         "name": "VoyageAIServiceType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2414-L2416"
+      "specLocation": "inference/_types/CommonTypes.ts#L2416-L2418"
     },
     {
       "kind": "interface",
@@ -193665,7 +193666,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2383-L2407"
+      "specLocation": "inference/_types/CommonTypes.ts#L2385-L2409"
     },
     {
       "kind": "enum",
@@ -193681,7 +193682,7 @@
         "name": "VoyageAITaskType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2409-L2412"
+      "specLocation": "inference/_types/CommonTypes.ts#L2411-L2414"
     },
     {
       "kind": "interface",
@@ -193769,7 +193770,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2418-L2454"
+      "specLocation": "inference/_types/CommonTypes.ts#L2420-L2456"
     },
     {
       "kind": "enum",
@@ -193782,7 +193783,7 @@
         "name": "WatsonxServiceType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2463-L2465"
+      "specLocation": "inference/_types/CommonTypes.ts#L2465-L2467"
     },
     {
       "kind": "enum",
@@ -193804,7 +193805,7 @@
         "name": "WatsonxTaskType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2456-L2461"
+      "specLocation": "inference/_types/CommonTypes.ts#L2458-L2463"
     },
     {
       "kind": "request",
