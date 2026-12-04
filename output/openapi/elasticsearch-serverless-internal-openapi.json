@@ -109658,6 +109658,15 @@
               }
             ]
           },
+          "normalize_for_stream": {
+            "description": "Detects whether a document is OpenTelemetry-compliant and, if not, normalizes it so that it can be queried by clients that expect either ECS or OpenTelemetry Semantic Conventions formats.",
+            "x-state": "Technical preview",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ingest._types.NormalizeForStreamProcessor"
+              }
+            ]
+          },
           "pipeline": {
             "description": "Executes another pipeline.",
             "allOf": [
@@ -111489,6 +111498,16 @@
                 "type": "boolean"
               }
             }
+          }
+        ]
+      },
+      "ingest._types.NormalizeForStreamProcessor": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ingest._types.ProcessorBase"
+          },
+          {
+            "type": "object"
           }
         ]
       },
