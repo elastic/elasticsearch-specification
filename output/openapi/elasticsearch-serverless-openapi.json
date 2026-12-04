@@ -60815,6 +60815,7 @@
             "russian": "#/components/schemas/_types.analysis.RussianAnalyzer",
             "serbian": "#/components/schemas/_types.analysis.SerbianAnalyzer",
             "simple": "#/components/schemas/_types.analysis.SimpleAnalyzer",
+            "smartcn": "#/components/schemas/_types.analysis.SmartcnAnalyzer",
             "snowball": "#/components/schemas/_types.analysis.SnowballAnalyzer",
             "sorani": "#/components/schemas/_types.analysis.SoraniAnalyzer",
             "spanish": "#/components/schemas/_types.analysis.SpanishAnalyzer",
@@ -60859,6 +60860,9 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.KuromojiAnalyzer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnAnalyzer"
           },
           {
             "$ref": "#/components/schemas/_types.analysis.SnowballAnalyzer"
@@ -61435,6 +61439,21 @@
           "normal",
           "search",
           "extended"
+        ]
+      },
+      "_types.analysis.SmartcnAnalyzer": {
+        "description": "An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the `analysis-smartcn` plugin.\nIt uses probabilistic knowledge to find the optimal word segmentation.\nThe analyzer is not configurable.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "smartcn"
+            ]
+          }
+        },
+        "required": [
+          "type"
         ]
       },
       "_types.analysis.SnowballAnalyzer": {
@@ -62855,6 +62874,8 @@
             "scandinavian_normalization": "#/components/schemas/_types.analysis.ScandinavianNormalizationTokenFilter",
             "serbian_normalization": "#/components/schemas/_types.analysis.SerbianNormalizationTokenFilter",
             "shingle": "#/components/schemas/_types.analysis.ShingleTokenFilter",
+            "smartcn_stop": "#/components/schemas/_types.analysis.SmartcnStopTokenFilter",
+            "smartcn_word": "#/components/schemas/_types.analysis.SmartcnWordTokenFilter",
             "snowball": "#/components/schemas/_types.analysis.SnowballTokenFilter",
             "sorani_normalization": "#/components/schemas/_types.analysis.SoraniNormalizationTokenFilter",
             "stemmer": "#/components/schemas/_types.analysis.StemmerTokenFilter",
@@ -63092,6 +63113,12 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.DictionaryDecompounderTokenFilter"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnStopTokenFilter"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnWordTokenFilter"
           }
         ]
       },
@@ -65526,6 +65553,73 @@
           }
         ]
       },
+      "_types.analysis.SmartcnStopTokenFilter": {
+        "description": "Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenFilterBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_stop"
+                ]
+              },
+              "stopwords": {
+                "description": "The stop words to remove.\nThis filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words\nthat can include `_smartcn_` to add the predefined list to custom stop words.\nDefaults to `_smartcn_`.",
+                "default": "_smartcn_",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/_types.analysis.StopWords"
+                  }
+                ]
+              },
+              "stopwords_path": {
+                "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+                "type": "string"
+              },
+              "ignore_case": {
+                "description": "If `true`, stop word matching is case insensitive.",
+                "default": false,
+                "type": "boolean"
+              },
+              "remove_trailing": {
+                "description": "If `true`, the last token of a stream is removed if it's a stop word.",
+                "default": true,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.SmartcnWordTokenFilter": {
+        "description": "Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenFilterBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_word"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
       "_types.analysis.Normalizer": {
         "discriminator": {
           "propertyName": "type",
@@ -65614,6 +65708,8 @@
             "pattern": "#/components/schemas/_types.analysis.PatternTokenizer",
             "simple_pattern": "#/components/schemas/_types.analysis.SimplePatternTokenizer",
             "simple_pattern_split": "#/components/schemas/_types.analysis.SimplePatternSplitTokenizer",
+            "smartcn_sentence": "#/components/schemas/_types.analysis.SmartcnSentenceTokenizer",
+            "smartcn_tokenizer": "#/components/schemas/_types.analysis.SmartcnTokenizer",
             "standard": "#/components/schemas/_types.analysis.StandardTokenizer",
             "thai": "#/components/schemas/_types.analysis.ThaiTokenizer",
             "uax_url_email": "#/components/schemas/_types.analysis.UaxEmailUrlTokenizer",
@@ -65674,6 +65770,12 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.NoriTokenizer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnTokenizer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnSentenceTokenizer"
           }
         ]
       },
@@ -66222,6 +66324,50 @@
                 "items": {
                   "type": "string"
                 }
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.SmartcnTokenizer": {
+        "description": "Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin.\nThe tokenizer is not configurable.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenizerBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_tokenizer"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.SmartcnSentenceTokenizer": {
+        "description": "Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility.\nUse `smartcn_tokenizer` instead.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenizerBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_sentence"
+                ]
               }
             },
             "required": [
