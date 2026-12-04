@@ -74187,7 +74187,7 @@
         "name": "Analyzer",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/analyzers.ts#L352-L407",
+      "specLocation": "_types/analysis/analyzers.ts#L353-L409",
       "type": {
         "kind": "union_of",
         "items": [
@@ -74258,6 +74258,13 @@
             "kind": "instance_of",
             "type": {
               "name": "IcuAnalyzer",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "PolishAnalyzer",
               "namespace": "_types.analysis"
             }
           },
@@ -74579,7 +74586,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L457-L459"
+      "specLocation": "_types/analysis/token_filters.ts#L458-L460"
     },
     {
       "kind": "interface",
@@ -74633,7 +74640,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L54-L59"
+      "specLocation": "_types/analysis/analyzers.ts#L55-L60"
     },
     {
       "kind": "interface",
@@ -74657,7 +74664,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L461-L463"
+      "specLocation": "_types/analysis/token_filters.ts#L462-L464"
     },
     {
       "kind": "interface",
@@ -74681,7 +74688,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L553-L555"
+      "specLocation": "_types/analysis/token_filters.ts#L554-L556"
     },
     {
       "kind": "interface",
@@ -74735,7 +74742,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L61-L66"
+      "specLocation": "_types/analysis/analyzers.ts#L62-L67"
     },
     {
       "kind": "interface",
@@ -74780,7 +74787,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L217-L221"
+      "specLocation": "_types/analysis/token_filters.ts#L218-L222"
     },
     {
       "kind": "interface",
@@ -74834,7 +74841,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L68-L73"
+      "specLocation": "_types/analysis/analyzers.ts#L69-L74"
     },
     {
       "kind": "interface",
@@ -74888,7 +74895,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L75-L80"
+      "specLocation": "_types/analysis/analyzers.ts#L76-L81"
     },
     {
       "kind": "interface",
@@ -74912,7 +74919,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L496-L498"
+      "specLocation": "_types/analysis/token_filters.ts#L497-L499"
     },
     {
       "kind": "interface",
@@ -74952,7 +74959,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L82-L86"
+      "specLocation": "_types/analysis/analyzers.ts#L83-L87"
     },
     {
       "kind": "interface",
@@ -74976,7 +74983,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L500-L502"
+      "specLocation": "_types/analysis/token_filters.ts#L501-L503"
     },
     {
       "kind": "interface",
@@ -75030,7 +75037,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L88-L93"
+      "specLocation": "_types/analysis/analyzers.ts#L89-L94"
     },
     {
       "kind": "interface",
@@ -75084,7 +75091,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L95-L100"
+      "specLocation": "_types/analysis/analyzers.ts#L96-L101"
     },
     {
       "kind": "type_alias",
@@ -75280,7 +75287,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L102-L106"
+      "specLocation": "_types/analysis/analyzers.ts#L103-L107"
     },
     {
       "kind": "interface",
@@ -75320,7 +75327,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L108-L112"
+      "specLocation": "_types/analysis/analyzers.ts#L109-L113"
     },
     {
       "kind": "enum",
@@ -75342,7 +75349,7 @@
         "name": "CjkBigramIgnoredScript",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L465-L470"
+      "specLocation": "_types/analysis/token_filters.ts#L466-L471"
     },
     {
       "kind": "interface",
@@ -75393,7 +75400,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L472-L478"
+      "specLocation": "_types/analysis/token_filters.ts#L473-L479"
     },
     {
       "kind": "interface",
@@ -75417,7 +75424,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L480-L482"
+      "specLocation": "_types/analysis/token_filters.ts#L481-L483"
     },
     {
       "kind": "interface",
@@ -75441,7 +75448,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L484-L486"
+      "specLocation": "_types/analysis/token_filters.ts#L485-L487"
     },
     {
       "kind": "interface",
@@ -75563,7 +75570,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L223-L240"
+      "specLocation": "_types/analysis/token_filters.ts#L224-L241"
     },
     {
       "kind": "interface",
@@ -75654,7 +75661,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L49-L65"
+      "specLocation": "_types/analysis/token_filters.ts#L50-L66"
     },
     {
       "kind": "interface",
@@ -75705,7 +75712,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L242-L248"
+      "specLocation": "_types/analysis/token_filters.ts#L243-L249"
     },
     {
       "kind": "interface",
@@ -75808,7 +75815,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L30-L37"
+      "specLocation": "_types/analysis/analyzers.ts#L31-L38"
     },
     {
       "kind": "interface",
@@ -75908,7 +75915,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L114-L119"
+      "specLocation": "_types/analysis/analyzers.ts#L115-L120"
     },
     {
       "kind": "interface",
@@ -75932,7 +75939,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L557-L559"
+      "specLocation": "_types/analysis/token_filters.ts#L558-L560"
     },
     {
       "kind": "interface",
@@ -75972,7 +75979,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L121-L125"
+      "specLocation": "_types/analysis/analyzers.ts#L122-L126"
     },
     {
       "kind": "interface",
@@ -75996,7 +76003,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L488-L490"
+      "specLocation": "_types/analysis/token_filters.ts#L489-L491"
     },
     {
       "kind": "enum",
@@ -76015,7 +76022,7 @@
         "name": "DelimitedPayloadEncoding",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L82-L86"
+      "specLocation": "_types/analysis/token_filters.ts#L83-L87"
     },
     {
       "kind": "interface",
@@ -76063,7 +76070,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L88-L94"
+      "specLocation": "_types/analysis/token_filters.ts#L89-L95"
     },
     {
       "kind": "interface",
@@ -76087,7 +76094,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L67-L69"
+      "specLocation": "_types/analysis/token_filters.ts#L68-L70"
     },
     {
       "kind": "interface",
@@ -76141,7 +76148,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L127-L132"
+      "specLocation": "_types/analysis/analyzers.ts#L128-L133"
     },
     {
       "kind": "interface",
@@ -76165,7 +76172,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L565-L567"
+      "specLocation": "_types/analysis/token_filters.ts#L566-L568"
     },
     {
       "kind": "enum",
@@ -76181,7 +76188,7 @@
         "name": "EdgeNGramSide",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L96-L99"
+      "specLocation": "_types/analysis/token_filters.ts#L97-L100"
     },
     {
       "kind": "interface",
@@ -76262,7 +76269,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L101-L111"
+      "specLocation": "_types/analysis/token_filters.ts#L102-L112"
     },
     {
       "kind": "interface",
@@ -76419,7 +76426,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L250-L264"
+      "specLocation": "_types/analysis/token_filters.ts#L251-L265"
     },
     {
       "kind": "interface",
@@ -76473,7 +76480,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L134-L139"
+      "specLocation": "_types/analysis/analyzers.ts#L135-L140"
     },
     {
       "kind": "interface",
@@ -76513,7 +76520,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L141-L145"
+      "specLocation": "_types/analysis/analyzers.ts#L142-L146"
     },
     {
       "kind": "interface",
@@ -76597,7 +76604,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L39-L47"
+      "specLocation": "_types/analysis/analyzers.ts#L40-L48"
     },
     {
       "kind": "interface",
@@ -76645,7 +76652,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L266-L272"
+      "specLocation": "_types/analysis/token_filters.ts#L267-L273"
     },
     {
       "kind": "interface",
@@ -76699,7 +76706,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L147-L152"
+      "specLocation": "_types/analysis/analyzers.ts#L148-L153"
     },
     {
       "kind": "interface",
@@ -76723,7 +76730,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L492-L494"
+      "specLocation": "_types/analysis/token_filters.ts#L493-L495"
     },
     {
       "kind": "interface",
@@ -76777,7 +76784,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L154-L159"
+      "specLocation": "_types/analysis/analyzers.ts#L155-L160"
     },
     {
       "kind": "interface",
@@ -76801,7 +76808,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L561-L563"
+      "specLocation": "_types/analysis/token_filters.ts#L562-L564"
     },
     {
       "kind": "interface",
@@ -76855,7 +76862,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L161-L166"
+      "specLocation": "_types/analysis/analyzers.ts#L162-L167"
     },
     {
       "kind": "interface",
@@ -76909,7 +76916,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L168-L173"
+      "specLocation": "_types/analysis/analyzers.ts#L169-L174"
     },
     {
       "kind": "interface",
@@ -76933,7 +76940,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L504-L506"
+      "specLocation": "_types/analysis/token_filters.ts#L505-L507"
     },
     {
       "kind": "interface",
@@ -76957,7 +76964,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L569-L571"
+      "specLocation": "_types/analysis/token_filters.ts#L570-L572"
     },
     {
       "kind": "interface",
@@ -76997,7 +77004,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L175-L179"
+      "specLocation": "_types/analysis/analyzers.ts#L176-L180"
     },
     {
       "kind": "interface",
@@ -77051,7 +77058,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L181-L186"
+      "specLocation": "_types/analysis/analyzers.ts#L182-L187"
     },
     {
       "kind": "interface",
@@ -77075,7 +77082,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L508-L510"
+      "specLocation": "_types/analysis/token_filters.ts#L509-L511"
     },
     {
       "kind": "interface",
@@ -77167,7 +77174,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L188-L193"
+      "specLocation": "_types/analysis/analyzers.ts#L189-L194"
     },
     {
       "kind": "interface",
@@ -77243,7 +77250,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L274-L286"
+      "specLocation": "_types/analysis/token_filters.ts#L275-L287"
     },
     {
       "kind": "interface",
@@ -77303,7 +77310,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L71-L80"
+      "specLocation": "_types/analysis/token_filters.ts#L72-L81"
     },
     {
       "kind": "interface",
@@ -77855,7 +77862,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L512-L514"
+      "specLocation": "_types/analysis/token_filters.ts#L513-L515"
     },
     {
       "kind": "interface",
@@ -77909,7 +77916,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L195-L200"
+      "specLocation": "_types/analysis/analyzers.ts#L196-L201"
     },
     {
       "kind": "interface",
@@ -77963,7 +77970,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L202-L207"
+      "specLocation": "_types/analysis/analyzers.ts#L203-L208"
     },
     {
       "kind": "interface",
@@ -78017,7 +78024,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L209-L214"
+      "specLocation": "_types/analysis/analyzers.ts#L210-L215"
     },
     {
       "kind": "interface",
@@ -78076,7 +78083,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L330-L332"
+      "specLocation": "_types/analysis/token_filters.ts#L331-L333"
     },
     {
       "kind": "enum",
@@ -78092,7 +78099,7 @@
         "name": "KeepTypesMode",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L288-L291"
+      "specLocation": "_types/analysis/token_filters.ts#L289-L292"
     },
     {
       "kind": "interface",
@@ -78143,7 +78150,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L293-L299"
+      "specLocation": "_types/analysis/token_filters.ts#L294-L300"
     },
     {
       "kind": "interface",
@@ -78206,7 +78213,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L301-L312"
+      "specLocation": "_types/analysis/token_filters.ts#L302-L313"
     },
     {
       "kind": "interface",
@@ -78235,7 +78242,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L49-L52"
+      "specLocation": "_types/analysis/analyzers.ts#L50-L53"
     },
     {
       "kind": "interface",
@@ -78322,7 +78329,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L314-L328"
+      "specLocation": "_types/analysis/token_filters.ts#L315-L329"
     },
     {
       "kind": "interface",
@@ -78346,7 +78353,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L516-L518"
+      "specLocation": "_types/analysis/token_filters.ts#L517-L519"
     },
     {
       "kind": "interface",
@@ -78790,7 +78797,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L216-L221"
+      "specLocation": "_types/analysis/analyzers.ts#L217-L222"
     },
     {
       "kind": "interface",
@@ -78838,7 +78845,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L334-L340"
+      "specLocation": "_types/analysis/token_filters.ts#L335-L341"
     },
     {
       "kind": "interface",
@@ -78919,7 +78926,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L342-L348"
+      "specLocation": "_types/analysis/token_filters.ts#L343-L349"
     },
     {
       "kind": "interface",
@@ -78973,7 +78980,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L223-L228"
+      "specLocation": "_types/analysis/analyzers.ts#L224-L229"
     },
     {
       "kind": "interface",
@@ -79027,7 +79034,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L356-L360"
+      "specLocation": "_types/analysis/token_filters.ts#L357-L361"
     },
     {
       "kind": "enum",
@@ -79046,7 +79053,7 @@
         "name": "LowercaseTokenFilterLanguages",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L350-L354"
+      "specLocation": "_types/analysis/token_filters.ts#L351-L355"
     },
     {
       "kind": "interface",
@@ -79191,7 +79198,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L520-L531"
+      "specLocation": "_types/analysis/token_filters.ts#L521-L532"
     },
     {
       "kind": "interface",
@@ -79251,7 +79258,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L362-L368"
+      "specLocation": "_types/analysis/token_filters.ts#L363-L369"
     },
     {
       "kind": "interface",
@@ -79320,7 +79327,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L370-L378"
+      "specLocation": "_types/analysis/token_filters.ts#L371-L379"
     },
     {
       "kind": "interface",
@@ -79458,7 +79465,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L305-L311"
+      "specLocation": "_types/analysis/analyzers.ts#L306-L312"
     },
     {
       "kind": "enum",
@@ -79675,7 +79682,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L230-L235"
+      "specLocation": "_types/analysis/analyzers.ts#L231-L236"
     },
     {
       "kind": "interface",
@@ -79854,7 +79861,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L313-L320"
+      "specLocation": "_types/analysis/analyzers.ts#L314-L321"
     },
     {
       "kind": "interface",
@@ -79914,7 +79921,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L380-L386"
+      "specLocation": "_types/analysis/token_filters.ts#L381-L387"
     },
     {
       "kind": "interface",
@@ -80042,7 +80049,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L388-L397"
+      "specLocation": "_types/analysis/token_filters.ts#L389-L398"
     },
     {
       "kind": "interface",
@@ -80139,7 +80146,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L237-L241"
+      "specLocation": "_types/analysis/analyzers.ts#L238-L242"
     },
     {
       "kind": "interface",
@@ -80163,7 +80170,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L533-L535"
+      "specLocation": "_types/analysis/token_filters.ts#L534-L536"
     },
     {
       "kind": "interface",
@@ -80187,7 +80194,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L577-L579"
+      "specLocation": "_types/analysis/token_filters.ts#L578-L580"
     },
     {
       "kind": "enum",
@@ -80423,6 +80430,126 @@
     },
     {
       "kind": "interface",
+      "description": "An analyzer for Polish text, provided by the `analysis-stempel` plugin.\nThe analyzer is not configurable.",
+      "name": {
+        "name": "PolishAnalyzer",
+        "namespace": "_types.analysis"
+      },
+      "properties": [
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "kind": "literal_value",
+            "value": "polish"
+          }
+        }
+      ],
+      "specLocation": "_types/analysis/stempel-plugin.ts#L23-L29"
+    },
+    {
+      "kind": "interface",
+      "description": "Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin.\nThe token filter is not configurable.",
+      "inherits": {
+        "type": {
+          "name": "TokenFilterBase",
+          "namespace": "_types.analysis"
+        }
+      },
+      "name": {
+        "name": "PolishStemTokenFilter",
+        "namespace": "_types.analysis"
+      },
+      "properties": [
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "kind": "literal_value",
+            "value": "polish_stem"
+          }
+        }
+      ],
+      "specLocation": "_types/analysis/stempel-plugin.ts#L31-L37"
+    },
+    {
+      "kind": "interface",
+      "description": "Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin.",
+      "inherits": {
+        "type": {
+          "name": "TokenFilterBase",
+          "namespace": "_types.analysis"
+        }
+      },
+      "name": {
+        "name": "PolishStopTokenFilter",
+        "namespace": "_types.analysis"
+      },
+      "properties": [
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "kind": "literal_value",
+            "value": "polish_stop"
+          }
+        },
+        {
+          "description": "The stop words to remove.\nThis filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words\nthat can include `_polish_` to add the predefined list to custom stop words.\nDefaults to `_polish_`.",
+          "name": "stopwords",
+          "required": false,
+          "serverDefault": "_polish_",
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "StopWords",
+              "namespace": "_types.analysis"
+            }
+          }
+        },
+        {
+          "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+          "name": "stopwords_path",
+          "required": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "string",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
+          "description": "If `true`, stop word matching is case insensitive.",
+          "name": "ignore_case",
+          "required": false,
+          "serverDefault": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
+          "description": "If `true`, the last token of a stream is removed if it's a stop word.",
+          "name": "remove_trailing",
+          "required": false,
+          "serverDefault": true,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "boolean",
+              "namespace": "_builtins"
+            }
+          }
+        }
+      ],
+      "specLocation": "_types/analysis/stempel-plugin.ts#L39-L67"
+    },
+    {
+      "kind": "interface",
       "inherits": {
         "type": {
           "name": "TokenFilterBase",
@@ -80443,7 +80570,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L399-L401"
+      "specLocation": "_types/analysis/token_filters.ts#L400-L402"
     },
     {
       "kind": "interface",
@@ -80497,7 +80624,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L243-L248"
+      "specLocation": "_types/analysis/analyzers.ts#L244-L249"
     },
     {
       "kind": "interface",
@@ -80533,7 +80660,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L403-L407"
+      "specLocation": "_types/analysis/token_filters.ts#L404-L408"
     },
     {
       "kind": "interface",
@@ -80557,7 +80684,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L409-L411"
+      "specLocation": "_types/analysis/token_filters.ts#L410-L412"
     },
     {
       "kind": "interface",
@@ -80581,7 +80708,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L413-L415"
+      "specLocation": "_types/analysis/token_filters.ts#L414-L416"
     },
     {
       "kind": "interface",
@@ -80635,7 +80762,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L250-L255"
+      "specLocation": "_types/analysis/analyzers.ts#L251-L256"
     },
     {
       "kind": "interface",
@@ -80689,7 +80816,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L257-L262"
+      "specLocation": "_types/analysis/analyzers.ts#L258-L263"
     },
     {
       "kind": "interface",
@@ -80713,7 +80840,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L573-L575"
+      "specLocation": "_types/analysis/token_filters.ts#L574-L576"
     },
     {
       "kind": "interface",
@@ -80737,7 +80864,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L537-L539"
+      "specLocation": "_types/analysis/token_filters.ts#L538-L540"
     },
     {
       "kind": "interface",
@@ -80761,7 +80888,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L541-L543"
+      "specLocation": "_types/analysis/token_filters.ts#L542-L544"
     },
     {
       "kind": "interface",
@@ -80815,7 +80942,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L264-L269"
+      "specLocation": "_types/analysis/analyzers.ts#L265-L270"
     },
     {
       "kind": "interface",
@@ -80839,7 +80966,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L545-L547"
+      "specLocation": "_types/analysis/token_filters.ts#L546-L548"
     },
     {
       "kind": "interface",
@@ -80953,7 +81080,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L113-L127"
+      "specLocation": "_types/analysis/token_filters.ts#L114-L128"
     },
     {
       "kind": "interface",
@@ -80982,7 +81109,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L322-L325"
+      "specLocation": "_types/analysis/analyzers.ts#L323-L326"
     },
     {
       "kind": "interface",
@@ -81273,7 +81400,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L327-L332"
+      "specLocation": "_types/analysis/analyzers.ts#L328-L333"
     },
     {
       "kind": "enum",
@@ -81400,7 +81527,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L417-L421"
+      "specLocation": "_types/analysis/token_filters.ts#L418-L422"
     },
     {
       "kind": "interface",
@@ -81454,7 +81581,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L271-L276"
+      "specLocation": "_types/analysis/analyzers.ts#L272-L277"
     },
     {
       "kind": "interface",
@@ -81478,7 +81605,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L549-L551"
+      "specLocation": "_types/analysis/token_filters.ts#L550-L552"
     },
     {
       "kind": "interface",
@@ -81532,7 +81659,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L278-L283"
+      "specLocation": "_types/analysis/analyzers.ts#L279-L284"
     },
     {
       "kind": "interface",
@@ -81572,7 +81699,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L334-L338"
+      "specLocation": "_types/analysis/analyzers.ts#L335-L339"
     },
     {
       "kind": "interface",
@@ -81658,7 +81785,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L423-L429"
+      "specLocation": "_types/analysis/token_filters.ts#L424-L430"
     },
     {
       "kind": "interface",
@@ -81696,7 +81823,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L431-L435"
+      "specLocation": "_types/analysis/token_filters.ts#L432-L436"
     },
     {
       "kind": "interface",
@@ -81747,7 +81874,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L340-L345"
+      "specLocation": "_types/analysis/analyzers.ts#L341-L346"
     },
     {
       "kind": "interface",
@@ -81819,7 +81946,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L129-L140"
+      "specLocation": "_types/analysis/token_filters.ts#L130-L141"
     },
     {
       "kind": "enum",
@@ -82023,7 +82150,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L285-L290"
+      "specLocation": "_types/analysis/analyzers.ts#L286-L291"
     },
     {
       "kind": "enum",
@@ -82039,7 +82166,7 @@
         "name": "SynonymFormat",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L142-L145"
+      "specLocation": "_types/analysis/token_filters.ts#L143-L146"
     },
     {
       "kind": "interface",
@@ -82063,7 +82190,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L167-L169"
+      "specLocation": "_types/analysis/token_filters.ts#L168-L170"
     },
     {
       "kind": "interface",
@@ -82087,7 +82214,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L171-L173"
+      "specLocation": "_types/analysis/token_filters.ts#L172-L174"
     },
     {
       "kind": "interface",
@@ -82206,7 +82333,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L147-L165"
+      "specLocation": "_types/analysis/token_filters.ts#L148-L166"
     },
     {
       "kind": "interface",
@@ -82246,7 +82373,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L299-L303"
+      "specLocation": "_types/analysis/analyzers.ts#L300-L304"
     },
     {
       "kind": "interface",
@@ -82312,7 +82439,7 @@
         "name": "TokenFilter",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L581-L586",
+      "specLocation": "_types/analysis/token_filters.ts#L582-L587",
       "type": {
         "kind": "union_of",
         "items": [
@@ -82352,7 +82479,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L45-L47"
+      "specLocation": "_types/analysis/token_filters.ts#L46-L48"
     },
     {
       "kind": "type_alias",
@@ -82360,7 +82487,7 @@
         "name": "TokenFilterDefinition",
         "namespace": "_types.analysis"
       },
-      "specLocation": "_types/analysis/token_filters.ts#L588-L668",
+      "specLocation": "_types/analysis/token_filters.ts#L589-L671",
       "type": {
         "kind": "union_of",
         "items": [
@@ -82878,6 +83005,20 @@
           {
             "kind": "instance_of",
             "type": {
+              "name": "PolishStemTokenFilter",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "PolishStopTokenFilter",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "instance_of",
+            "type": {
               "name": "DictionaryDecompounderTokenFilter",
               "namespace": "_types.analysis"
             }
@@ -83138,7 +83279,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L437-L439"
+      "specLocation": "_types/analysis/token_filters.ts#L438-L440"
     },
     {
       "kind": "interface",
@@ -83174,7 +83315,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L441-L445"
+      "specLocation": "_types/analysis/token_filters.ts#L442-L446"
     },
     {
       "kind": "interface",
@@ -83228,7 +83369,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L292-L297"
+      "specLocation": "_types/analysis/analyzers.ts#L293-L298"
     },
     {
       "kind": "interface",
@@ -83370,7 +83511,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L447-L451"
+      "specLocation": "_types/analysis/token_filters.ts#L448-L452"
     },
     {
       "kind": "interface",
@@ -83394,7 +83535,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L453-L455"
+      "specLocation": "_types/analysis/token_filters.ts#L454-L456"
     },
     {
       "kind": "interface",
@@ -83423,7 +83564,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/analyzers.ts#L347-L350"
+      "specLocation": "_types/analysis/analyzers.ts#L348-L351"
     },
     {
       "kind": "interface",
@@ -83506,7 +83647,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L209-L215"
+      "specLocation": "_types/analysis/token_filters.ts#L210-L216"
     },
     {
       "kind": "interface",
@@ -83530,7 +83671,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L205-L207"
+      "specLocation": "_types/analysis/token_filters.ts#L206-L208"
     },
     {
       "kind": "interface",
@@ -83717,7 +83858,7 @@
           }
         }
       ],
-      "specLocation": "_types/analysis/token_filters.ts#L175-L203"
+      "specLocation": "_types/analysis/token_filters.ts#L176-L204"
     },
     {
       "kind": "interface",
