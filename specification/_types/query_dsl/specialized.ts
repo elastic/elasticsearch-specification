@@ -17,13 +17,11 @@
  * under the License.
  */
 
-import { StopWords } from '@_types/analysis/StopWords'
 import {
   Field,
   Id,
   IndexName,
   MinimumShouldMatch,
-  Routing,
   VersionNumber,
   VersionType
 } from '@_types/common'
@@ -158,8 +156,9 @@ export class MoreLikeThisQuery extends QueryBase {
   /**
    * An array of stop words.
    * Any word in this set is ignored.
+   * Predefined stop word lists such as `_english_` aren't expanded.
    */
-  stop_words?: StopWords
+  stop_words?: string[]
   /**
    * Used in combination with `like` to exclude documents that match a set of terms.
    */
@@ -184,7 +183,7 @@ export class LikeDocument {
    * Overrides the default analyzer.
    */
   per_field_analyzer?: Dictionary<Field, string>
-  routing?: Routing
+  routing?: string
   version?: VersionNumber
   /** @server_default 'internal' */
   version_type?: VersionType

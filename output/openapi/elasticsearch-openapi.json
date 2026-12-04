@@ -72422,12 +72422,11 @@
                 "type": "number"
               },
               "stop_words": {
-                "description": "An array of stop words.\nAny word in this set is ignored.",
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/_types.analysis.StopWords"
-                  }
-                ]
+                "description": "An array of stop words.\nAny word in this set is ignored.\nPredefined stop word lists such as `_english_` aren't expanded.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               },
               "unlike": {
                 "description": "Used in combination with `like` to exclude documents that match a set of terms.",
@@ -72498,11 +72497,7 @@
             }
           },
           "routing": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/_types.Routing"
-              }
-            ]
+            "type": "string"
           },
           "version": {
             "allOf": [
@@ -72521,82 +72516,12 @@
           }
         }
       },
-      "_types.Routing": {
-        "description": "Only to be used in query and path parameters, as the array form is actually a csv",
-        "oneOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        ]
-      },
       "_types.VersionType": {
         "type": "string",
         "enum": [
           "internal",
           "external",
           "external_gte"
-        ]
-      },
-      "_types.analysis.StopWords": {
-        "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts an array of stop words.",
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/_types.analysis.StopWordLanguage"
-          },
-          {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        ]
-      },
-      "_types.analysis.StopWordLanguage": {
-        "type": "string",
-        "enum": [
-          "_arabic_",
-          "_armenian_",
-          "_basque_",
-          "_bengali_",
-          "_brazilian_",
-          "_bulgarian_",
-          "_catalan_",
-          "_cjk_",
-          "_czech_",
-          "_danish_",
-          "_dutch_",
-          "_english_",
-          "_estonian_",
-          "_finnish_",
-          "_french_",
-          "_galician_",
-          "_german_",
-          "_greek_",
-          "_hindi_",
-          "_hungarian_",
-          "_indonesian_",
-          "_irish_",
-          "_italian_",
-          "_latvian_",
-          "_lithuanian_",
-          "_norwegian_",
-          "_persian_",
-          "_portuguese_",
-          "_romanian_",
-          "_russian_",
-          "_serbian_",
-          "_sorani_",
-          "_spanish_",
-          "_swedish_",
-          "_thai_",
-          "_turkish_",
-          "_none_"
         ]
       },
       "_types.query_dsl.MultiMatchQuery": {
@@ -80240,6 +80165,20 @@
           "none"
         ]
       },
+      "_types.Routing": {
+        "description": "Only to be used in query and path parameters, as the array form is actually a csv",
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
       "_types.SearchType": {
         "type": "string",
         "enum": [
@@ -80718,11 +80657,7 @@
             "type": "number"
           },
           "_routing": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/_types.Routing"
-              }
-            ]
+            "type": "string"
           },
           "_source": {
             "type": "object",
@@ -87647,6 +87582,7 @@
             "russian": "#/components/schemas/_types.analysis.RussianAnalyzer",
             "serbian": "#/components/schemas/_types.analysis.SerbianAnalyzer",
             "simple": "#/components/schemas/_types.analysis.SimpleAnalyzer",
+            "smartcn": "#/components/schemas/_types.analysis.SmartcnAnalyzer",
             "snowball": "#/components/schemas/_types.analysis.SnowballAnalyzer",
             "sorani": "#/components/schemas/_types.analysis.SoraniAnalyzer",
             "spanish": "#/components/schemas/_types.analysis.SpanishAnalyzer",
@@ -87655,6 +87591,7 @@
             "swedish": "#/components/schemas/_types.analysis.SwedishAnalyzer",
             "thai": "#/components/schemas/_types.analysis.ThaiAnalyzer",
             "turkish": "#/components/schemas/_types.analysis.TurkishAnalyzer",
+            "ukrainian": "#/components/schemas/_types.analysis.UkrainianAnalyzer",
             "whitespace": "#/components/schemas/_types.analysis.WhitespaceAnalyzer"
           }
         },
@@ -87691,6 +87628,9 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.KuromojiAnalyzer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnAnalyzer"
           },
           {
             "$ref": "#/components/schemas/_types.analysis.SnowballAnalyzer"
@@ -87805,6 +87745,9 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.ThaiAnalyzer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.UkrainianAnalyzer"
           }
         ]
       },
@@ -87900,6 +87843,68 @@
         },
         "required": [
           "type"
+        ]
+      },
+      "_types.analysis.StopWords": {
+        "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts a single custom stop word, or an array of stop words that can include predefined lists.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.StopWordLanguage"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "_types.analysis.StopWordLanguage": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "_arabic_",
+              "_armenian_",
+              "_basque_",
+              "_bengali_",
+              "_brazilian_",
+              "_bulgarian_",
+              "_catalan_",
+              "_czech_",
+              "_danish_",
+              "_dutch_",
+              "_english_",
+              "_estonian_",
+              "_finnish_",
+              "_french_",
+              "_galician_",
+              "_german_",
+              "_greek_",
+              "_hindi_",
+              "_hungarian_",
+              "_indonesian_",
+              "_irish_",
+              "_italian_",
+              "_latvian_",
+              "_lithuanian_",
+              "_norwegian_",
+              "_persian_",
+              "_portuguese_",
+              "_romanian_",
+              "_russian_",
+              "_serbian_",
+              "_sorani_",
+              "_spanish_",
+              "_swedish_",
+              "_thai_",
+              "_turkish_",
+              "_none_"
+            ]
+          },
+          {
+            "type": "string"
+          }
         ]
       },
       "_types.analysis.KeywordAnalyzer": {
@@ -88193,6 +88198,23 @@
           },
           "user_dictionary": {
             "type": "string"
+          },
+          "stopwords": {
+            "description": "A predefined stop words list like `_english_`, or an array of stop words.\nDefaults to the Japanese stop words from the Lucene `JapaneseAnalyzer`.\nThe `_japanese_` list is only available on the `ja_stop` token filter.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/_types.analysis.StopWords"
+              }
+            ]
+          },
+          "stopwords_path": {
+            "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+            "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -88205,6 +88227,21 @@
           "normal",
           "search",
           "extended"
+        ]
+      },
+      "_types.analysis.SmartcnAnalyzer": {
+        "description": "An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the `analysis-smartcn` plugin.\nIt uses probabilistic knowledge to find the optimal word segmentation.\nThe analyzer is not configurable.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "smartcn"
+            ]
+          }
+        },
+        "required": [
+          "type"
         ]
       },
       "_types.analysis.SnowballAnalyzer": {
@@ -89338,6 +89375,45 @@
           "type"
         ]
       },
+      "_types.analysis.UkrainianAnalyzer": {
+        "description": "An analyzer for Ukrainian text that uses the Morfologik stemmer, provided by the `analysis-ukrainian` plugin.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ukrainian"
+            ]
+          },
+          "stopwords": {
+            "description": "A predefined stop words list like `_english_`, or an array of stop words.\nDefaults to the Ukrainian stop words from the Lucene `UkrainianMorfologikAnalyzer`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/_types.analysis.StopWords"
+              }
+            ]
+          },
+          "stopwords_path": {
+            "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+            "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
+          "stem_exclusion": {
+            "description": "Words that aren't stemmed.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
       "_types.analysis.CharFilter": {
         "externalDocs": {
           "url": "https://www.elastic.co/docs/reference/text-analysis/character-filter-reference"
@@ -89625,6 +89701,8 @@
             "scandinavian_normalization": "#/components/schemas/_types.analysis.ScandinavianNormalizationTokenFilter",
             "serbian_normalization": "#/components/schemas/_types.analysis.SerbianNormalizationTokenFilter",
             "shingle": "#/components/schemas/_types.analysis.ShingleTokenFilter",
+            "smartcn_stop": "#/components/schemas/_types.analysis.SmartcnStopTokenFilter",
+            "smartcn_word": "#/components/schemas/_types.analysis.SmartcnWordTokenFilter",
             "snowball": "#/components/schemas/_types.analysis.SnowballTokenFilter",
             "sorani_normalization": "#/components/schemas/_types.analysis.SoraniNormalizationTokenFilter",
             "stemmer": "#/components/schemas/_types.analysis.StemmerTokenFilter",
@@ -89862,6 +89940,12 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.DictionaryDecompounderTokenFilter"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnStopTokenFilter"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnWordTokenFilter"
           }
         ]
       },
@@ -90109,11 +90193,18 @@
                 ]
               },
               "common_words": {
-                "description": "A list of tokens. The filter generates bigrams for these tokens.\nEither this or the `common_words_path` parameter is required.",
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
+                "description": "A list of tokens. The filter generates bigrams for these tokens.\nAlso accepts a single token, or a predefined stop words list like `_english_`.\nEither this or the `common_words_path` parameter is required.",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
               },
               "common_words_path": {
                 "description": "Path to a file containing a list of tokens. The filter generates bigrams for these tokens.\nThis path must be absolute or relative to the `config` location. The file must be UTF-8 encoded. Each token in the file must be separated by a line break.\nEither this or the `common_words` parameter is required.",
@@ -90343,11 +90434,18 @@
                 ]
               },
               "articles": {
-                "description": "List of elisions to remove.\nTo be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.\nFor custom `elision` filters, either this parameter or `articles_path` must be specified.",
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
+                "description": "List of elisions to remove.\nTo be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.\nAlso accepts a single elision.\nFor custom `elision` filters, either this parameter or `articles_path` must be specified.",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
               },
               "articles_path": {
                 "description": "Path to a file that contains a list of elisions to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each elision in the file must be separated by a line break.\nTo be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.\nFor custom `elision` filters, either this parameter or `articles` must be specified.",
@@ -92296,6 +92394,73 @@
           }
         ]
       },
+      "_types.analysis.SmartcnStopTokenFilter": {
+        "description": "Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenFilterBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_stop"
+                ]
+              },
+              "stopwords": {
+                "description": "The stop words to remove.\nThis filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words\nthat can include `_smartcn_` to add the predefined list to custom stop words.\nDefaults to `_smartcn_`.",
+                "default": "_smartcn_",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/_types.analysis.StopWords"
+                  }
+                ]
+              },
+              "stopwords_path": {
+                "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+                "type": "string"
+              },
+              "ignore_case": {
+                "description": "If `true`, stop word matching is case insensitive.",
+                "default": false,
+                "type": "boolean"
+              },
+              "remove_trailing": {
+                "description": "If `true`, the last token of a stream is removed if it's a stop word.",
+                "default": true,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.SmartcnWordTokenFilter": {
+        "description": "Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenFilterBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_word"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
       "_types.analysis.Normalizer": {
         "discriminator": {
           "propertyName": "type",
@@ -92384,6 +92549,8 @@
             "pattern": "#/components/schemas/_types.analysis.PatternTokenizer",
             "simple_pattern": "#/components/schemas/_types.analysis.SimplePatternTokenizer",
             "simple_pattern_split": "#/components/schemas/_types.analysis.SimplePatternSplitTokenizer",
+            "smartcn_sentence": "#/components/schemas/_types.analysis.SmartcnSentenceTokenizer",
+            "smartcn_tokenizer": "#/components/schemas/_types.analysis.SmartcnTokenizer",
             "standard": "#/components/schemas/_types.analysis.StandardTokenizer",
             "thai": "#/components/schemas/_types.analysis.ThaiTokenizer",
             "uax_url_email": "#/components/schemas/_types.analysis.UaxEmailUrlTokenizer",
@@ -92444,6 +92611,12 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.NoriTokenizer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnTokenizer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.SmartcnSentenceTokenizer"
           }
         ]
       },
@@ -92992,6 +93165,50 @@
                 "items": {
                   "type": "string"
                 }
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.SmartcnTokenizer": {
+        "description": "Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin.\nThe tokenizer is not configurable.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenizerBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_tokenizer"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.SmartcnSentenceTokenizer": {
+        "description": "Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility.\nUse `smartcn_tokenizer` instead.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenizerBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "smartcn_sentence"
+                ]
               }
             },
             "required": [
@@ -105057,11 +105274,7 @@
             "type": "number"
           },
           "_routing": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/_types.Routing"
-              }
-            ]
+            "type": "string"
           },
           "_source": {
             "type": "object"
@@ -105257,12 +105470,8 @@
             "type": "boolean"
           },
           "routing": {
-            "description": "A custom value used to route operations to a specific shard.\nNot allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/_types.Routing"
-              }
-            ]
+            "description": "A custom value used to route operations to a specific shard, or multiple comma separated values.\nNot allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead.",
+            "type": "string"
           },
           "search_type": {
             "allOf": [
@@ -116990,7 +117199,7 @@
             "type": "string"
           },
           "url": {
-            "description": "The URL endpoint to use for the requests.\nIt can be changed for testing purposes.\nDefault value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,\n`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.",
+            "description": "The URL endpoint to use for the requests.\nYou can use this setting to point the endpoint at another server that follows the OpenAI API shape, such as a locally hosted LLM or an OpenAI-compatible gateway.\nSpecify the full endpoint URL, including the path.\nFor an example, refer to [Using OpenAI compatible models with the Inference API](https://www.elastic.co/docs/solutions/search/semantic-search/using-openai-compatible-models).\nDefault value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,\n`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.",
             "type": "string"
           }
         },
@@ -121651,11 +121860,7 @@
           },
           "routing": {
             "description": "The key for the primary shard the document resides on. Required if routing is used during indexing.\nNot allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/_types.Routing"
-              }
-            ]
+            "type": "string"
           },
           "_source": {
             "description": "If `false`, excludes all _source fields.",
@@ -129464,11 +129669,7 @@
           },
           "routing": {
             "description": "Custom value used to route operations to a specific shard.\nNot allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/_types.Routing"
-              }
-            ]
+            "type": "string"
           },
           "term_statistics": {
             "description": "If true, the response includes term frequency and document frequency.",
@@ -170338,11 +170539,7 @@
                     "url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-shard-routing"
                   },
                   "description": "A custom value that is used to route operations to a specific shard.",
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/_types.Routing"
-                    }
-                  ]
+                  "type": "string"
                 },
                 "version": {
                   "description": "If `true`, returns the document version as part of a hit.",

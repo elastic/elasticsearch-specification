@@ -23,7 +23,9 @@ import { IcuAnalyzer } from './icu-plugin'
 import { KuromojiAnalyzer } from './kuromoji-plugin'
 import { SnowballLanguage } from './languages'
 import { NoriDecompoundMode } from './nori-plugin'
+import { SmartcnAnalyzer } from './smartcn-plugin'
 import { StopWords } from './StopWords'
+import { UkrainianAnalyzer } from './ukrainian-plugin'
 
 export class CustomAnalyzer {
   type: 'custom'
@@ -440,6 +442,7 @@ export type Analyzer =
   | WhitespaceAnalyzer
   | IcuAnalyzer
   | KuromojiAnalyzer
+  | SmartcnAnalyzer
   | SnowballAnalyzer
   | ArabicAnalyzer
   | ArmenianAnalyzer
@@ -478,3 +481,4 @@ export type Analyzer =
   | SwedishAnalyzer
   | TurkishAnalyzer
   | ThaiAnalyzer
+  | UkrainianAnalyzer
