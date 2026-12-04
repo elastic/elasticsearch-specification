@@ -83,6 +83,10 @@ export class Anomaly {
    */
   job_id: string
   /**
+   * An indication of how strongly the anomaly is multi bucket or single bucket. The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is purely single bucket and +5.0 means the anomaly is purely multi bucket.
+   */
+  multi_bucket_impact?: double
+  /**
    * The field used to split the data. In particular, this property is used for analyzing the splits with respect to the history of all splits. It is used for finding unusual values in the population of all splits.
    */
   over_field_name?: string
