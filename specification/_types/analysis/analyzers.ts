@@ -26,6 +26,7 @@ import { NoriDecompoundMode } from './nori-plugin'
 import { SmartcnAnalyzer } from './smartcn-plugin'
 import { PolishAnalyzer } from './stempel-plugin'
 import { StopWords } from './StopWords'
+import { UkrainianAnalyzer } from './ukrainian-plugin'
 
 export class CustomAnalyzer {
   type: 'custom'
@@ -482,3 +483,4 @@ export type Analyzer =
   | SwedishAnalyzer
   | TurkishAnalyzer
   | ThaiAnalyzer
+  | UkrainianAnalyzer
