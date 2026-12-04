@@ -25,6 +25,15 @@ import { TokenizerBase } from './tokenizers'
 
 export class KuromojiAnalyzer {
   type: 'kuromoji'
+  /**
+   * User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together.
+   */
+  user_dictionary_rules?: string[]
+  /**
+   * If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.
+   * @server_default false
+   */
+  lenient?: boolean
   mode?: KuromojiTokenizationMode
   user_dictionary?: string
   /**
@@ -86,4 +95,9 @@ export class KuromojiTokenizer extends TokenizerBase {
   user_dictionary?: string
   user_dictionary_rules?: string[]
   discard_compound_token?: boolean
+  /**
+   * If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.
+   * @server_default false
+   */
+  lenient?: boolean
 }
