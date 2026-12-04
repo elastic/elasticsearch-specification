@@ -1,7 +1,8 @@
 name: CLI example dry run
 
 # Runs the stored CLI samples with --dry-run. The command is parsed and the
-# inputs are checked. The request is not sent.
+# inputs are checked. The request is not sent. Failures are printed. The job
+# does not fail unless CLI_EXAMPLES_FAIL_ON_ERROR=true.
 
 on:
   workflow_dispatch:
