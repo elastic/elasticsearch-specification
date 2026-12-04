@@ -26,6 +26,7 @@ import { NoriDecompoundMode } from './nori-plugin'
 import { SmartcnAnalyzer } from './smartcn-plugin'
 import { PolishAnalyzer } from './stempel-plugin'
 import { StopWords } from './StopWords'
+import { UkrainianAnalyzer } from './ukrainian-plugin'
 
 export class CustomAnalyzer {
   type: 'custom'
@@ -63,6 +64,11 @@ export class FingerprintAnalyzer {
    * The path to a file containing stop words.
    */
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class KeywordAnalyzer {
@@ -75,6 +81,11 @@ export class ArabicAnalyzer {
   type: 'arabic'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -82,6 +93,11 @@ export class ArmenianAnalyzer {
   type: 'armenian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -89,6 +105,11 @@ export class BasqueAnalyzer {
   type: 'basque'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -96,6 +117,11 @@ export class BengaliAnalyzer {
   type: 'bengali'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -103,12 +129,22 @@ export class BrazilianAnalyzer {
   type: 'brazilian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class BulgarianAnalyzer {
   type: 'bulgarian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -116,12 +152,28 @@ export class CatalanAnalyzer {
   type: 'catalan'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
+/**
+ * A legacy analyzer that Elasticsearch keeps for backward compatibility.
+ * It behaves like the `standard` analyzer with English stop words and ignores its settings.
+ * @UpdateForV10 Remove `stopwords` and `stopwords_path`, which Elasticsearch ignores for this analyzer.
+ */
 export class ChineseAnalyzer {
   type: 'chinese'
+  /**
+   * Ignored by Elasticsearch. The analyzer always uses the English stop words.
+   */
   stopwords?: StopWords
+  /**
+   * Ignored by Elasticsearch. The analyzer always uses the English stop words.
+   */
   stopwords_path?: string
 }
 
@@ -129,12 +181,22 @@ export class CjkAnalyzer {
   type: 'cjk'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class CzechAnalyzer {
   type: 'czech'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -142,12 +204,22 @@ export class DanishAnalyzer {
   type: 'danish'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class DutchAnalyzer {
   type: 'dutch'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -155,6 +227,11 @@ export class EnglishAnalyzer {
   type: 'english'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -162,12 +239,22 @@ export class EstonianAnalyzer {
   type: 'estonian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class FinnishAnalyzer {
   type: 'finnish'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -175,6 +262,11 @@ export class FrenchAnalyzer {
   type: 'french'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -182,6 +274,11 @@ export class GalicianAnalyzer {
   type: 'galician'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -189,6 +286,11 @@ export class GermanAnalyzer {
   type: 'german'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -196,12 +298,22 @@ export class GreekAnalyzer {
   type: 'greek'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class HindiAnalyzer {
   type: 'hindi'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -209,6 +321,11 @@ export class HungarianAnalyzer {
   type: 'hungarian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -216,6 +333,11 @@ export class IndonesianAnalyzer {
   type: 'indonesian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -223,6 +345,11 @@ export class IrishAnalyzer {
   type: 'irish'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -230,6 +357,11 @@ export class ItalianAnalyzer {
   type: 'italian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -237,6 +369,11 @@ export class LatvianAnalyzer {
   type: 'latvian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -244,6 +381,11 @@ export class LithuanianAnalyzer {
   type: 'lithuanian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -251,6 +393,11 @@ export class NorwegianAnalyzer {
   type: 'norwegian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -258,12 +405,22 @@ export class PersianAnalyzer {
   type: 'persian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class PortugueseAnalyzer {
   type: 'portuguese'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -271,6 +428,11 @@ export class RomanianAnalyzer {
   type: 'romanian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -278,6 +440,11 @@ export class RussianAnalyzer {
   type: 'russian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -285,6 +452,11 @@ export class SerbianAnalyzer {
   type: 'serbian'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -292,6 +464,11 @@ export class SoraniAnalyzer {
   type: 'sorani'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -299,6 +476,11 @@ export class SpanishAnalyzer {
   type: 'spanish'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -306,6 +488,11 @@ export class SwedishAnalyzer {
   type: 'swedish'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -313,6 +500,11 @@ export class TurkishAnalyzer {
   type: 'turkish'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -320,6 +512,11 @@ export class ThaiAnalyzer {
   type: 'thai'
   stopwords?: StopWords
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class NoriAnalyzer {
@@ -364,6 +561,11 @@ export class PatternAnalyzer {
    * The path to a file containing stop words.
    */
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class SimpleAnalyzer {
@@ -379,6 +581,11 @@ export class SnowballAnalyzer {
   version?: VersionString
   language: SnowballLanguage
   stopwords?: StopWords
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class StandardAnalyzer {
@@ -401,6 +608,11 @@ export class StandardAnalyzer {
    * The path to a file containing stop words.
    */
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class StopAnalyzer {
@@ -418,6 +630,11 @@ export class StopAnalyzer {
    * The path to a file containing stop words.
    */
   stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class WhitespaceAnalyzer {
@@ -482,3 +699,4 @@ export type Analyzer =
   | SwedishAnalyzer
   | TurkishAnalyzer
   | ThaiAnalyzer
+  | UkrainianAnalyzer
