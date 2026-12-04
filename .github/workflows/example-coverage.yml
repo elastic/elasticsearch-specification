@@ -91,3 +91,5 @@ jobs:
         with:
           spec-path: output/example-coverage/coverage.json
           base-path: base/output/example-coverage/coverage.json
+          # Only warn about what authors write: the generate-language-examples workflow adds the languages later.
+          warn-columns: Request,Response
