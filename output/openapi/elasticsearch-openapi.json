@@ -86047,6 +86047,7 @@
             "norwegian": "#/components/schemas/_types.analysis.NorwegianAnalyzer",
             "pattern": "#/components/schemas/_types.analysis.PatternAnalyzer",
             "persian": "#/components/schemas/_types.analysis.PersianAnalyzer",
+            "polish": "#/components/schemas/_types.analysis.PolishAnalyzer",
             "portuguese": "#/components/schemas/_types.analysis.PortugueseAnalyzer",
             "romanian": "#/components/schemas/_types.analysis.RomanianAnalyzer",
             "russian": "#/components/schemas/_types.analysis.RussianAnalyzer",
@@ -86095,6 +86096,9 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.IcuAnalyzer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.PolishAnalyzer"
           },
           {
             "$ref": "#/components/schemas/_types.analysis.KuromojiAnalyzer"
@@ -86648,6 +86652,21 @@
         "enum": [
           "decompose",
           "compose"
+        ]
+      },
+      "_types.analysis.PolishAnalyzer": {
+        "description": "An analyzer for Polish text, provided by the `analysis-stempel` plugin.\nThe analyzer is not configurable.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "polish"
+            ]
+          }
+        },
+        "required": [
+          "type"
         ]
       },
       "_types.analysis.KuromojiAnalyzer": {
@@ -88162,6 +88181,8 @@
             "persian_normalization": "#/components/schemas/_types.analysis.PersianNormalizationTokenFilter",
             "persian_stem": "#/components/schemas/_types.analysis.PersianStemTokenFilter",
             "phonetic": "#/components/schemas/_types.analysis.PhoneticTokenFilter",
+            "polish_stem": "#/components/schemas/_types.analysis.PolishStemTokenFilter",
+            "polish_stop": "#/components/schemas/_types.analysis.PolishStopTokenFilter",
             "porter_stem": "#/components/schemas/_types.analysis.PorterStemTokenFilter",
             "predicate_token_filter": "#/components/schemas/_types.analysis.PredicateTokenFilter",
             "remove_duplicates": "#/components/schemas/_types.analysis.RemoveDuplicatesTokenFilter",
@@ -88407,6 +88428,12 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.PhoneticTokenFilter"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.PolishStemTokenFilter"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.PolishStopTokenFilter"
           },
           {
             "$ref": "#/components/schemas/_types.analysis.DictionaryDecompounderTokenFilter"
@@ -90841,6 +90868,73 @@
         "enum": [
           "approx",
           "exact"
+        ]
+      },
+      "_types.analysis.PolishStemTokenFilter": {
+        "description": "Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin.\nThe token filter is not configurable.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenFilterBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "polish_stem"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        ]
+      },
+      "_types.analysis.PolishStopTokenFilter": {
+        "description": "Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/_types.analysis.TokenFilterBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "polish_stop"
+                ]
+              },
+              "stopwords": {
+                "description": "The stop words to remove.\nThis filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words\nthat can include `_polish_` to add the predefined list to custom stop words.\nDefaults to `_polish_`.",
+                "default": "_polish_",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/_types.analysis.StopWords"
+                  }
+                ]
+              },
+              "stopwords_path": {
+                "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+                "type": "string"
+              },
+              "ignore_case": {
+                "description": "If `true`, stop word matching is case insensitive.",
+                "default": false,
+                "type": "boolean"
+              },
+              "remove_trailing": {
+                "description": "If `true`, the last token of a stream is removed if it's a stop word.",
+                "default": true,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
         ]
       },
       "_types.analysis.DictionaryDecompounderTokenFilter": {
