@@ -58077,6 +58077,11 @@
           "stopwords_path": {
             "description": "The path to a file containing stop words.",
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -58256,6 +58261,11 @@
           "stopwords_path": {
             "description": "The path to a file containing stop words.",
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -58310,6 +58320,11 @@
           "stopwords_path": {
             "description": "The path to a file containing stop words.",
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -58345,6 +58360,11 @@
           "stopwords_path": {
             "description": "The path to a file containing stop words.",
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -58442,6 +58462,18 @@
               "kuromoji"
             ]
           },
+          "user_dictionary_rules": {
+            "description": "User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lenient": {
+            "description": "If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.",
+            "default": false,
+            "type": "boolean"
+          },
           "mode": {
             "allOf": [
               {
@@ -58527,6 +58559,11 @@
                 "$ref": "#/components/schemas/_types.analysis.StopWords"
               }
             ]
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -58585,6 +58622,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -58614,6 +58656,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -58645,6 +58692,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -58675,6 +58727,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -58704,6 +58761,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -58728,6 +58790,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -58759,6 +58826,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -58771,6 +58843,7 @@
         ]
       },
       "_types.analysis.ChineseAnalyzer": {
+        "description": "A legacy analyzer that Elasticsearch keeps for backward compatibility.\nIt behaves like the `standard` analyzer with English stop words and ignores its settings.",
         "type": "object",
         "properties": {
           "type": {
@@ -58780,6 +58853,7 @@
             ]
           },
           "stopwords": {
+            "description": "Ignored by Elasticsearch. The analyzer always uses the English stop words.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/_types.analysis.StopWords"
@@ -58787,6 +58861,7 @@
             ]
           },
           "stopwords_path": {
+            "description": "Ignored by Elasticsearch. The analyzer always uses the English stop words.",
             "type": "string"
           }
         },
@@ -58812,6 +58887,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -58836,6 +58916,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -58866,6 +58951,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -58890,6 +58980,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -58921,6 +59016,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -58950,6 +59050,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -58974,6 +59079,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -59005,6 +59115,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -59034,6 +59149,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -59065,6 +59185,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -59094,6 +59219,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -59118,6 +59248,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -59149,6 +59284,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -59178,6 +59318,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -59209,6 +59354,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -59238,6 +59388,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -59269,6 +59424,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -59298,6 +59458,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -59329,6 +59494,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -59358,6 +59528,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -59382,6 +59557,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -59413,6 +59593,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -59442,6 +59627,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -59473,6 +59663,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -59502,6 +59697,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -59533,6 +59733,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -59562,6 +59767,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           },
           "stem_exclusion": {
             "type": "array",
@@ -59593,6 +59803,11 @@
           "stopwords_path": {
             "type": "string"
           },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
           "stem_exclusion": {
             "type": "array",
             "items": {
@@ -59622,6 +59837,11 @@
           },
           "stopwords_path": {
             "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -63451,6 +63671,11 @@
                 }
               },
               "discard_compound_token": {
+                "type": "boolean"
+              },
+              "lenient": {
+                "description": "If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.",
+                "default": false,
                 "type": "boolean"
               }
             },
