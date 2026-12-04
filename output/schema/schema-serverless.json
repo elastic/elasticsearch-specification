@@ -87952,7 +87952,7 @@
         "name": "DistanceFeatureQuery",
         "namespace": "_types.query_dsl"
       },
-      "specLocation": "_types/query_dsl/specialized.ts#L75-L84",
+      "specLocation": "_types/query_dsl/specialized.ts#L74-L83",
       "type": {
         "items": [
           {
@@ -88008,7 +88008,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L60-L63"
+      "specLocation": "_types/query_dsl/specialized.ts#L59-L62"
     },
     {
       "generics": [
@@ -88070,7 +88070,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L38-L58"
+      "specLocation": "_types/query_dsl/specialized.ts#L37-L57"
     },
     {
       "inherits": {
@@ -88101,7 +88101,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L65-L68"
+      "specLocation": "_types/query_dsl/specialized.ts#L64-L67"
     },
     {
       "inherits": {
@@ -88132,7 +88132,7 @@
         "namespace": "_types.query_dsl"
       },
       "properties": [],
-      "specLocation": "_types/query_dsl/specialized.ts#L70-L73"
+      "specLocation": "_types/query_dsl/specialized.ts#L69-L72"
     },
     {
       "extDocId": "query-dsl-exists-query",
@@ -94236,14 +94236,17 @@
           }
         },
         {
-          "description": "An array of stop words.\nAny word in this set is ignored.",
+          "description": "An array of stop words.\nAny word in this set is ignored.\nPredefined stop word lists such as `_english_` aren't expanded.",
           "name": "stop_words",
           "required": false,
           "type": {
-            "kind": "instance_of",
-            "type": {
-              "name": "StopWords",
-              "namespace": "_types.analysis"
+            "kind": "array_of",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
             }
           }
         },
@@ -94275,7 +94278,7 @@
           }
         }
       ],
-      "specLocation": "_types/query_dsl/specialized.ts#L86-L166"
+      "specLocation": "_types/query_dsl/specialized.ts#L85-L166"
     },
     {
       "codegenNames": [
@@ -94445,158 +94448,6 @@
         "namespace": "_types"
       },
       "specLocation": "_types/common.ts#L108-L123"
-    },
-    {
-      "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts an array of stop words.",
-      "kind": "type_alias",
-      "name": {
-        "name": "StopWords",
-        "namespace": "_types.analysis"
-      },
-      "specLocation": "_types/analysis/StopWords.ts#L60-L66",
-      "type": {
-        "items": [
-          {
-            "kind": "instance_of",
-            "type": {
-              "name": "StopWordLanguage",
-              "namespace": "_types.analysis"
-            }
-          },
-          {
-            "kind": "array_of",
-            "value": {
-              "kind": "instance_of",
-              "type": {
-                "name": "string",
-                "namespace": "_builtins"
-              }
-            }
-          }
-        ],
-        "kind": "union_of"
-      }
-    },
-    {
-      "kind": "enum",
-      "members": [
-        {
-          "name": "_arabic_"
-        },
-        {
-          "name": "_armenian_"
-        },
-        {
-          "name": "_basque_"
-        },
-        {
-          "name": "_bengali_"
-        },
-        {
-          "name": "_brazilian_"
-        },
-        {
-          "name": "_bulgarian_"
-        },
-        {
-          "name": "_catalan_"
-        },
-        {
-          "name": "_cjk_"
-        },
-        {
-          "name": "_czech_"
-        },
-        {
-          "name": "_danish_"
-        },
-        {
-          "name": "_dutch_"
-        },
-        {
-          "name": "_english_"
-        },
-        {
-          "name": "_estonian_"
-        },
-        {
-          "name": "_finnish_"
-        },
-        {
-          "name": "_french_"
-        },
-        {
-          "name": "_galician_"
-        },
-        {
-          "name": "_german_"
-        },
-        {
-          "name": "_greek_"
-        },
-        {
-          "name": "_hindi_"
-        },
-        {
-          "name": "_hungarian_"
-        },
-        {
-          "name": "_indonesian_"
-        },
-        {
-          "name": "_irish_"
-        },
-        {
-          "name": "_italian_"
-        },
-        {
-          "name": "_latvian_"
-        },
-        {
-          "name": "_lithuanian_"
-        },
-        {
-          "name": "_norwegian_"
-        },
-        {
-          "name": "_persian_"
-        },
-        {
-          "name": "_portuguese_"
-        },
-        {
-          "name": "_romanian_"
-        },
-        {
-          "name": "_russian_"
-        },
-        {
-          "name": "_serbian_"
-        },
-        {
-          "name": "_sorani_"
-        },
-        {
-          "name": "_spanish_"
-        },
-        {
-          "name": "_swedish_"
-        },
-        {
-          "name": "_thai_"
-        },
-        {
-          "name": "_turkish_"
-        },
-        {
-          "name": "_none_"
-        }
-      ],
-      "name": {
-        "name": "StopWordLanguage",
-        "namespace": "_types.analysis"
-      },
-      "specLocation": "_types/analysis/StopWords.ts#L20-L58"
     },
     {
       "extDocId": "query-dsl-multi-match-query",
@@ -121709,6 +121560,156 @@
       "specLocation": "_types/analysis/analyzers.ts#L37-L64"
     },
     {
+      "description": "Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts a single custom stop word, or an array of stop words that can include predefined lists.",
+      "kind": "type_alias",
+      "name": {
+        "name": "StopWords",
+        "namespace": "_types.analysis"
+      },
+      "specLocation": "_types/analysis/StopWords.ts#L65-L71",
+      "type": {
+        "items": [
+          {
+            "kind": "instance_of",
+            "type": {
+              "name": "StopWordLanguage",
+              "namespace": "_types.analysis"
+            }
+          },
+          {
+            "kind": "array_of",
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "string",
+                "namespace": "_builtins"
+              }
+            }
+          }
+        ],
+        "kind": "union_of"
+      }
+    },
+    {
+      "isOpen": true,
+      "kind": "enum",
+      "members": [
+        {
+          "name": "_arabic_"
+        },
+        {
+          "name": "_armenian_"
+        },
+        {
+          "name": "_basque_"
+        },
+        {
+          "name": "_bengali_"
+        },
+        {
+          "name": "_brazilian_"
+        },
+        {
+          "name": "_bulgarian_"
+        },
+        {
+          "name": "_catalan_"
+        },
+        {
+          "name": "_czech_"
+        },
+        {
+          "name": "_danish_"
+        },
+        {
+          "name": "_dutch_"
+        },
+        {
+          "name": "_english_"
+        },
+        {
+          "name": "_estonian_"
+        },
+        {
+          "name": "_finnish_"
+        },
+        {
+          "name": "_french_"
+        },
+        {
+          "name": "_galician_"
+        },
+        {
+          "name": "_german_"
+        },
+        {
+          "name": "_greek_"
+        },
+        {
+          "name": "_hindi_"
+        },
+        {
+          "name": "_hungarian_"
+        },
+        {
+          "name": "_indonesian_"
+        },
+        {
+          "name": "_irish_"
+        },
+        {
+          "name": "_italian_"
+        },
+        {
+          "name": "_latvian_"
+        },
+        {
+          "name": "_lithuanian_"
+        },
+        {
+          "name": "_norwegian_"
+        },
+        {
+          "name": "_persian_"
+        },
+        {
+          "name": "_portuguese_"
+        },
+        {
+          "name": "_romanian_"
+        },
+        {
+          "name": "_russian_"
+        },
+        {
+          "name": "_serbian_"
+        },
+        {
+          "name": "_sorani_"
+        },
+        {
+          "name": "_spanish_"
+        },
+        {
+          "name": "_swedish_"
+        },
+        {
+          "name": "_thai_"
+        },
+        {
+          "name": "_turkish_"
+        },
+        {
+          "name": "_none_"
+        }
+      ],
+      "name": {
+        "name": "StopWordLanguage",
+        "namespace": "_types.analysis"
+      },
+      "specLocation": "_types/analysis/StopWords.ts#L20-L63"
+    },
+    {
       "kind": "interface",
       "name": {
         "name": "KeywordAnalyzer",
@@ -147539,7 +147540,7 @@
         "name": "OpenAIServiceType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2336-L2338"
+      "specLocation": "inference/_types/CommonTypes.ts#L2338-L2340"
     },
     {
       "kind": "enum",
@@ -147558,7 +147559,7 @@
         "name": "OpenAISimilarityType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2304-L2308"
+      "specLocation": "inference/_types/CommonTypes.ts#L2306-L2310"
     },
     {
       "kind": "enum",
@@ -147580,7 +147581,7 @@
         "name": "OpenAITaskType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2329-L2334"
+      "specLocation": "inference/_types/CommonTypes.ts#L2331-L2336"
     },
     {
       "kind": "enum",
@@ -147593,7 +147594,7 @@
         "name": "OpenShiftAiServiceType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2382-L2384"
+      "specLocation": "inference/_types/CommonTypes.ts#L2384-L2386"
     },
     {
       "kind": "enum",
@@ -147612,7 +147613,7 @@
         "name": "OpenShiftAiSimilarityType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2386-L2390"
+      "specLocation": "inference/_types/CommonTypes.ts#L2388-L2392"
     },
     {
       "kind": "enum",
@@ -147634,7 +147635,7 @@
         "name": "OpenShiftAiTaskType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2375-L2380"
+      "specLocation": "inference/_types/CommonTypes.ts#L2377-L2382"
     },
     {
       "description": "Type representing the different types of reasoning details that can be included in the response from the model.\nCurrently supported only for `elastic` provider.",
@@ -148474,7 +148475,7 @@
         "name": "VoyageAIServiceType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2467-L2469"
+      "specLocation": "inference/_types/CommonTypes.ts#L2469-L2471"
     },
     {
       "kind": "enum",
@@ -148490,7 +148491,7 @@
         "name": "VoyageAITaskType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2462-L2465"
+      "specLocation": "inference/_types/CommonTypes.ts#L2464-L2467"
     },
     {
       "kind": "enum",
@@ -148503,7 +148504,7 @@
         "name": "WatsonxServiceType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2516-L2518"
+      "specLocation": "inference/_types/CommonTypes.ts#L2518-L2520"
     },
     {
       "kind": "enum",
@@ -148525,7 +148526,7 @@
         "name": "WatsonxTaskType",
         "namespace": "inference._types"
       },
-      "specLocation": "inference/_types/CommonTypes.ts#L2509-L2514"
+      "specLocation": "inference/_types/CommonTypes.ts#L2511-L2516"
     },
     {
       "codegenNames": [
@@ -180511,7 +180512,7 @@
           }
         },
         {
-          "description": "The URL endpoint to use for the requests.\nIt can be changed for testing purposes.\nDefault value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,\n`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.",
+          "description": "The URL endpoint to use for the requests.\nYou can use this setting to point the endpoint at another server that follows the OpenAI API shape, such as a locally hosted LLM or an OpenAI-compatible gateway.\nSpecify the full endpoint URL, including the path.\nFor an example, refer to [Using OpenAI compatible models with the Inference API](https://www.elastic.co/docs/solutions/search/semantic-search/using-openai-compatible-models).\nDefault value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,\n`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.",
           "name": "url",
           "required": false,
           "type": {
@@ -180523,7 +180524,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2215-L2302"
+      "specLocation": "inference/_types/CommonTypes.ts#L2215-L2304"
     },
     {
       "kind": "interface",
@@ -180568,7 +180569,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2310-L2327"
+      "specLocation": "inference/_types/CommonTypes.ts#L2312-L2329"
     },
     {
       "inherits": {
@@ -180690,7 +180691,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2340-L2373"
+      "specLocation": "inference/_types/CommonTypes.ts#L2342-L2375"
     },
     {
       "kind": "interface",
@@ -180724,7 +180725,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2392-L2401"
+      "specLocation": "inference/_types/CommonTypes.ts#L2394-L2403"
     },
     {
       "inherits": {
@@ -180828,7 +180829,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2403-L2434"
+      "specLocation": "inference/_types/CommonTypes.ts#L2405-L2436"
     },
     {
       "kind": "interface",
@@ -180888,7 +180889,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2436-L2460"
+      "specLocation": "inference/_types/CommonTypes.ts#L2438-L2462"
     },
     {
       "inherits": {
@@ -181016,7 +181017,7 @@
           }
         }
       ],
-      "specLocation": "inference/_types/CommonTypes.ts#L2471-L2507"
+      "specLocation": "inference/_types/CommonTypes.ts#L2473-L2509"
     },
     {
       "inherits": {
