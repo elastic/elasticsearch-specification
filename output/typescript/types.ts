@@ -4727,6 +4727,7 @@ export interface AnalysisArabicAnalyzer {
   type: 'arabic'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -4742,6 +4743,7 @@ export interface AnalysisArmenianAnalyzer {
   type: 'armenian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -4754,6 +4756,7 @@ export interface AnalysisBasqueAnalyzer {
   type: 'basque'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -4761,6 +4764,7 @@ export interface AnalysisBengaliAnalyzer {
   type: 'bengali'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -4772,6 +4776,7 @@ export interface AnalysisBrazilianAnalyzer {
   type: 'brazilian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisBrazilianStemTokenFilter extends AnalysisTokenFilterBase {
@@ -4782,6 +4787,7 @@ export interface AnalysisBulgarianAnalyzer {
   type: 'bulgarian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -4789,6 +4795,7 @@ export interface AnalysisCatalanAnalyzer {
   type: 'catalan'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -4816,6 +4823,7 @@ export interface AnalysisCjkAnalyzer {
   type: 'cjk'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export type AnalysisCjkBigramIgnoredScript = 'han' | 'hangul' | 'hiragana' | 'katakana'
@@ -4881,6 +4889,7 @@ export interface AnalysisCzechAnalyzer {
   type: 'czech'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -4892,6 +4901,7 @@ export interface AnalysisDanishAnalyzer {
   type: 'danish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisDecimalDigitTokenFilter extends AnalysisTokenFilterBase {
@@ -4914,6 +4924,7 @@ export interface AnalysisDutchAnalyzer {
   type: 'dutch'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -4950,6 +4961,7 @@ export interface AnalysisEnglishAnalyzer {
   type: 'english'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -4957,6 +4969,7 @@ export interface AnalysisEstonianAnalyzer {
   type: 'estonian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisFingerprintAnalyzer {
@@ -4967,6 +4980,7 @@ export interface AnalysisFingerprintAnalyzer {
   separator: string
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisFingerprintTokenFilter extends AnalysisTokenFilterBase {
@@ -4979,6 +4993,7 @@ export interface AnalysisFinnishAnalyzer {
   type: 'finnish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -4990,6 +5005,7 @@ export interface AnalysisFrenchAnalyzer {
   type: 'french'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5001,6 +5017,7 @@ export interface AnalysisGalicianAnalyzer {
   type: 'galician'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5008,6 +5025,7 @@ export interface AnalysisGermanAnalyzer {
   type: 'german'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5023,12 +5041,14 @@ export interface AnalysisGreekAnalyzer {
   type: 'greek'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisHindiAnalyzer {
   type: 'hindi'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5045,6 +5065,7 @@ export interface AnalysisHungarianAnalyzer {
   type: 'hungarian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5137,6 +5158,7 @@ export interface AnalysisIndonesianAnalyzer {
   type: 'indonesian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5144,6 +5166,7 @@ export interface AnalysisIrishAnalyzer {
   type: 'irish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5151,6 +5174,7 @@ export interface AnalysisItalianAnalyzer {
   type: 'italian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5202,6 +5226,8 @@ export interface AnalysisKeywordTokenizer extends AnalysisTokenizerBase {
 
 export interface AnalysisKuromojiAnalyzer {
   type: 'kuromoji'
+  user_dictionary_rules?: string[]
+  lenient?: boolean
   mode?: AnalysisKuromojiTokenizationMode
   user_dictionary?: string
   stopwords?: AnalysisStopWords
@@ -5241,12 +5267,14 @@ export interface AnalysisKuromojiTokenizer extends AnalysisTokenizerBase {
   user_dictionary?: string
   user_dictionary_rules?: string[]
   discard_compound_token?: boolean
+  lenient?: boolean
 }
 
 export interface AnalysisLatvianAnalyzer {
   type: 'latvian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5270,6 +5298,7 @@ export interface AnalysisLithuanianAnalyzer {
   type: 'lithuanian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5352,6 +5381,7 @@ export interface AnalysisNorwegianAnalyzer {
   type: 'norwegian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5371,6 +5401,7 @@ export interface AnalysisPatternAnalyzer {
   lowercase?: boolean
   pattern: string
   stopwords?: AnalysisStopWords
+  stopwords_case?: boolean
 }
 
 export interface AnalysisPatternCaptureTokenFilter extends AnalysisTokenFilterBase {
@@ -5405,6 +5436,7 @@ export interface AnalysisPersianAnalyzer {
   type: 'persian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisPersianNormalizationTokenFilter extends AnalysisTokenFilterBase {
@@ -5457,6 +5489,7 @@ export interface AnalysisPortugueseAnalyzer {
   type: 'portuguese'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5477,6 +5510,7 @@ export interface AnalysisRomanianAnalyzer {
   type: 'romanian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5484,6 +5518,7 @@ export interface AnalysisRussianAnalyzer {
   type: 'russian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5503,6 +5538,7 @@ export interface AnalysisSerbianAnalyzer {
   type: 'serbian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5564,6 +5600,7 @@ export interface AnalysisSnowballAnalyzer {
   version?: VersionString
   language: AnalysisSnowballLanguage
   stopwords?: AnalysisStopWords
+  stopwords_case?: boolean
 }
 
 export type AnalysisSnowballLanguage = 'Arabic' | 'Armenian' | 'Basque' | 'Catalan' | 'Danish' | 'Dutch' | 'English' | 'Estonian' | 'Finnish' | 'French' | 'German' | 'German2' | 'Hungarian' | 'Italian' | 'Irish' | 'Kp' | 'Lithuanian' | 'Lovins' | 'Norwegian' | 'Porter' | 'Portuguese' | 'Romanian' | 'Russian' | 'Serbian' | 'Spanish' | 'Swedish' | 'Turkish'
@@ -5577,6 +5614,7 @@ export interface AnalysisSoraniAnalyzer {
   type: 'sorani'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5588,6 +5626,7 @@ export interface AnalysisSpanishAnalyzer {
   type: 'spanish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5595,6 +5634,7 @@ export interface AnalysisStandardAnalyzer {
   type: 'standard'
   max_token_length?: integer
   stopwords?: AnalysisStopWords
+  stopwords_case?: boolean
 }
 
 export interface AnalysisStandardTokenizer extends AnalysisTokenizerBase {
@@ -5619,6 +5659,7 @@ export interface AnalysisStopAnalyzer {
   version?: VersionString
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisStopTokenFilter extends AnalysisTokenFilterBase {
@@ -5637,6 +5678,7 @@ export interface AnalysisSwedishAnalyzer {
   type: 'swedish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5665,6 +5707,7 @@ export interface AnalysisThaiAnalyzer {
   type: 'thai'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisThaiTokenizer extends AnalysisTokenizerBase {
@@ -5702,6 +5745,7 @@ export interface AnalysisTurkishAnalyzer {
   type: 'turkish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
