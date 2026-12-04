@@ -206,6 +206,7 @@ export class EsqlQuerySettings {
   /**
    * The default timezone to be used in the query.
    * It defaults to UTC and overrides the `time_zone` request parameter.
+   * @ext_doc_id esql-setting-time-zone
    * @doc_id esql-timezones
    * @availability stack since=9.5.0 stability=stable
    * @availability serverless stability=stable
@@ -215,6 +216,7 @@ export class EsqlQuerySettings {
    * Enables query approximation if possible for the query.
    * `false` (the default) disables query approximation and `true` enables it with default settings.
    * A map value enables query approximation with custom settings.
+   * @ext_doc_id esql-setting-approximation
    * @availability stack since=9.5.0 stability=stable
    * @availability serverless stability=stable
    */
@@ -222,6 +224,7 @@ export class EsqlQuerySettings {
   /**
    * When enabled, column metadata is added to the query response as additional `_meta` properties.
    * Currently, only `_meta.bucket` is added for columns corresponding to the `BUCKET` function, containing the bucket interval and unit for queries where it can be determined.
+   * @ext_doc_id esql-setting-column-metadata
    * @server_default false
    * @availability stack since=9.5.0 stability=tech_preview
    * @availability serverless stability=tech_preview
@@ -230,6 +233,7 @@ export class EsqlQuerySettings {
   /**
    * Limits the scope of a cross-project search (CPS) to specific projects before query execution, based on a Lucene query expression evaluated against project tags.
    * Excluded projects are not queried, which can reduce cost and latency.
+   * @ext_doc_id esql-setting-project-routing
    * @availability serverless stability=stable visibility=feature_flag feature_flag=serverless.cross_project.enabled
    */
   project_routing?: ProjectRouting
@@ -237,6 +241,7 @@ export class EsqlQuerySettings {
    * Determines how fields that are present in documents but not defined in the index mapping are treated.
    * This is the request body equivalent of `SET unmapped_fields`, which is available in earlier versions.
    * The values are case-insensitive.
+   * @ext_doc_id esql-setting-unmapped-fields
    * @server_default DEFAULT
    * @availability stack since=9.7.0 stability=stable
    * @availability serverless stability=stable
@@ -246,6 +251,7 @@ export class EsqlQuerySettings {
    * Whether a wildcard in `FROM` also matches views.
    * When `false`, a wildcard does not match a view, and a view is reached by its exact name.
    * Other abstractions that a wildcard matches are unaffected.
+   * @ext_doc_id esql-setting-wildcards-match-views
    * @server_default false
    * @availability stack since=9.6.0 stability=stable
    * @availability serverless stability=stable
@@ -255,6 +261,7 @@ export class EsqlQuerySettings {
    * Whether a wildcard in `FROM` also matches datasets.
    * When `false`, a wildcard does not match a dataset, and a dataset is reached by its exact name.
    * Other abstractions that a wildcard matches are unaffected.
+   * @ext_doc_id esql-setting-wildcards-match-datasets
    * @server_default false
    * @availability stack since=9.6.0 stability=tech_preview
    * @availability serverless stability=tech_preview
@@ -263,10 +270,20 @@ export class EsqlQuerySettings {
   /**
    * When enabled, a `TS ... | STATS` or `PROMQL` query is not executed. Instead, exemplars considered relevant to the query are returned.
    * It can be a boolean that toggles exemplars with default settings, or a map that enables them with custom settings.
+   * @ext_doc_id esql-setting-exemplars
    * @availability stack since=9.7.0 stability=tech_preview
    * @availability serverless stability=tech_preview
    */
   exemplars?: EsqlExemplars
+  /**
+   * The value of a query parameter that stands for "Any", so that a condition that uses it matches everything.
+   * It must not be empty.
+   * @ext_doc_id esql-setting-param-any-value
+   * @server_default __ANY__
+   * @availability stack since=9.7.0 stability=stable
+   * @availability serverless stability=stable
+   */
+  param_any_value?: string
 }
 
 /**
