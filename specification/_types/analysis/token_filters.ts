@@ -221,7 +221,7 @@ export class CommonGramsTokenFilter extends TokenFilterBase {
   /** A list of tokens. The filter generates bigrams for these tokens.
    * Also accepts a single token, or a predefined stop words list like `_english_`.
    * Either this or the `common_words_path` parameter is required. */
-  common_words?: StopWords
+  common_words?: string | string[]
   /** Path to a file containing a list of tokens. The filter generates bigrams for these tokens.
    * This path must be absolute or relative to the `config` location. The file must be UTF-8 encoded. Each token in the file must be separated by a line break.
    * Either this or the `common_words` parameter is required. */
