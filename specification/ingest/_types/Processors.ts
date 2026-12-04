@@ -202,6 +202,7 @@ export class ProcessorContainer {
    * Detects whether a document is OpenTelemetry-compliant and, if not, normalizes it so that it can be queried by clients that expect either ECS or OpenTelemetry Semantic Conventions formats.
    * @doc_id normalize-for-stream-processor
    * @availability stack since=9.1.0 stability=tech_preview
+   * @availability serverless stability=tech_preview
    */
   normalize_for_stream?: NormalizeForStreamProcessor
   /**
