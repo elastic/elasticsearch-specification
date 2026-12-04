@@ -120,9 +120,20 @@ export class CatalanAnalyzer {
   stem_exclusion?: string[]
 }
 
+/**
+ * A legacy analyzer that Elasticsearch keeps for backward compatibility.
+ * It behaves like the `standard` analyzer with English stop words and ignores its settings.
+ * @UpdateForV10 Remove `stopwords` and `stopwords_path`, which Elasticsearch ignores for this analyzer.
+ */
 export class ChineseAnalyzer {
   type: 'chinese'
+  /**
+   * Ignored by Elasticsearch. The analyzer always uses the English stop words.
+   */
   stopwords?: StopWords
+  /**
+   * Ignored by Elasticsearch. The analyzer always uses the English stop words.
+   */
   stopwords_path?: string
 }
 
