@@ -87798,6 +87798,7 @@
             "swedish": "#/components/schemas/_types.analysis.SwedishAnalyzer",
             "thai": "#/components/schemas/_types.analysis.ThaiAnalyzer",
             "turkish": "#/components/schemas/_types.analysis.TurkishAnalyzer",
+            "ukrainian": "#/components/schemas/_types.analysis.UkrainianAnalyzer",
             "whitespace": "#/components/schemas/_types.analysis.WhitespaceAnalyzer"
           }
         },
@@ -87954,6 +87955,9 @@
           },
           {
             "$ref": "#/components/schemas/_types.analysis.ThaiAnalyzer"
+          },
+          {
+            "$ref": "#/components/schemas/_types.analysis.UkrainianAnalyzer"
           }
         ]
       },
@@ -88419,6 +88423,23 @@
           },
           "user_dictionary": {
             "type": "string"
+          },
+          "stopwords": {
+            "description": "A predefined stop words list like `_english_`, or an array of stop words.\nDefaults to the Japanese stop words from the Lucene `JapaneseAnalyzer`.\nThe `_japanese_` list is only available on the `ja_stop` token filter.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/_types.analysis.StopWords"
+              }
+            ]
+          },
+          "stopwords_path": {
+            "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+            "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
@@ -89579,6 +89600,45 @@
           "type"
         ]
       },
+      "_types.analysis.UkrainianAnalyzer": {
+        "description": "An analyzer for Ukrainian text that uses the Morfologik stemmer, provided by the `analysis-ukrainian` plugin.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ukrainian"
+            ]
+          },
+          "stopwords": {
+            "description": "A predefined stop words list like `_english_`, or an array of stop words.\nDefaults to the Ukrainian stop words from the Lucene `UkrainianMorfologikAnalyzer`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/_types.analysis.StopWords"
+              }
+            ]
+          },
+          "stopwords_path": {
+            "description": "The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.",
+            "type": "string"
+          },
+          "stopwords_case": {
+            "description": "If `true`, stop word matching is case insensitive.",
+            "default": false,
+            "type": "boolean"
+          },
+          "stem_exclusion": {
+            "description": "Words that aren't stemmed.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
       "_types.analysis.CharFilter": {
         "externalDocs": {
           "url": "https://www.elastic.co/docs/reference/text-analysis/character-filter-reference"
@@ -90366,11 +90426,18 @@
                 ]
               },
               "common_words": {
-                "description": "A list of tokens. The filter generates bigrams for these tokens.\nEither this or the `common_words_path` parameter is required.",
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
+                "description": "A list of tokens. The filter generates bigrams for these tokens.\nAlso accepts a single token, or a predefined stop words list like `_english_`.\nEither this or the `common_words_path` parameter is required.",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
               },
               "common_words_path": {
                 "description": "Path to a file containing a list of tokens. The filter generates bigrams for these tokens.\nThis path must be absolute or relative to the `config` location. The file must be UTF-8 encoded. Each token in the file must be separated by a line break.\nEither this or the `common_words` parameter is required.",
@@ -90600,11 +90667,18 @@
                 ]
               },
               "articles": {
-                "description": "List of elisions to remove.\nTo be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.\nFor custom `elision` filters, either this parameter or `articles_path` must be specified.",
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
+                "description": "List of elisions to remove.\nTo be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.\nAlso accepts a single elision.\nFor custom `elision` filters, either this parameter or `articles_path` must be specified.",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
               },
               "articles_path": {
                 "description": "Path to a file that contains a list of elisions to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each elision in the file must be separated by a line break.\nTo be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.\nFor custom `elision` filters, either this parameter or `articles` must be specified.",
