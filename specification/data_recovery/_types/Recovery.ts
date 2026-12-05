@@ -21,7 +21,6 @@ import { Metadata } from '@_types/common'
 import { integer } from '@_types/Numeric'
 import { DateTime } from '@_types/Time'
 import { RecoveryMode, RenameStrategy } from '../start_recovery/types'
-import { Point } from './Point'
 import { RecoveryRunStatus } from './RecoveryRunStatus'
 import { ResolvedRecoverySource } from './ResolvedRecoverySource'
 
@@ -48,8 +47,8 @@ export class Recovery {
   recovery_id: string
   /** The status of the recovery. */
   status: RecoveryRunStatus
-  /** The recovery point that the sources are recovered from. */
-  recovery_point: Point
+  /** The identifier of the backup that the sources are recovered from. */
+  backup_id: string
   /** Whether the sources are recovered in place (`replace`) or under new names (`rename`). */
   destination_mode: RecoveryMode
   /** The naming strategy supplied when the recovery was started, if recorded. */

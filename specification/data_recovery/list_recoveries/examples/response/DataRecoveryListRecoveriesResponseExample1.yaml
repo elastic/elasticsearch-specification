@@ -9,10 +9,7 @@ value: |-
       {
         "recovery_id": "rec-0f3a9c1e",
         "status": "running",
-        "recovery_point": {
-          "start_time": "2026-10-20T10:00:00.000Z",
-          "end_time": "2026-10-20T10:05:12.000Z"
-        },
+        "backup_id": "20261020T100512000Z",
         "destination_mode": "rename",
         "rename_strategy": { "prefix": "restored-" },
         "sources": [
@@ -27,10 +24,7 @@ value: |-
       {
         "recovery_id": "rec-3c9e51b0",
         "status": "completed",
-        "recovery_point": {
-          "start_time": "2026-10-19T10:00:00.000Z",
-          "end_time": "2026-10-19T10:04:58.000Z"
-        },
+        "backup_id": "20261019T100458000Z",
         "destination_mode": "replace",
         "sources": [
           { "source": "logs-app-default", "type": "data_stream", "destination": "logs-app-default" }
