@@ -17,11 +17,16 @@
  * under the License.
  */
 
-import { Point } from '../_types/Point'
+import { DateTime } from '@_types/Time'
 
-export class Response {
-  body: {
-    /** Recovery points in descending order by end time. */
-    recovery_points: Point[]
-  }
+export class Backup {
+  /**
+   * The identifier of the backup.
+   * It is the end time of the backup in ISO 8601 basic format, for example `20261001T100013000Z`.
+   */
+  id: string
+  /** The time when creation of the backup started. */
+  start_time: DateTime
+  /** The time when creation of the backup completed. */
+  end_time: DateTime
 }

@@ -21,7 +21,7 @@ import { SourceType } from '../_types/SourceType'
 
 export class RecoverySource {
   /**
-   * Whether the logical source was completely captured in the recovery point.
+   * Whether the logical source was completely captured in the backup.
    * For a data stream, this includes its backing and failure-store indices.
    */
   complete: boolean

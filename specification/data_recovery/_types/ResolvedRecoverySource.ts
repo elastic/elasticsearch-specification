@@ -20,7 +20,7 @@
 import { SourceType } from './SourceType'
 
 export class ResolvedRecoverySource {
-  /** The name of the index or data stream in the recovery point. */
+  /** The name of the index or data stream in the backup. */
   source: string
   /** The type of the source. */
   type: SourceType
