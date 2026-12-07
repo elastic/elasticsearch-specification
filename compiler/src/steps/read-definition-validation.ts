@@ -46,9 +46,7 @@ export default async function readDefinitionValidation (model: model.Model): Pro
 
           for (const key in property) {
             if (key === 'required') continue
-            if (readProperty[key] == null) {
-              readProperty[key] = property[key]
-            }
+            readProperty[key] ??= property[key]
           }
         }
       }
