@@ -1,0 +1,64 @@
+name: check-curl-examples
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'docs/examples/**'
+      - '.github/workflows/check-curl-examples.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/examples/**'
+      - '.github/workflows/check-curl-examples.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-curl-examples-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  curl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install example tools
+        run: npm ci --prefix docs/examples
+
+      - name: Build curl check input
+        run: node docs/examples/build-check-input.mjs --language curl --out docs/examples/check-input.json
+
+      # Mismatches stay in the artifact. The job fails when the action cannot run.
+      - name: Run stored curl examples
+        id: check
+        uses: elastic/docs-actions/example-check@v1
+        with:
+          examples: docs/examples/check-input.json
+          language: curl
+          url-env: ELASTICSEARCH_URL
+          results-path: docs/examples/curl-results.json
+          fail-on-error: 'false'
+
+      - name: Summarize curl results
+        run: node -e 'const fs=require("fs"); const rows=require("./docs/examples/curl-results.json"); const counts={}; for (const row of rows) counts[row.status]=(counts[row.status]||0)+1; const line=JSON.stringify(counts); console.log(line); fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, line+"\n")'
+
+      - name: Upload curl results
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: curl-example-results
+          path: docs/examples/curl-results.json
+          retention-days: 7
+          if-no-files-found: error
