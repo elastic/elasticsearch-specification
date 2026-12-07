@@ -67,7 +67,7 @@ export default async function validateModel (apiModel: model.Model, restSpec: Ma
 
   // Current endpoint context. Start with an undefined one for common type definitions
   let currentEndpoint: string | undefined
-  let currentPart: 'request'|'response' = 'request'
+  let currentPart: 'request' | 'response' = 'request'
 
   function setRootContext (endpoint: string, what: 'request' | 'response'): void {
     currentEndpoint = endpoint
@@ -156,7 +156,7 @@ export default async function validateModel (apiModel: model.Model, restSpec: Ma
   ]) {
     const typeName = {
       namespace: '_builtins',
-      name: name
+      name
     }
     typeDefByName.set(fqn(typeName), {
       kind: 'interface',
@@ -302,7 +302,7 @@ export default async function validateModel (apiModel: model.Model, restSpec: Ma
 
           const re = /{([^}]+)}/g
           let m
-          while ((m = re.exec(url.path)) != null) { // eslint-disable-line no-cond-assign
+          while ((m = re.exec(url.path)) != null) {
             urlProperties.add(m[1])
           }
         }
@@ -430,7 +430,7 @@ export default async function validateModel (apiModel: model.Model, restSpec: Ma
 
       default:
         // @ts-expect-error
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+
         throw new Error(`Unknown kind: ${typeDef.kind}`)
     }
 
@@ -471,7 +471,7 @@ export default async function validateModel (apiModel: model.Model, restSpec: Ma
         break
       default:
         // @ts-expect-error
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+
         throw new Error(`Unknown kind: ${typeDef.body.kind}`)
     }
     context.pop()
@@ -498,7 +498,7 @@ export default async function validateModel (apiModel: model.Model, restSpec: Ma
         break
       default:
         // @ts-expect-error
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+
         throw new Error(`Unknown kind: ${typeDef.body.kind}`)
     }
 
@@ -760,10 +760,10 @@ export default async function validateModel (apiModel: model.Model, restSpec: Ma
       for (const parent of typeDef.behaviors) {
         validateTypeRef(parent.type, parent.generics, openGenerics)
 
-        if (parent.type.name === 'AdditionalProperty' && (parent.meta == null || parent.meta.key == null || parent.meta.value == null)) {
+        if (parent.type.name === 'AdditionalProperty' && (parent.meta?.key == null || parent.meta.value == null)) {
           modelError(`AdditionalProperty behavior for type '${fqn(typeDef.name)}' requires a 'behavior_meta' decorator with at least 2 arguments (key, value)`)
         }
-        if (parent.type.name === 'AdditionalProperties' && (parent.meta == null || parent.meta.fieldname == null || parent.meta.description == null)) {
+        if (parent.type.name === 'AdditionalProperties' && (parent.meta?.fieldname == null || parent.meta.description == null)) {
           modelError(`AdditionalProperties behavior for type '${fqn(typeDef.name)}' requires a 'behavior_meta' decorator with exactly 2 arguments (fieldname, description)`)
         }
       }
@@ -879,7 +879,7 @@ export default async function validateModel (apiModel: model.Model, restSpec: Ma
 
       default:
         // @ts-expect-error
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+
         throw new Error(`Unknown kind: ${valueOf.kind}`)
     }
     context.pop()

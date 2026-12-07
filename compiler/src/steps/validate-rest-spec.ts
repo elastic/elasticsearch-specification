@@ -145,11 +145,11 @@ export default async function validateRestSpec (model: model.Model, jsonSpec: Ma
         errors.addEndpointError(endpoint.name, 'request', `${endpoint.request.name}: should not have a body`)
       }
 
-      if (requestProperties.body === Body.noBody && spec.body != null && spec.body.required === true) {
+      if (requestProperties.body === Body.noBody && spec.body?.required === true) {
         errors.addEndpointError(endpoint.name, 'request', `${endpoint.request.name}: should have a body definition`)
       }
 
-      if (spec.body != null && spec.body.required === true && spec.body.required !== endpoint.requestBodyRequired) {
+      if (spec.body?.required === true && spec.body.required !== endpoint.requestBodyRequired) {
         errors.addEndpointError(endpoint.name, 'request', ': should not be an optional body definition')
       }
     }

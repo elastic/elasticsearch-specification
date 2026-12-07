@@ -17,10 +17,8 @@
  * under the License.
  */
 
-/* eslint-disable @typescript-eslint/no-var-requires */
-
 import { join } from 'path'
-import { readdirSync } from 'fs'
+import { readdirSync, readFileSync } from 'fs'
 import * as model from './metamodel'
 
 const jsonSpecPath = join(__dirname, '..', '..', '..', 'specification', '_json_spec')
@@ -74,7 +72,7 @@ export default function buildJsonSpec (): Map<string, JsonSpec> {
 
   const map: Map<string, JsonSpec> = new Map()
   for (const file of files) {
-    const json = require(join(jsonSpecPath, file))
+    const json = JSON.parse(readFileSync(join(jsonSpecPath, file), 'utf8'))
     const name = Object.keys(json)[0]
     map.set(name, json[name])
   }
