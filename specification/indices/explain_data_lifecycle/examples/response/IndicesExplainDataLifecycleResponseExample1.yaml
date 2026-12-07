@@ -9,4 +9,4 @@ value:
   \      \"index_creation_date_millis\" : 1679475563571,\n      \"time_since_index_creation\"\
   \ : \"843ms\",\n      \"rollover_date_millis\" : 1679475564293,\n      \"time_since_rollover\"\
   \ : \"121ms\",\n      \"lifecycle\" : { },\n      \"generation_time\" : \"121ms\"\
-  \n  }\n}"
+  \n    }\n  }\n}"

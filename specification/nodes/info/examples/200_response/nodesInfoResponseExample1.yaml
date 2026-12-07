@@ -32,8 +32,7 @@ value: |-
             {
               "name": "analysis-icu",
               "version": "{version}",
-              "description": "The ICU Analysis plugin integrates Lucene ICU
-    module into elasticsearch, adding ICU relates analysis components.",
+              "description": "The ICU Analysis plugin integrates Lucene ICU module into elasticsearch, adding ICU relates analysis components.",
               "classname":
     "org.elasticsearch.plugin.analysis.icu.AnalysisICUPlugin",
               "has_native_controller": false
@@ -43,8 +42,7 @@ value: |-
             {
               "name": "lang-painless",
               "version": "{version}",
-              "description": "An easy, safe and fast scripting language for
-    Elasticsearch",
+              "description": "An easy, safe and fast scripting language for Elasticsearch",
               "classname": "org.elasticsearch.painless.PainlessPlugin",
               "has_native_controller": false
             }
