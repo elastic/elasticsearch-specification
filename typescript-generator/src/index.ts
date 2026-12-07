@@ -82,7 +82,7 @@ function buildType (type: M.TypeDefinition): string {
 // The 'origin' parameter is used to control recursion when generating shortcut property unions.
 function buildValue (type: M.ValueOf, openGenerics?: string[], origin?: M.TypeName): string | number | boolean {
   function equalTypeNames (t1: M.TypeName, t2?: M.TypeName): boolean {
-    return t2 != null && (t1.name === t2.name && t1.namespace === t2.namespace)
+    return t1.name === t2?.name && t1.namespace === t2.namespace
   }
 
   function getShortcutType (value: M.ValueOf): M.ValueOf | undefined {
@@ -293,7 +293,7 @@ function serializeAdditionalPropertiesType (type: M.Interface): string {
   if (dictionaryOf == null) throw new Error(`Unknown implements ${type.name.name}`)
 
   const parent = model.types.find(t => t.name.name === type.inherits?.type.name)
-  if (parent != null && parent.kind === 'interface' && parent.generics != null && parent.generics.length === type.inherits?.generics?.length) {
+  if (parent?.kind === 'interface' && parent.generics != null && parent.generics.length === type.inherits?.generics?.length) {
     const map = new Map<M.TypeName, M.ValueOf>()
     for (let i = 0; i < parent.generics.length; i++) {
       map.set(parent.generics[i], type.inherits.generics[i])
@@ -366,7 +366,7 @@ function replaceGenerics (value: M.ValueOf, map: Map<M.TypeName, M.ValueOf>): M.
 }
 
 function lookupBehavior (type: M.Interface, name: string): M.Inherits | null {
-  if (!type.attachedBehaviors?.includes(name)) return null
+  if (type.attachedBehaviors?.includes(name) !== true) return null
   if (Array.isArray(type.behaviors)) {
     const behavior = type.behaviors.find(i => i.type.name === name)
     if (behavior != null) return behavior
@@ -413,7 +413,7 @@ function buildRequest (type: M.Request): string {
 
   function isBodyRequired (): boolean {
     for (const endpoint of model.endpoints) {
-      if ((endpoint.request != null) && endpoint.request.name === type.name.name) {
+      if (endpoint.request?.name === type.name.name) {
         return endpoint.requestBodyRequired
       }
     }
