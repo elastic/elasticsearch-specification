@@ -69,7 +69,7 @@ export class ValidationErrors {
     }
 
     logArray(this.generalErrors)
-    // eslint-disable-next-line @typescript-eslint/require-array-sort-compare
+
     const names = Array.from(Object.keys(this.endpointErrors)).sort()
     for (const name of names) {
       const endpointErrs = this.endpointErrors[name]
