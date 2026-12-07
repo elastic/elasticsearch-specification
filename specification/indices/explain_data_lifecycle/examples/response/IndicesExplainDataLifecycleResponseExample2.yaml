@@ -21,7 +21,7 @@ value: |-
         },
         "error": {
           "first_occurrence_millis": 1792441580075,
-          "message": """{"type":"exception","reason":"Force merge request only had 1 successful shards out of a total of 2"}""",
+          "message": "{\"type\":\"exception\",\"reason\":\"Force merge request only had 1 successful shards out of a total of 2\"}",
           "last_recorded_millis": 1792460779960,
           "retry_count": 52
         }
