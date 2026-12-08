@@ -37,4 +37,4 @@ jobs:
         run: npm ci --prefix docs/examples
 
       - name: Unit tests
-        run: node --test docs/examples/build-check-input.test.mjs
+        run: node --test docs/examples/build-check-input.test.mjs docs/examples/run-cli.test.mjs
