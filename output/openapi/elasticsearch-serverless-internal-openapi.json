@@ -38964,7 +38964,7 @@
           "prometheus"
         ],
         "summary": "Get Prometheus metric metadata",
-        "description": "Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.\nThe `help` field is always an empty string.\nThe endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the type and unit of the metrics in time series data streams, over a 24-hour lookback unless `esql.query.metrics_info_max_time_range` is set below 24 hours on Elasticsearch 9.7.0 and later.\nThe `help` field is always an empty string.\nThe endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-metadata",
         "parameters": [
           {
@@ -39006,7 +39006,7 @@
           "prometheus"
         ],
         "summary": "Get Prometheus metric metadata",
-        "description": "Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.\nThe `help` field is always an empty string.\nThe endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.\n\n## Required authorization\n\n* Index privileges: `read`\n",
+        "description": "Get the type and unit of the metrics in time series data streams, over a 24-hour lookback unless `esql.query.metrics_info_max_time_range` is set below 24 hours on Elasticsearch 9.7.0 and later.\nThe `help` field is always an empty string.\nThe endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.\n\n## Required authorization\n\n* Index privileges: `read`\n",
         "operationId": "prometheus-metadata-1",
         "parameters": [
           {
@@ -137527,7 +137527,7 @@
                   }
                 },
                 "warnings": {
-                  "description": "Warnings, such as a notice that the results were truncated because of `limit`.",
+                  "description": "Warnings, such as a notice that the results were truncated because of `limit`.\n\nOn Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__` and the range is wider than the time-range limit, the response also adds `label values are limited to the most recent [1d] of the time range`.\nThe bracketed value is the limit in effect, `[1d]` by default.",
                   "type": "array",
                   "items": {
                     "type": "string"
@@ -137598,7 +137598,7 @@
                   }
                 },
                 "warnings": {
-                  "description": "Warnings, such as a notice that the results were truncated because of `limit`.",
+                  "description": "Warnings, such as a notice that the results were truncated because of `limit`.\n\nOn Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `label names are limited to the most recent [1d] of the time range`.\nThe bracketed value is the limit in effect, `[1d]` by default.",
                   "type": "array",
                   "items": {
                     "type": "string"
@@ -137682,7 +137682,7 @@
                   }
                 },
                 "warnings": {
-                  "description": "Warnings, such as a notice that the results were truncated because of `limit`.",
+                  "description": "Warnings, such as a notice that the results were truncated because of `limit`.\nOn Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` set below 24 hours also adds `metric metadata is limited to the most recent [1d] of the time range`.\nThe bracketed value is the limit in effect.",
                   "type": "array",
                   "items": {
                     "type": "string"
@@ -138028,7 +138028,7 @@
                   }
                 },
                 "warnings": {
-                  "description": "Warnings, such as a notice that the results were truncated because of `limit`.",
+                  "description": "Warnings, such as a notice that the results were truncated because of `limit`.\n\nOn Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `series are limited to the most recent [1d] of the time range`.\nThe bracketed value is the limit in effect, `[1d]` by default.",
                   "type": "array",
                   "items": {
                     "type": "string"
@@ -148449,7 +148449,7 @@
       "prometheus.label_values-name": {
         "in": "path",
         "name": "name",
-        "description": "The name of the label.",
+        "description": "The name of the label.\n\nOn Serverless and on Elasticsearch 9.7.0 and later, a one-day read limit applies when this path part is `__name__`.\nValues of any other label use the requested range.",
         "required": true,
         "deprecated": false,
         "schema": {
@@ -148484,7 +148484,7 @@
       "prometheus.label_values-start": {
         "in": "query",
         "name": "start",
-        "description": "The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to 24 hours before `end`.",
+        "description": "The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to 24 hours before `end`.\n\nOn Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__`, this value is the lower bound of the range.\nIf it is at most one day before `end`, the endpoint reads from this value.\nIf it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning.\nThe default of 24 hours before `end` is within that limit, so it is read in full.\nValues of any other label use the requested range.\n\nOn Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored.\nTo remove the limit, use a setting value of `-1`.\n`esql.query.metrics_info_max_time_range` is not available on Serverless.",
         "deprecated": false,
         "schema": {
           "type": "string"
@@ -148494,7 +148494,7 @@
       "prometheus.label_values-end": {
         "in": "query",
         "name": "end",
-        "description": "The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to the current time.",
+        "description": "The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to the current time.\n\nOn Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__`, this value is the upper bound of the range.\nThe one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`.\nThe limit does not move `end`.\nIf this value is in the future, the limit is counted back from the current time instead.\nValues of any other label use the requested range.\n\nOn Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read.\nTo remove the limit, use a setting value of `-1`.\n`esql.query.metrics_info_max_time_range` is not available on Serverless.",
         "deprecated": false,
         "schema": {
           "type": "string"
@@ -148539,7 +148539,7 @@
       "prometheus.labels-start": {
         "in": "query",
         "name": "start",
-        "description": "The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to 24 hours before `end`.",
+        "description": "The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to 24 hours before `end`.\n\nOn Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range.\nIf it is at most one day before `end`, the endpoint reads from this value.\nIf it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning.\nThe default of 24 hours before `end` is within that limit, so it is read in full.\n\nOn Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored.\nTo remove the limit, use a setting value of `-1`.\n`esql.query.metrics_info_max_time_range` is not available on Serverless.",
         "deprecated": false,
         "schema": {
           "type": "string"
@@ -148549,7 +148549,7 @@
       "prometheus.labels-end": {
         "in": "query",
         "name": "end",
-        "description": "The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to the current time.",
+        "description": "The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to the current time.\n\nOn Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range.\nThe one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`.\nThe limit does not move `end`.\nIf this value is in the future, the limit is counted back from the current time instead.\n\nOn Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read.\nTo remove the limit, use a setting value of `-1`.\n`esql.query.metrics_info_max_time_range` is not available on Serverless.",
         "deprecated": false,
         "schema": {
           "type": "string"
@@ -148848,7 +148848,7 @@
       "prometheus.series-start": {
         "in": "query",
         "name": "start",
-        "description": "The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to 24 hours before `end`.",
+        "description": "The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to 24 hours before `end`.\n\nOn Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range.\nIf it is at most one day before `end`, the endpoint reads from this value.\nIf it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning.\nThe default of 24 hours before `end` is within that limit, so it is read in full.\n\nOn Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored.\nTo remove the limit, use a setting value of `-1`.\n`esql.query.metrics_info_max_time_range` is not available on Serverless.",
         "deprecated": false,
         "schema": {
           "type": "string"
@@ -148858,7 +148858,7 @@
       "prometheus.series-end": {
         "in": "query",
         "name": "end",
-        "description": "The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to the current time.",
+        "description": "The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to the current time.\n\nOn Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range.\nThe one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`.\nThe limit does not move `end`.\nIf this value is in the future, the limit is counted back from the current time instead.\n\nOn Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read.\nTo remove the limit, use a setting value of `-1`.\n`esql.query.metrics_info_max_time_range` is not available on Serverless.",
         "deprecated": false,
         "schema": {
           "type": "string"

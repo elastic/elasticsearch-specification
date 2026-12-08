@@ -13439,8 +13439,8 @@
     "prometheus.label_values": {
       "namespace": "prometheus",
       "public": true,
-      "requestLocation": "specification/prometheus/label_values/PrometheusLabelValuesRequest.ts#L24-L87",
-      "responseLocation": "specification/prometheus/label_values/PrometheusLabelValuesResponse.ts#L22-L61",
+      "requestLocation": "specification/prometheus/label_values/PrometheusLabelValuesRequest.ts#L24-L110",
+      "responseLocation": "specification/prometheus/label_values/PrometheusLabelValuesResponse.ts#L22-L64",
       "requestExamples": {
         "PrometheusLabelValuesRequestExample1": []
       },
@@ -13449,7 +13449,7 @@
         "Java",
         "CLI"
       ],
-      "location": "specification/prometheus/label_values/PrometheusLabelValuesRequest.ts#L24-L87",
+      "location": "specification/prometheus/label_values/PrometheusLabelValuesRequest.ts#L24-L110",
       "cells": {
         "Python": 0,
         "JavaScript": 0,
@@ -13466,8 +13466,8 @@
     "prometheus.labels": {
       "namespace": "prometheus",
       "public": true,
-      "requestLocation": "specification/prometheus/labels/PrometheusLabelsRequest.ts#L24-L86",
-      "responseLocation": "specification/prometheus/labels/PrometheusLabelsResponse.ts#L23-L70",
+      "requestLocation": "specification/prometheus/labels/PrometheusLabelsRequest.ts#L24-L104",
+      "responseLocation": "specification/prometheus/labels/PrometheusLabelsResponse.ts#L23-L73",
       "requestExamples": {
         "PrometheusLabelsRequestExample1": []
       },
@@ -13476,7 +13476,7 @@
         "Java",
         "CLI"
       ],
-      "location": "specification/prometheus/labels/PrometheusLabelsRequest.ts#L24-L86",
+      "location": "specification/prometheus/labels/PrometheusLabelsRequest.ts#L24-L104",
       "cells": {
         "Python": 0,
         "JavaScript": 0,
@@ -13494,7 +13494,7 @@
       "namespace": "prometheus",
       "public": true,
       "requestLocation": "specification/prometheus/metadata/PrometheusMetadataRequest.ts#L24-L78",
-      "responseLocation": "specification/prometheus/metadata/PrometheusMetadataResponse.ts#L24-L63",
+      "responseLocation": "specification/prometheus/metadata/PrometheusMetadataResponse.ts#L24-L65",
       "requestExamples": {
         "PrometheusMetadataRequestExample1": []
       },
@@ -13627,8 +13627,8 @@
     "prometheus.series": {
       "namespace": "prometheus",
       "public": true,
-      "requestLocation": "specification/prometheus/series/PrometheusSeriesRequest.ts#L24-L86",
-      "responseLocation": "specification/prometheus/series/PrometheusSeriesResponse.ts#L24-L71",
+      "requestLocation": "specification/prometheus/series/PrometheusSeriesRequest.ts#L24-L104",
+      "responseLocation": "specification/prometheus/series/PrometheusSeriesResponse.ts#L24-L74",
       "requestExamples": {
         "PrometheusSeriesRequestExample1": []
       },
@@ -13637,7 +13637,7 @@
         "Java",
         "CLI"
       ],
-      "location": "specification/prometheus/series/PrometheusSeriesRequest.ts#L24-L86",
+      "location": "specification/prometheus/series/PrometheusSeriesRequest.ts#L24-L104",
       "cells": {
         "Python": 0,
         "JavaScript": 0,
