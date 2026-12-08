@@ -33,6 +33,8 @@ export class Response {
     data: Dictionary<string, MetricMetadata[]>
     /**
      * Warnings, such as a notice that the results were truncated because of `limit`.
+     * On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` set below 24 hours also adds `metric metadata is limited to the most recent [1d] of the time range`.
+     * The bracketed value is the limit in effect.
      */
     warnings?: string[]
   }
