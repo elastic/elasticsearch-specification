@@ -1,14 +1,11 @@
 summary: Simplified syntax
-method_request: POST /my-index-000001/_mtermvectors
+method_request: POST /my-index-000001/_mtermvectors?fields=message&term_statistics=true
 description: >
-  Run `POST /my-index-000001/_mtermvectors`. If all requested documents are in same index and the parameters are the same, you can
-  use a simplified syntax.
+  Run `POST /my-index-000001/_mtermvectors?fields=message&term_statistics=true`. If all requested documents are in same index and
+  the parameters are the same, you can use a simplified syntax: list the document IDs in the body and pass the parameters in the
+  query string.
 # type: request
 value: |-
   {
-    "ids": [ "1", "2" ],
-    "fields": [
-      "message"
-    ],
-    "term_statistics": true
+    "ids": [ "1", "2" ]
   }
