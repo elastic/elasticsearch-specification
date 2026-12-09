@@ -240802,7 +240802,7 @@
               "language": "Java"
             }
           ],
-          "method_request": "GET _ml/anomaly_detectors/high_sum_total_sales/results/influencers?desc=true&sort=\"influencer_score\""
+          "method_request": "GET _ml/anomaly_detectors/high_sum_total_sales/results/influencers?desc=true&sort=influencer_score"
         }
       },
       "inherits": {
