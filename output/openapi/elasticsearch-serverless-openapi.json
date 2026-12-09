@@ -101477,8 +101477,8 @@
               },
               "MultiTermVectorsRequestExample2": {
                 "summary": "Simplified syntax",
-                "description": "Run `POST /my-index-000001/_mtermvectors`. If all requested documents are in same index and the parameters are the same, you can use a simplified syntax.\n",
-                "value": "{\n  \"ids\": [ \"1\", \"2\" ],\n  \"fields\": [\n    \"message\"\n  ],\n  \"term_statistics\": true\n}"
+                "description": "Run `POST /my-index-000001/_mtermvectors?fields=message&term_statistics=true`. If all requested documents are in same index and the parameters are the same, you can use a simplified syntax: list the document IDs in the body and pass the parameters in the query string.\n",
+                "value": "{\n  \"ids\": [ \"1\", \"2\" ]\n}"
               },
               "MultiTermVectorsRequestExample3": {
                 "summary": "Artificial documents",
@@ -101531,7 +101531,7 @@
               "PutScriptRequestExample1": {
                 "summary": "Create a search template",
                 "description": "Run `PUT _scripts/my-search-template` to create a search template.\n",
-                "value": "{\n  \"script\": {\n    \"lang\": \"mustache\",\n    \"source\": {\n      \"query\": {\n        \"match\": {\n          \"message\": \"{{query_string}}\"\n        }\n      },\n      \"from\": \"{{from}}\",\n      \"size\": \"{{size}}\"\n    }\n  }\n}"
+                "value": "{\n  \"script\": {\n    \"lang\": \"mustache\",\n    \"source\": \"{ \\\"query\\\": { \\\"match\\\": { \\\"message\\\": \\\"{{query_string}}\\\" } }, \\\"from\\\": {{from}}, \\\"size\\\": {{size}} }\"\n  }\n}"
               },
               "PutScriptRequestExample2": {
                 "summary": "Create a stored script",
