@@ -153190,7 +153190,7 @@
         "name": "ApiKeyGrantType",
         "namespace": "security.grant_api_key"
       },
-      "specLocation": "security/grant_api_key/types.ts#L47-L58"
+      "specLocation": "security/grant_api_key/types.ts#L45-L56"
     },
     {
       "kind": "enum",
@@ -153204,7 +153204,7 @@
         "name": "GrantApiKeyClientAuthenticationScheme",
         "namespace": "security.grant_api_key"
       },
-      "specLocation": "security/grant_api_key/types.ts#L60-L65"
+      "specLocation": "security/grant_api_key/types.ts#L58-L63"
     },
     {
       "kind": "type_alias",

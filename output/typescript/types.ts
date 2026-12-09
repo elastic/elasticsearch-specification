@@ -23256,7 +23256,7 @@ export type SecurityGrantApiKeyApiKeyGrantType = 'access_token' | 'password' | '
 export interface SecurityGrantApiKeyGrantApiKey {
   name: Name
   expiration?: DurationLarge
-  role_descriptors?: Record<string, SecurityRoleDescriptor> | Record<string, SecurityRoleDescriptor>[]
+  role_descriptors?: Record<string, SecurityRoleDescriptor>
   metadata?: Metadata
 }
 
