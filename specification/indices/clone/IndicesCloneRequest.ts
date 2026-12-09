@@ -70,6 +70,11 @@ import { UserDefinedValue } from '@spec_utils/UserDefinedValue'
  * **Wait for active shards**
  *
  * Because the clone operation creates a new index to clone the shards to, the wait for active shards setting on index creation applies to the clone index action as well.
+ *
+ * **Security requirements for aliases**
+ *
+ * If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index.
+ * Your permissions on each alias must be a subset of your permissions on the target index.
  * @rest_spec_name indices.clone
  * @availability stack since=7.4.0 stability=stable
  * @index_privileges manage

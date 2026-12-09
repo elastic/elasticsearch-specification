@@ -58,6 +58,11 @@ import { UserDefinedValue } from '@spec_utils/UserDefinedValue'
  * * The source index must have fewer primary shards than the target index.
  * * The number of primary shards in the target index must be a multiple of the number of primary shards in the source index.
  * * The node handling the split process must have sufficient free disk space to accommodate a second copy of the existing index.
+ *
+ * **Security requirements for aliases**
+ *
+ * If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index.
+ * Your permissions on each alias must be a subset of your permissions on the target index.
  * @doc_id indices-split-index
  * @rest_spec_name indices.split
  * @availability stack since=6.1.0 stability=stable
