@@ -8,5 +8,5 @@ value:
   \      \"index_creation_date_millis\" : 1679475563571,\n      \"time_since_index_creation\"\
   \ : \"843ms\",\n      \"lifecycle\" : {\n        \"enabled\": true\n      },\n \
   \     \"error\": \"{\\\"type\\\":\\\"validation_exception\\\",\\\"reason\\\":\\\"\
-  Validation Failed: 1: this action would add [2] shards, but this cluster\ncurrently\
-  \ has [4]/[3] maximum normal shards open;\\\"}\"\n  }\n}"
+  Validation Failed: 1: this action would add [2] shards, but this cluster currently\
+  \ has [4]/[3] maximum normal shards open;\\\"}\"\n    }\n  }\n}"
