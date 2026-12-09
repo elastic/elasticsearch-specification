@@ -54,13 +54,13 @@ function coverage (entries: Entry[], unsupported = {}): Coverage {
 
 test('a language counts once any request example has it', t => {
   const c = coverage([['a', 'public', [['A1', ['curl']], ['A2', ['Python']]], 1]]).get('a')
-  t.deepEqual(cells(c as never), { Python: 1, JavaScript: 0, Ruby: 0, PHP: 0, Java: 0, 'C#': 0, curl: 1, CLI: 0, Request: 1, Response: 1 })
+  t.deepEqual(cells(c as never), { Python: 1, JavaScript: 0, Ruby: 0, PHP: 0, Java: 0, Go: 0, 'C#': 0, curl: 1, CLI: 0, Request: 1, Response: 1 })
 })
 
 test('coverage.json has the public endpoints, their cells and totals', t => {
   const c = coverage([['cat.help', 'public', [], 0], ['cat.count', 'public', [['C1', LANGUAGES.filter(l => l !== 'C#')]], 1], ['search', 'public', [['S1', LANGUAGES]], 1], ['hidden', 'private', [], 0]])
   const json = toJson(c) as any
-  t.like(json, { version: 1, columns: [...LANGUAGES, 'Request', 'Response'], found: 19, required: 30 })
+  t.like(json, { version: 1, columns: [...LANGUAGES, 'Request', 'Response'], found: 21, required: 33 })
   t.deepEqual(Object.keys(json.endpoints), ['cat.count', 'cat.help', 'search'])
   t.deepEqual(json.endpoints['cat.count'], {
     namespace: 'cat',
@@ -71,14 +71,14 @@ test('coverage.json has the public endpoints, their cells and totals', t => {
     okResponseExamples: 1,
     notInClient: [],
     location: 'specification/cat.count/Request.ts#L5-L9',
-    cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, curl: 1, CLI: 1, 'C#': 0, Java: 1, Request: 1, Response: 1 }
+    cells: { Python: 1, JavaScript: 1, Ruby: 1, PHP: 1, curl: 1, CLI: 1, 'C#': 0, Java: 1, Go: 1, Request: 1, Response: 1 }
   })
 })
 
 test('a language whose client does not ship the endpoint is not applicable', t => {
   const unsupported = { csharp: ['cat.help'] }
   const c = coverage([['cat.help', 'public', [['H1', LANGUAGES.filter(l => l !== 'C#')]], 1]], unsupported)
-  t.like(toJson(c), { found: 9, required: 9 })
+  t.like(toJson(c), { found: 10, required: 10 })
   t.is((toJson(c) as any).endpoints['cat.help'].cells['C#'], null)
 })
 
