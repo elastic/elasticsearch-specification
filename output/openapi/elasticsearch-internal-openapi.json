@@ -175643,8 +175643,8 @@
               },
               "MultiTermVectorsRequestExample2": {
                 "summary": "Simplified syntax",
-                "description": "Run `POST /my-index-000001/_mtermvectors`. If all requested documents are in same index and the parameters are the same, you can use a simplified syntax.\n",
-                "value": "{\n  \"ids\": [ \"1\", \"2\" ],\n  \"fields\": [\n    \"message\"\n  ],\n  \"term_statistics\": true\n}"
+                "description": "Run `POST /my-index-000001/_mtermvectors?fields=message&term_statistics=true`. If all requested documents are in same index and the parameters are the same, you can use a simplified syntax: list the document IDs in the body and pass the parameters in the query string.\n",
+                "value": "{\n  \"ids\": [ \"1\", \"2\" ]\n}"
               },
               "MultiTermVectorsRequestExample3": {
                 "summary": "Artificial documents",
@@ -175713,7 +175713,7 @@
               "PutScriptRequestExample1": {
                 "summary": "Create a search template",
                 "description": "Run `PUT _scripts/my-search-template` to create a search template.\n",
-                "value": "{\n  \"script\": {\n    \"lang\": \"mustache\",\n    \"source\": {\n      \"query\": {\n        \"match\": {\n          \"message\": \"{{query_string}}\"\n        }\n      },\n      \"from\": \"{{from}}\",\n      \"size\": \"{{size}}\"\n    }\n  }\n}"
+                "value": "{\n  \"script\": {\n    \"lang\": \"mustache\",\n    \"source\": \"{ \\\"query\\\": { \\\"match\\\": { \\\"message\\\": \\\"{{query_string}}\\\" } }, \\\"from\\\": {{from}}, \\\"size\\\": {{size}} }\"\n  }\n}"
               },
               "PutScriptRequestExample2": {
                 "summary": "Create a stored script",
@@ -178365,7 +178365,7 @@
             "examples": {
               "WatcherPutWatchRequestExample1": {
                 "description": "Run `PUT _watcher/watch/my-watch` add a watch. The watch schedule triggers every minute. The watch search input looks for any 404 HTTP responses that occurred in the last five minutes. The watch condition checks if any search hits where found. When found, the watch action sends an email to an administrator.\n",
-                "value": "{\n  \"trigger\" : {\n    \"schedule\" : { \"cron\" : \"0 0/1 * * * ?\" }\n  },\n  \"input\" : {\n    \"search\" : {\n      \"request\" : {\n        \"indices\" : [\n          \"logstash*\"\n        ],\n        \"body\" : {\n          \"query\" : {\n            \"bool\" : {\n              \"must\" : {\n                \"match\": {\n                  \"response\": 404\n                }\n              },\n              \"filter\" : {\n                \"range\": {\n                  \"@timestamp\": {\n                    \"from\": \"{{ctx.trigger.scheduled_time}}||-5m\",\n                    \"to\": \"{{ctx.trigger.triggered_time}}\"\n                  }\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  },\n  \"condition\" : {\n    \"compare\" : { \"ctx.payload.hits.total\" : { \"gt\" : 0 }}\n  },\n  \"actions\" : {\n    \"email_admin\" : {\n      \"email\" : {\n        \"to\" : \"admin@domain.host.com\",\n        \"subject\" : \"404 recently encountered\"\n      }\n    }\n  }\n}"
+                "value": "{\n  \"trigger\" : {\n    \"schedule\" : { \"cron\" : \"0 0/1 * * * ?\" }\n  },\n  \"input\" : {\n    \"search\" : {\n      \"request\" : {\n        \"indices\" : [\n          \"logstash*\"\n        ],\n        \"body\" : {\n          \"query\" : {\n            \"bool\" : {\n              \"must\" : {\n                \"match\": {\n                  \"response\": 404\n                }\n              },\n              \"filter\" : {\n                \"range\": {\n                  \"@timestamp\": {\n                    \"gte\": \"{{ctx.trigger.scheduled_time}}||-5m\",\n                    \"lte\": \"{{ctx.trigger.triggered_time}}\"\n                  }\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  },\n  \"condition\" : {\n    \"compare\" : { \"ctx.payload.hits.total\" : { \"gt\" : 0 }}\n  },\n  \"actions\" : {\n    \"email_admin\" : {\n      \"email\" : {\n        \"to\" : \"admin@domain.host.com\",\n        \"subject\" : \"404 recently encountered\"\n      }\n    }\n  }\n}"
               }
             }
           }
