@@ -18,10 +18,10 @@
  */
 
 import { Analyzer } from '@_types/analysis/analyzers'
-import { CharFilter } from '@_types/analysis/char_filters'
+import { CharFilterDefinition } from '@_types/analysis/char_filters'
 import { Normalizer } from '@_types/analysis/normalizers'
-import { TokenFilter } from '@_types/analysis/token_filters'
-import { Tokenizer } from '@_types/analysis/tokenizers'
+import { TokenFilterDefinition } from '@_types/analysis/token_filters'
+import { TokenizerDefinition } from '@_types/analysis/tokenizers'
 import {
   ByteSize,
   Field,
@@ -367,10 +367,10 @@ export class IndexSettingsUnassignedNodeLeft {
 
 export class IndexSettingsAnalysis {
   analyzer?: Dictionary<string, Analyzer>
-  char_filter?: Dictionary<string, CharFilter>
-  filter?: Dictionary<string, TokenFilter>
+  char_filter?: Dictionary<string, CharFilterDefinition>
+  filter?: Dictionary<string, TokenFilterDefinition>
   normalizer?: Dictionary<string, Normalizer>
-  tokenizer?: Dictionary<string, Tokenizer>
+  tokenizer?: Dictionary<string, TokenizerDefinition>
 }
 
 export class IndexSettingsTimeSeries {
