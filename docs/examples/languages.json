@@ -6,5 +6,6 @@
   "curl": "curl",
   "cli": "CLI",
   "csharp": "C#",
-  "java": "Java"
+  "java": "Java",
+  "go": "Go"
 }
