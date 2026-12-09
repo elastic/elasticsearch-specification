@@ -4,11 +4,17 @@ description: >
   If any of the synonym rules included is not valid, the API returns an error.
 # type: response
 # response_code: 400
-value:
-  "{\n  \"error\": {\n    \"root_cause\": [\n      {\n        \"type\": \"action_request_validation_exception\"\
-  ,\n        \"reason\": \"Validation Failed: 1: More than one explicit mapping specified\
-  \ in the same synonyms rule: [hello => hi => howdy];\",\n        \"stack_trace\"\
-  : ...\n      }\n    ],\n    \"type\": \"action_request_validation_exception\",\n\
-  \    \"reason\": \"Validation Failed: 1: More than one explicit mapping specified\
-  \ in the same synonyms rule: [hello => hi => howdy];\",\n    \"stack_trace\": ...\n\
-  \  },\n  \"status\": 400\n}"
+value: |-
+  {
+    "error": {
+      "root_cause": [
+        {
+          "type": "action_request_validation_exception",
+          "reason": "Validation Failed: 1: More than one explicit mapping specified in the same synonyms rule: [hello => hi => howdy];"
+        }
+      ],
+      "type": "action_request_validation_exception",
+      "reason": "Validation Failed: 1: More than one explicit mapping specified in the same synonyms rule: [hello => hi => howdy];"
+    },
+    "status": 400
+  }
