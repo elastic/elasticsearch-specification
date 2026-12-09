@@ -5475,7 +5475,7 @@
     "indices.clone": {
       "namespace": "indices",
       "public": true,
-      "requestLocation": "specification/indices/clone/IndicesCloneRequest.ts#L27-L131",
+      "requestLocation": "specification/indices/clone/IndicesCloneRequest.ts#L27-L136",
       "responseLocation": "specification/indices/clone/IndicesCloneResponse.ts#L22-L28",
       "requestExamples": {
         "indicesCloneRequestExample1": [
@@ -5490,7 +5490,7 @@
       },
       "okResponseExamples": 0,
       "notInClient": [],
-      "location": "specification/indices/clone/IndicesCloneRequest.ts#L27-L131",
+      "location": "specification/indices/clone/IndicesCloneRequest.ts#L27-L136",
       "cells": {
         "Python": 1,
         "JavaScript": 1,
@@ -7419,7 +7419,7 @@
     "indices.rollover": {
       "namespace": "indices",
       "public": true,
-      "requestLocation": "specification/indices/rollover/IndicesRolloverRequest.ts#L34-L163",
+      "requestLocation": "specification/indices/rollover/IndicesRolloverRequest.ts#L34-L170",
       "responseLocation": "specification/indices/rollover/IndicesRolloverResponse.ts#L22-L32",
       "requestExamples": {
         "indicesRolloverRequestExample1": [
@@ -7443,7 +7443,7 @@
       },
       "okResponseExamples": 1,
       "notInClient": [],
-      "location": "specification/indices/rollover/IndicesRolloverRequest.ts#L34-L163",
+      "location": "specification/indices/rollover/IndicesRolloverRequest.ts#L34-L170",
       "cells": {
         "Python": 1,
         "JavaScript": 1,
@@ -7527,7 +7527,7 @@
     "indices.shrink": {
       "namespace": "indices",
       "public": true,
-      "requestLocation": "specification/indices/shrink/IndicesShrinkRequest.ts#L27-L119",
+      "requestLocation": "specification/indices/shrink/IndicesShrinkRequest.ts#L27-L124",
       "responseLocation": "specification/indices/shrink/IndicesShrinkResponse.ts#L22-L28",
       "requestExamples": {
         "indicesShrinkRequestExample1": [
@@ -7542,7 +7542,7 @@
       },
       "okResponseExamples": 0,
       "notInClient": [],
-      "location": "specification/indices/shrink/IndicesShrinkRequest.ts#L27-L119",
+      "location": "specification/indices/shrink/IndicesShrinkRequest.ts#L27-L124",
       "cells": {
         "Python": 1,
         "JavaScript": 1,
@@ -7625,7 +7625,7 @@
     "indices.split": {
       "namespace": "indices",
       "public": true,
-      "requestLocation": "specification/indices/split/IndicesSplitRequest.ts#L27-L118",
+      "requestLocation": "specification/indices/split/IndicesSplitRequest.ts#L27-L123",
       "responseLocation": "specification/indices/split/IndicesSplitResponse.ts#L22-L28",
       "requestExamples": {
         "indicesSplitRequestExample1": [
@@ -7640,7 +7640,7 @@
       },
       "okResponseExamples": 0,
       "notInClient": [],
-      "location": "specification/indices/split/IndicesSplitRequest.ts#L27-L118",
+      "location": "specification/indices/split/IndicesSplitRequest.ts#L27-L123",
       "cells": {
         "Python": 1,
         "JavaScript": 1,
