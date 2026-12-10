@@ -17,8 +17,8 @@
  * under the License.
  */
 
-import { Field, Name } from '@_types/common'
-import { double } from '@_types/Numeric'
+import { EmptyObject, Field, Name } from '@_types/common'
+import { double, integer } from '@_types/Numeric'
 import { Dictionary } from '@spec_utils/Dictionary'
 import { UserDefinedValue } from '@spec_utils/UserDefinedValue'
 
@@ -72,9 +72,14 @@ export class DataframeEvaluationMetrics {
 
 export class DataframeEvaluationClassificationMetrics extends DataframeEvaluationMetrics {
   /** Accuracy of predictions (per-class and overall). */
-  accuracy?: Dictionary<string, UserDefinedValue>
+  accuracy?: EmptyObject
   /** Multiclass confusion matrix. */
-  multiclass_confusion_matrix?: Dictionary<string, UserDefinedValue>
+  multiclass_confusion_matrix?: DataframeEvaluationClassificationMetricsMulticlassConfusionMatrix
+}
+
+export class DataframeEvaluationClassificationMetricsMulticlassConfusionMatrix {
+  /** The maximum number of classes in the matrix. Defaults to 10, which results in a 10x10 matrix. */
+  size?: integer
 }
 
 export class DataframeEvaluationOutlierDetectionMetrics extends DataframeEvaluationMetrics {
@@ -94,7 +99,7 @@ export class DataframeEvaluationRegressionMetrics {
    * Average squared difference between the predicted values and the actual (ground truth) value. For more information, read this wiki article.
    * @doc_url https://en.wikipedia.org/wiki/Mean_squared_error
    */
-  mse?: Dictionary<string, UserDefinedValue>
+  mse?: EmptyObject
   /** Average squared difference between the logarithm of the predicted values and the logarithm of the actual (ground truth) value. */
   msle?: DataframeEvaluationRegressionMetricsMsle
   /**
@@ -106,7 +111,7 @@ export class DataframeEvaluationRegressionMetrics {
    * Proportion of the variance in the dependent variable that is predictable from the independent variables.
    * @doc_url https://en.wikipedia.org/wiki/Coefficient_of_determination
    */
-  r_squared?: Dictionary<string, UserDefinedValue>
+  r_squared?: EmptyObject
 }
 
 export class DataframeEvaluationRegressionMetricsMsle {
