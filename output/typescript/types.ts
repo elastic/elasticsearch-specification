@@ -11804,6 +11804,7 @@ export interface DataRecoveryRecovery {
   recovery_point: DataRecoveryPoint
   destination_mode: DataRecoveryStartRecoveryRecoveryMode
   rename_strategy?: DataRecoveryStartRecoveryRenameStrategy
+  requested_sources?: string[]
   sources: DataRecoveryResolvedRecoverySource[]
   metadata: Metadata
   started_at: DateTime
