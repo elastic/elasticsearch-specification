@@ -1,6 +1,6 @@
 # summary:
 description: >
-  A successful response from `POST /_security/profile/u_P_0BMHgaOK3p7k-PFWUCbw9dQ-UFjt01oWJ_Dp2PmPc_0/_data`, which indicates that the request is acknowledged.
+  A successful response from `GET /_security/saml/metadata/saml1`, which contains the SAML metadata as an XML string.
 # type: response
 # response_code:
 value: |-
