@@ -54,6 +54,11 @@ export class Recovery {
   destination_mode: RecoveryMode
   /** The naming strategy supplied when the recovery was started, if recorded. */
   rename_strategy?: RenameStrategy
+  /**
+   * The source expressions that were supplied when the recovery was started, as they were written, including any wildcards and `-` exclusions.
+   * The `sources` field lists what they resolved to. It is omitted for a recovery that was started before the expressions were recorded.
+   */
+  requested_sources?: string[]
   /** The sources that the requested source expressions resolved to, with the destinations that they are recovered to. */
   sources: ResolvedRecoverySource[]
   /** The custom metadata that was provided when the recovery was started. */

@@ -15,6 +15,7 @@ value: |-
         },
         "destination_mode": "rename",
         "rename_strategy": { "prefix": "restored-" },
+        "requested_sources": ["orders"],
         "sources": [
           { "source": "orders", "type": "index", "destination": "restored-orders" }
         ],
