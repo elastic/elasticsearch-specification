@@ -20,11 +20,14 @@
 const fs = require('fs');
 const path = require('path');
 const { parseDocument: yamlParseDocument } = require('yaml');
-const { convertRequests, loadSchema } = require('@elastic/request-converter');
+const { convertRequests, loadSchema, UnsupportedEndpointError } = require('@elastic/request-converter');
 const {parseRequest} = require("@elastic/request-converter/dist/parse");
 const {JavaCaller} = require("java-caller");
 
-const LANGUAGES = ['Python', 'JavaScript', 'Ruby', 'PHP', 'curl', 'CLI', 'C#'];
+// Language slug -> name, shared with the example coverage report. Java is generated separately below.
+const LANGUAGE_NAMES = require('./languages.json');
+const LANGUAGES = Object.values(LANGUAGE_NAMES).filter(lang => lang !== 'Java');
+const SLUGS = Object.fromEntries(Object.entries(LANGUAGE_NAMES).map(([slug, lang]) => [lang, slug]));
 
 // The C# converter runs out of process in a .NET WASM bundle and has known
 // endpoint-coverage gaps; a failed conversion skips that language for the
@@ -44,6 +47,67 @@ const conversionFailures = [];
 const EXAMPLES_JSON = 'docs/examples/languageExamples.json';
 let languageExamples = {};
 
+// Endpoints a client does not ship, by language slug. The coverage report marks them not applicable.
+const UNSUPPORTED_JSON = 'docs/examples/unsupportedEndpoints.json';
+// java-request-converter exits with this status when the Java client has no method for the endpoint.
+const JAVA_UNSUPPORTED_ENDPOINT = 2;
+const unsupportedEndpoints = {};
+// Endpoints a request example was converted for; probeEndpoint() covers the others.
+const converted = new Set();
+
+const markUnsupported = (lang, api) => (unsupportedEndpoints[SLUGS[lang]] ??= new Set()).add(api);
+const markSupported = (lang, api) => unsupportedEndpoints[SLUGS[lang]]?.delete(api);
+
+function runJava(partialRequest) {
+  const java = new JavaCaller({
+    minimumJavaVersion: 21,
+    jar: process.env.JAVA_ES_REQUEST_CONVERTER_JAR,
+  });
+  const javaReqs = [{
+    api: partialRequest.api,
+    params: getCodeGenParamNames(partialRequest.params, partialRequest.request),
+    query: partialRequest.query,
+    body: partialRequest.body ?? {},
+  }];
+  return java.run([JSON.stringify(javaReqs)]);
+}
+
+// An endpoint without a request example is never converted, so a client that doesn't ship it
+// would count as a gap. Convert a minimal request built from its first URL and keep only the
+// verdict: path parameters get their own name as a placeholder value.
+async function probeEndpoint(endpoint) {
+  const url = endpoint.urls[0];
+  let partialRequest;
+  try {
+    partialRequest = await parseRequest(`${url.methods[0]} ${url.path.replace(/\{(\w+)\}/g, '$1')}`);
+  } catch {
+    return;
+  }
+  // A placeholder can match another endpoint's URL.
+  if (partialRequest.api !== endpoint.name) {
+    return;
+  }
+  for (const lang of BEST_EFFORT_LANGUAGES) {
+    try {
+      await convertRequests(partialRequest.source, lang, LANGUAGE_OPTIONS[lang] ?? {});
+      markSupported(lang, endpoint.name);
+    } catch (err) {
+      if (err instanceof UnsupportedEndpointError) {
+        markUnsupported(lang, endpoint.name);
+      }
+    }
+  }
+  if (process.env.JAVA_ES_REQUEST_CONVERTER_JAR) {
+    const { status } = await runJava(partialRequest);
+    if (status === JAVA_UNSUPPORTED_ENDPOINT) {
+      markUnsupported('Java', endpoint.name);
+    }
+    else if (!status) {
+      markSupported('Java', endpoint.name);
+    }
+  }
+}
+
 async function generateLanguages(example) {
   const doc = yamlParseDocument(await fs.promises.readFile(example, 'utf8'));
   const data = doc.toJS();
@@ -60,6 +124,8 @@ async function generateLanguages(example) {
     languageExamples[example] = data.alternatives;
     delete data.alternatives;
   }
+  const partialRequest = await parseRequest(request);
+  converted.add(partialRequest.api);
   let alternatives = [];
   for (const lang of LANGUAGES) {
     try {
@@ -67,9 +133,16 @@ async function generateLanguages(example) {
         language: lang,
         code: (await convertRequests(request, lang, LANGUAGE_OPTIONS[lang] ?? {})).trim(),
       });
+      // The client ships the endpoint now.
+      markSupported(lang, partialRequest.api);
     } catch (err) {
       if (!BEST_EFFORT_LANGUAGES.has(lang)) {
         throw err;
+      }
+      // The .NET converter sends the code when the client doesn't ship the endpoint (elastic/elasticsearch-net#9029).
+      const api = err instanceof UnsupportedEndpointError && err.api;
+      if (api) {
+        markUnsupported(lang, api);
       }
       conversionFailures.push({ example, lang, message: err.message });
     }
@@ -82,34 +155,15 @@ async function generateLanguages(example) {
   // covers every language; when the variable is unset (e.g. local runs without the
   // jar) Java is simply skipped.
   if (process.env.JAVA_ES_REQUEST_CONVERTER_JAR) {
-    const partialRequest = await parseRequest(request);
-    const java = new JavaCaller({
-      minimumJavaVersion: 21,
-      jar: process.env.JAVA_ES_REQUEST_CONVERTER_JAR,
-    });
-
-    let correctParams = getCodeGenParamNames(partialRequest.params, partialRequest.request);
-    let body = partialRequest.body;
-    if (!body) {
-      body = {}
+    const {status, stdout, stderr} = await runJava(partialRequest);
+    if (status === JAVA_UNSUPPORTED_ENDPOINT) {
+      markUnsupported('Java', partialRequest.api);
+      // A Java example cached from before the client dropped the endpoint would count as covered.
+      alternatives = alternatives.filter(pair => pair.language !== "Java");
     }
-
-    let javaReqs = [];
-    const javaParsedRequest = {
-      api: partialRequest.api,
-      params: correctParams,
-      query: partialRequest.query,
-      body: body,
-    };
-    javaReqs.push(javaParsedRequest)
-
-    let args = [];
-    args.push(JSON.stringify(javaReqs));
-
-    const {status, stdout, stderr} = await java.run(args);
-    if (status) {
+    else if (status) {
       console.log(stderr);
-      console.log(JSON.stringify(javaReqs));
+      console.log(partialRequest.source);
     }
     else {
       const alternative_java = [];
@@ -117,6 +171,7 @@ async function generateLanguages(example) {
         language: "Java",
         code: stdout,
       });
+      markSupported('Java', partialRequest.api);
       // replace old java examples
       alternatives = alternatives.filter(pair => pair.language !== "Java");
       alternatives = alternatives.concat(alternative_java);
@@ -160,9 +215,19 @@ function getCodeGenParamNames(
 async function main() {
   let count = 0;
   let errors = 0;
-  await loadSchema('output/schema/schema.json');
+  const SCHEMA_JSON = 'output/schema/schema.json';
+  await loadSchema(SCHEMA_JSON);
   if (fs.existsSync(EXAMPLES_JSON)) {
     languageExamples = JSON.parse(await fs.promises.readFile(EXAMPLES_JSON, 'utf8'));
+  }
+  // Start from the previous exclusions: an endpoint leaves the list only when a conversion succeeds,
+  // so an endpoint without examples, or Java when the jar isn't set, keeps its exclusion.
+  // shortcut: an endpoint removed from the specification stays listed; the report ignores it.
+  if (fs.existsSync(UNSUPPORTED_JSON)) {
+    const previous = JSON.parse(await fs.promises.readFile(UNSUPPORTED_JSON, 'utf8'));
+    for (const [slug, apis] of Object.entries(previous)) {
+      unsupportedEndpoints[slug] = new Set(apis);
+    }
   }
   for await (const example of walkExamples('./specification/')) {
     try {
@@ -174,7 +239,15 @@ async function main() {
     }
     count += 1;
   }
+  const schema = JSON.parse(await fs.promises.readFile(SCHEMA_JSON, 'utf8'));
+  const unconverted = schema.endpoints.filter(endpoint => !converted.has(endpoint.name) && endpoint.urls.length > 0);
+  for (const endpoint of unconverted) {
+    await probeEndpoint(endpoint);
+  }
+  console.log(`${unconverted.length} endpoints without a request example probed.`);
   await fs.promises.writeFile(EXAMPLES_JSON, JSON.stringify(languageExamples, null, 2));
+  const unsupported = Object.fromEntries(Object.entries(unsupportedEndpoints).map(([slug, apis]) => [slug, [...apis].sort()]));
+  await fs.promises.writeFile(UNSUPPORTED_JSON, JSON.stringify(unsupported, null, 2) + '\n');
   console.log(`${count} examples processed, ${errors} errors.`);
   if (conversionFailures.length > 0) {
     console.log(`\n${conversionFailures.length} best-effort conversions skipped:`);
