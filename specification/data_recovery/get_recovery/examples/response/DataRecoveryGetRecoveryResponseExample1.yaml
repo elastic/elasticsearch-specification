@@ -13,6 +13,7 @@ value: |-
     },
     "destination_mode": "rename",
     "rename_strategy": { "prefix": "restored-" },
+    "requested_sources": ["logs-app-*", "orders"],
     "sources": [
       { "source": "logs-app-default", "type": "data_stream", "destination": "restored-logs-app-default" },
       { "source": "orders", "type": "index", "destination": "restored-orders" }
