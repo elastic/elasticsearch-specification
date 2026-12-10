@@ -229,7 +229,9 @@ async function main() {
       unsupportedEndpoints[slug] = new Set(apis);
     }
   }
+  const seen = new Set();
   for await (const example of walkExamples('./specification/')) {
+    seen.add(example);
     try {
       await generateLanguages(example);
     }
@@ -238,6 +240,11 @@ async function main() {
       errors += 1;
     }
     count += 1;
+  }
+  for (const key of Object.keys(languageExamples)) {
+    if (!seen.has(key)) {
+      delete languageExamples[key];
+    }
   }
   const schema = JSON.parse(await fs.promises.readFile(SCHEMA_JSON, 'utf8'));
   const unconverted = schema.endpoints.filter(endpoint => !converted.has(endpoint.name) && endpoint.urls.length > 0);
