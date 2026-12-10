@@ -1,6 +1,6 @@
 # summary:
 description: >
-  Run `POST /_slm/policy/daily-snapshots/_execute` to take an immediate snapshot according to the `daily-snapshots` policy.
+  A successful response from `PUT /_slm/policy/daily-snapshots/_execute`, which returns the generated snapshot name.
 # type: response
 # response_code: ''
 value:
