@@ -1,0 +1,2 @@
+summary: Get cluster actions
+method_request: GET _tasks?actions=cluster:*

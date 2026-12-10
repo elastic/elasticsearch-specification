@@ -1,1 +1,2 @@
+summary: Get more information about tasks
 method_request: GET _tasks?actions=*search&detailed
