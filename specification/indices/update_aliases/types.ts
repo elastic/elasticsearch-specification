@@ -90,10 +90,6 @@ export class AddAction {
    * Data stream aliases don’t support this parameter.
    */
   search_routing?: string
-  /**
-   * If `true`, the alias must exist to perform the action.
-   * @server_default false */
-  must_exist?: boolean
 }
 
 export class RemoveAction {
@@ -118,7 +114,7 @@ export class RemoveAction {
    */
   indices?: Indices
   /**
-   * If `true`, the alias must exist to perform the action.
+   * If `true`, the request fails if the alias doesn't exist on the target, and none of the actions in the request are applied.
    * @server_default false */
   must_exist?: boolean
 }
@@ -134,8 +130,4 @@ export class RemoveIndexAction {
    * Supports wildcards (`*`).
    */
   indices?: Indices
-  /**
-   * If `true`, the alias must exist to perform the action.
-   * @server_default false */
-  must_exist?: boolean
 }
