@@ -14,7 +14,7 @@ value: |-
          },
          "dimensions": 1024,
          "embedding_type": "float",
-         "similarity": "dot_product"
+         "similarity": "cosine"
      },
      "chunking_settings": {
          "strategy": "sentence",

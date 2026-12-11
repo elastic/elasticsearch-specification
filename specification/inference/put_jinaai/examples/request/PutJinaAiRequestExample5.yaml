@@ -1,0 +1,22 @@
+summary: A text embedding task with late chunking
+description:
+  Run `PUT _inference/text_embedding/jinaai-embeddings-late-chunking` to create an inference endpoint for text
+  embedding tasks with late chunking enabled using the JinaAI service.
+method_request: 'PUT _inference/text_embedding/jinaai-embeddings-late-chunking'
+# type: "request"
+value: |-
+  {
+      "service": "jinaai",
+      "service_settings": {
+          "model_id": "jina-embeddings-v3",
+          "api_key": "JinaAi-Api-key"
+      },
+      "task_settings": {
+          "late_chunking": true
+      },
+      "chunking_settings": {
+          "strategy": "sentence",
+          "max_chunk_size": 250,
+          "sentence_overlap": 0
+      }
+  }

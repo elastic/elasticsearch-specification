@@ -14,7 +14,7 @@ value: |-
       },
       "dimensions": 2048,
       "embedding_type": "float",
-      "similarity": "dot_product",
+      "similarity": "cosine",
       "multimodal_model": true
     },
     "chunking_settings": {
