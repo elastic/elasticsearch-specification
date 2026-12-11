@@ -60224,7 +60224,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L60-L70"
+      "specLocation": "_types/aggregations/bucket.ts#L63-L73"
     },
     {
       "kind": "interface",
@@ -60813,7 +60813,7 @@
         "name": "AggregateOrder",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1088-L1090",
+      "specLocation": "_types/aggregations/bucket.ts#L1091-L1093",
       "type": {
         "kind": "union_of",
         "items": [
@@ -62156,7 +62156,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L701-L714"
+      "specLocation": "_types/aggregations/bucket.ts#L704-L717"
     },
     {
       "kind": "interface",
@@ -62382,7 +62382,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L72-L110"
+      "specLocation": "_types/aggregations/bucket.ts#L75-L113"
     },
     {
       "kind": "interface",
@@ -62662,7 +62662,7 @@
         "namespace": "_types.aggregations"
       },
       "properties": [],
-      "specLocation": "_types/aggregations/bucket.ts#L53-L58"
+      "specLocation": "_types/aggregations/bucket.ts#L56-L61"
     },
     {
       "kind": "interface",
@@ -63206,7 +63206,7 @@
         "name": "CalendarInterval",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L262-L279"
+      "specLocation": "_types/aggregations/bucket.ts#L265-L282"
     },
     {
       "kind": "interface",
@@ -63561,7 +63561,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1153-L1219"
+      "specLocation": "_types/aggregations/bucket.ts#L1156-L1222"
     },
     {
       "kind": "type_alias",
@@ -63573,7 +63573,7 @@
         "name": "CategorizeTextAnalyzer",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1221-L1224",
+      "specLocation": "_types/aggregations/bucket.ts#L1224-L1227",
       "type": {
         "kind": "union_of",
         "items": [
@@ -63811,7 +63811,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L792-L801"
+      "specLocation": "_types/aggregations/bucket.ts#L795-L804"
     },
     {
       "kind": "interface",
@@ -63860,7 +63860,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L121-L126"
+      "specLocation": "_types/aggregations/bucket.ts#L124-L129"
     },
     {
       "kind": "interface",
@@ -63905,7 +63905,7 @@
         "name": "CompositeAggregateKey",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L128-L128",
+      "specLocation": "_types/aggregations/bucket.ts#L131-L131",
       "type": {
         "kind": "dictionary_of",
         "key": {
@@ -63992,7 +63992,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L130-L149"
+      "specLocation": "_types/aggregations/bucket.ts#L133-L152"
     },
     {
       "kind": "interface",
@@ -64070,7 +64070,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L170-L179"
+      "specLocation": "_types/aggregations/bucket.ts#L173-L182"
     },
     {
       "kind": "interface",
@@ -64128,7 +64128,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L151-L168"
+      "specLocation": "_types/aggregations/bucket.ts#L154-L171"
     },
     {
       "kind": "interface",
@@ -64231,7 +64231,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L187-L195"
+      "specLocation": "_types/aggregations/bucket.ts#L190-L198"
     },
     {
       "kind": "interface",
@@ -64269,7 +64269,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L197-L200"
+      "specLocation": "_types/aggregations/bucket.ts#L200-L203"
     },
     {
       "kind": "interface",
@@ -64296,7 +64296,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L183-L185"
+      "specLocation": "_types/aggregations/bucket.ts#L186-L188"
     },
     {
       "kind": "interface",
@@ -64311,7 +64311,7 @@
         "namespace": "_types.aggregations"
       },
       "properties": [],
-      "specLocation": "_types/aggregations/bucket.ts#L181-L181"
+      "specLocation": "_types/aggregations/bucket.ts#L184-L184"
     },
     {
       "kind": "interface",
@@ -64402,8 +64402,8 @@
             "value": {
               "kind": "instance_of",
               "type": {
-                "name": "string",
-                "namespace": "_builtins"
+                "name": "CharFilter",
+                "namespace": "_types.analysis"
               }
             }
           }
@@ -64414,8 +64414,8 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "string",
-              "namespace": "_builtins"
+              "name": "Tokenizer",
+              "namespace": "_types.analysis"
             }
           }
         },
@@ -64427,14 +64427,14 @@
             "value": {
               "kind": "instance_of",
               "type": {
-                "name": "string",
-                "namespace": "_builtins"
+                "name": "TokenFilter",
+                "namespace": "_types.analysis"
               }
             }
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1226-L1230"
+      "specLocation": "_types/aggregations/bucket.ts#L1229-L1233"
     },
     {
       "kind": "interface",
@@ -64683,7 +64683,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L202-L260"
+      "specLocation": "_types/aggregations/bucket.ts#L205-L263"
     },
     {
       "kind": "interface",
@@ -64843,7 +64843,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L281-L307"
+      "specLocation": "_types/aggregations/bucket.ts#L284-L310"
     },
     {
       "kind": "interface",
@@ -64889,7 +64889,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L318-L331"
+      "specLocation": "_types/aggregations/bucket.ts#L321-L334"
     },
     {
       "kind": "interface",
@@ -65055,7 +65055,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L333-L357"
+      "specLocation": "_types/aggregations/bucket.ts#L336-L360"
     },
     {
       "kind": "interface",
@@ -65218,7 +65218,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L508-L517"
+      "specLocation": "_types/aggregations/bucket.ts#L511-L520"
     },
     {
       "kind": "interface",
@@ -65560,7 +65560,7 @@
         "name": "FieldDateMath",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L309-L316",
+      "specLocation": "_types/aggregations/bucket.ts#L312-L319",
       "type": {
         "kind": "union_of",
         "items": [
@@ -65702,7 +65702,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L374-L394"
+      "specLocation": "_types/aggregations/bucket.ts#L377-L397"
     },
     {
       "kind": "interface",
@@ -65889,7 +65889,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1277-L1304"
+      "specLocation": "_types/aggregations/bucket.ts#L1280-L1307"
     },
     {
       "kind": "interface",
@@ -65989,7 +65989,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1263-L1275"
+      "specLocation": "_types/aggregations/bucket.ts#L1266-L1278"
     },
     {
       "kind": "enum",
@@ -66251,7 +66251,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L396-L419"
+      "specLocation": "_types/aggregations/bucket.ts#L399-L422"
     },
     {
       "kind": "interface",
@@ -66356,7 +66356,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L421-L449"
+      "specLocation": "_types/aggregations/bucket.ts#L424-L452"
     },
     {
       "kind": "interface",
@@ -66710,7 +66710,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L451-L477"
+      "specLocation": "_types/aggregations/bucket.ts#L454-L480"
     },
     {
       "kind": "interface",
@@ -66818,7 +66818,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L479-L504"
+      "specLocation": "_types/aggregations/bucket.ts#L482-L507"
     },
     {
       "kind": "interface",
@@ -66854,7 +66854,7 @@
         "namespace": "_types.aggregations"
       },
       "properties": [],
-      "specLocation": "_types/aggregations/bucket.ts#L506-L506"
+      "specLocation": "_types/aggregations/bucket.ts#L509-L509"
     },
     {
       "kind": "interface",
@@ -66876,7 +66876,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L803-L808"
+      "specLocation": "_types/aggregations/bucket.ts#L806-L811"
     },
     {
       "kind": "interface",
@@ -67122,7 +67122,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L519-L565"
+      "specLocation": "_types/aggregations/bucket.ts#L522-L568"
     },
     {
       "kind": "interface",
@@ -67792,7 +67792,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1232-L1261"
+      "specLocation": "_types/aggregations/bucket.ts#L1235-L1264"
     },
     {
       "kind": "interface",
@@ -67925,7 +67925,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L567-L576"
+      "specLocation": "_types/aggregations/bucket.ts#L570-L579"
     },
     {
       "kind": "interface",
@@ -67995,7 +67995,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L578-L591"
+      "specLocation": "_types/aggregations/bucket.ts#L581-L594"
     },
     {
       "kind": "interface",
@@ -68738,7 +68738,7 @@
         "name": "MinimumInterval",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L112-L119"
+      "specLocation": "_types/aggregations/bucket.ts#L115-L122"
     },
     {
       "kind": "type_alias",
@@ -68839,7 +68839,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L593-L599"
+      "specLocation": "_types/aggregations/bucket.ts#L596-L602"
     },
     {
       "kind": "enum",
@@ -69210,7 +69210,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L643-L663",
+      "specLocation": "_types/aggregations/bucket.ts#L646-L666",
       "variants": {
         "kind": "container"
       }
@@ -69360,7 +69360,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L601-L641"
+      "specLocation": "_types/aggregations/bucket.ts#L604-L644"
     },
     {
       "kind": "interface",
@@ -69449,7 +69449,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L810-L819"
+      "specLocation": "_types/aggregations/bucket.ts#L813-L822"
     },
     {
       "kind": "interface",
@@ -69498,7 +69498,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L665-L670"
+      "specLocation": "_types/aggregations/bucket.ts#L668-L673"
     },
     {
       "kind": "interface",
@@ -69640,7 +69640,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L827-L841"
+      "specLocation": "_types/aggregations/bucket.ts#L830-L844"
     },
     {
       "kind": "interface",
@@ -69689,7 +69689,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L672-L677"
+      "specLocation": "_types/aggregations/bucket.ts#L675-L680"
     },
     {
       "kind": "interface",
@@ -69698,7 +69698,7 @@
         "namespace": "_types.aggregations"
       },
       "properties": [],
-      "specLocation": "_types/aggregations/bucket.ts#L821-L821"
+      "specLocation": "_types/aggregations/bucket.ts#L824-L824"
     },
     {
       "kind": "interface",
@@ -70072,7 +70072,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L759-L779"
+      "specLocation": "_types/aggregations/bucket.ts#L762-L782"
     },
     {
       "kind": "interface",
@@ -70188,7 +70188,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L679-L699"
+      "specLocation": "_types/aggregations/bucket.ts#L682-L702"
     },
     {
       "kind": "interface",
@@ -70366,7 +70366,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L716-L749"
+      "specLocation": "_types/aggregations/bucket.ts#L719-L752"
     },
     {
       "kind": "interface",
@@ -70515,7 +70515,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L751-L757"
+      "specLocation": "_types/aggregations/bucket.ts#L754-L760"
     },
     {
       "kind": "interface",
@@ -70565,7 +70565,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L781-L790"
+      "specLocation": "_types/aggregations/bucket.ts#L784-L793"
     },
     {
       "kind": "enum",
@@ -70587,7 +70587,7 @@
         "name": "SamplerAggregationExecutionHint",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L359-L372"
+      "specLocation": "_types/aggregations/bucket.ts#L362-L375"
     },
     {
       "kind": "interface",
@@ -70608,7 +70608,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L823-L825"
+      "specLocation": "_types/aggregations/bucket.ts#L826-L828"
     },
     {
       "kind": "interface",
@@ -71134,7 +71134,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L843-L920"
+      "specLocation": "_types/aggregations/bucket.ts#L846-L923"
     },
     {
       "kind": "interface",
@@ -71398,7 +71398,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L922-L997"
+      "specLocation": "_types/aggregations/bucket.ts#L925-L1000"
     },
     {
       "kind": "interface",
@@ -72888,7 +72888,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L999-L1067"
+      "specLocation": "_types/aggregations/bucket.ts#L1002-L1070"
     },
     {
       "kind": "enum",
@@ -72906,7 +72906,7 @@
         "name": "TermsAggregationCollectMode",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1092-L1101"
+      "specLocation": "_types/aggregations/bucket.ts#L1095-L1104"
     },
     {
       "kind": "enum",
@@ -72928,7 +72928,7 @@
         "name": "TermsAggregationExecutionHint",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1103-L1108"
+      "specLocation": "_types/aggregations/bucket.ts#L1106-L1111"
     },
     {
       "kind": "interface",
@@ -72970,7 +72970,7 @@
         "name": "TermsExclude",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1113-L1114",
+      "specLocation": "_types/aggregations/bucket.ts#L1116-L1117",
       "type": {
         "kind": "union_of",
         "items": [
@@ -73005,7 +73005,7 @@
         "name": "TermsInclude",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1110-L1111",
+      "specLocation": "_types/aggregations/bucket.ts#L1113-L1114",
       "type": {
         "kind": "union_of",
         "items": [
@@ -73068,7 +73068,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1116-L1125"
+      "specLocation": "_types/aggregations/bucket.ts#L1119-L1128"
     },
     {
       "kind": "interface",
@@ -73181,7 +73181,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1069-L1082"
+      "specLocation": "_types/aggregations/bucket.ts#L1072-L1085"
     },
     {
       "kind": "interface",
@@ -73967,7 +73967,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1127-L1151"
+      "specLocation": "_types/aggregations/bucket.ts#L1130-L1154"
     },
     {
       "kind": "interface",
@@ -150596,7 +150596,7 @@
             "value": {
               "kind": "instance_of",
               "type": {
-                "name": "CharFilter",
+                "name": "CharFilterDefinition",
                 "namespace": "_types.analysis"
               }
             }
@@ -150618,7 +150618,7 @@
             "value": {
               "kind": "instance_of",
               "type": {
-                "name": "TokenFilter",
+                "name": "TokenFilterDefinition",
                 "namespace": "_types.analysis"
               }
             }
@@ -150662,7 +150662,7 @@
             "value": {
               "kind": "instance_of",
               "type": {
-                "name": "Tokenizer",
+                "name": "TokenizerDefinition",
                 "namespace": "_types.analysis"
               }
             }
