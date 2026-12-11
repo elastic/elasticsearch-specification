@@ -461,6 +461,7 @@ inner-hits,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retriev
 ip-location-delete-database,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ingest-delete-ip-location-database,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-ip-location-database-api.html,About deleting ip geolocation
 ip-location-get-database,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ingest-get-ip-location-database,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-ip-location-database-api.html,About ip geolocation database
 ip-location-put-database,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ingest-put-ip-location-database,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/put-ip-location-database-api.html,Creating or updating ip
+jina-late-chunking,https://www.elastic.co/docs/explore-analyze/machine-learning/nlp/ml-nlp-jina#jina-late-chunking,[use-doc-url],,Learn more about late chunking
 jinaAi-embeddings,https://jina.ai/embeddings/,[use-doc-url],,Learn more about embedding API
 jinaAi-rate-limit,https://jina.ai/contact-sales/#rate-limit,[use-doc-url],,Learn more about contact sales
 join-processor,https://www.elastic.co/docs/reference/enrich-processor/join-processor,[use-doc-url],,More about join processor
