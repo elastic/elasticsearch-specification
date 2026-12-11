@@ -19,13 +19,13 @@
 
 import { RequestBase } from '@_types/Base'
 import { integer } from '@_types/Numeric'
-import { DateTime, Duration } from '@_types/Time'
+import { Duration } from '@_types/Time'
 import { MediaType } from '@_types/common'
 
 /**
  * Get recovery sources.
  *
- * Get the logical sources captured at an exact recovery point in the platform-managed data recovery repository.
+ * Get the logical sources captured in a backup in the platform-managed data recovery repository.
  * This API is intended for internal operator use. Repository, snapshot, and policy identifiers are not exposed.
  * @rest_spec_name data_recovery.get_recovery_sources
  * @availability serverless visibility=private
@@ -34,18 +34,18 @@ import { MediaType } from '@_types/common'
 export interface Request extends RequestBase {
   urls: [
     {
-      path: '/_data_recovery/sources'
+      path: '/_data_recovery/backups/{backup_id}/sources'
       methods: ['GET']
     }
   ]
   response_media_type: MediaType.Json
+  path_parts: {
+    /** The identifier of the backup, as returned when listing backups. */
+    backup_id: string
+  }
   query_parameters: {
     /**
-     * A comma-separated list of source expressions to match. Wildcards and exclusions prefixed with `-` are supported.
-     */
-    expression: string | string[]
-    /**
-     * If `true`, include logical sources that were not completely captured in the recovery point.
+     * If `true`, include logical sources that were not completely captured in the backup.
      * @server_default false
      */
     include_incomplete_sources?: boolean
@@ -56,12 +56,14 @@ export interface Request extends RequestBase {
      * @server_default 30s
      */
     master_timeout?: Duration
-    /** The exact end time of the recovery point. */
-    recovery_point_end_time: DateTime
     /**
      * The maximum number of matching sources to return. The value must be between 1 and 1000.
      * @server_default 100
      */
     size?: integer
+    /**
+     * A comma-separated list of source patterns to match. Wildcards and exclusions prefixed with `-` are supported.
+     */
+    source_patterns: string | string[]
   }
 }

@@ -17,11 +17,11 @@
  * under the License.
  */
 
-import { DateTime } from '@_types/Time'
+import { Backup } from '../_types/Backup'
 
-export class Point {
-  /** The time when creation of the recovery point started. */
-  start_time: DateTime
-  /** The time when creation of the recovery point completed. */
-  end_time: DateTime
+export class Response {
+  body: {
+    /** Backups in descending order by end time. */
+    backups: Backup[]
+  }
 }

@@ -17,15 +17,15 @@
  * under the License.
  */
 
-import { Point } from '../_types/Point'
+import { Backup } from '../_types/Backup'
 import { RecoverySource } from './types'
 
 export class Response {
   body: {
     /** Whether more matching sources are available than were returned. */
     has_more: boolean
-    /** The selected recovery point. */
-    recovery_point: Point
+    /** The selected backup. */
+    backup: Backup
     /** Matching logical recovery sources ordered by name. */
     sources: RecoverySource[]
   }
