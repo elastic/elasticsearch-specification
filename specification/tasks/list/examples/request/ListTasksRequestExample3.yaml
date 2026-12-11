@@ -1,0 +1,2 @@
+summary: Get details about a delete by query
+method_request: GET _tasks?detailed=true&actions=*/delete/byquery
