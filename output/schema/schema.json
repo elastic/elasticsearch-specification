@@ -50375,55 +50375,19 @@
           }
         },
         {
+          "description": "The fields to retrieve highlights for.\nYou can use wildcards to specify fields.\nElasticsearch highlights the fields in the order that they are sent, but JSON objects are unordered.\nTo be explicit about the order in which the fields are highlighted, specify the fields as an array of objects with one field each.",
           "name": "fields",
           "required": true,
           "type": {
-            "kind": "union_of",
-            "items": [
-              {
-                "kind": "dictionary_of",
-                "key": {
-                  "kind": "instance_of",
-                  "type": {
-                    "name": "Field",
-                    "namespace": "_types"
-                  }
-                },
-                "singleKey": true,
-                "value": {
-                  "kind": "instance_of",
-                  "type": {
-                    "name": "HighlightField",
-                    "namespace": "_global.search._types"
-                  }
-                }
-              },
-              {
-                "kind": "array_of",
-                "value": {
-                  "kind": "dictionary_of",
-                  "key": {
-                    "kind": "instance_of",
-                    "type": {
-                      "name": "Field",
-                      "namespace": "_types"
-                    }
-                  },
-                  "singleKey": true,
-                  "value": {
-                    "kind": "instance_of",
-                    "type": {
-                      "name": "HighlightField",
-                      "namespace": "_global.search._types"
-                    }
-                  }
-                }
-              }
-            ]
+            "kind": "instance_of",
+            "type": {
+              "name": "HighlightFields",
+              "namespace": "_global.search._types"
+            }
           }
         }
       ],
-      "specLocation": "_global/search/_types/highlighting.ts#L152-L157"
+      "specLocation": "_global/search/_types/highlighting.ts#L152-L161"
     },
     {
       "kind": "interface",
@@ -50745,7 +50709,63 @@
           }
         }
       ],
-      "specLocation": "_global/search/_types/highlighting.ts#L195-L198"
+      "specLocation": "_global/search/_types/highlighting.ts#L199-L202"
+    },
+    {
+      "kind": "type_alias",
+      "codegenNames": [
+        "dict",
+        "array"
+      ],
+      "name": {
+        "name": "HighlightFields",
+        "namespace": "_global.search._types"
+      },
+      "specLocation": "_global/search/_types/highlighting.ts#L204-L207",
+      "type": {
+        "kind": "union_of",
+        "items": [
+          {
+            "kind": "dictionary_of",
+            "key": {
+              "kind": "instance_of",
+              "type": {
+                "name": "Field",
+                "namespace": "_types"
+              }
+            },
+            "singleKey": false,
+            "value": {
+              "kind": "instance_of",
+              "type": {
+                "name": "HighlightField",
+                "namespace": "_global.search._types"
+              }
+            }
+          },
+          {
+            "kind": "array_of",
+            "value": {
+              "kind": "dictionary_of",
+              "key": {
+                "kind": "instance_of",
+                "type": {
+                  "name": "Field",
+                  "namespace": "_types"
+                }
+              },
+              "singleKey": true,
+              "value": {
+                "kind": "instance_of",
+                "type": {
+                  "name": "HighlightField",
+                  "namespace": "_global.search._types"
+                }
+              }
+            }
+          }
+        ]
+      }
     },
     {
       "kind": "enum",
@@ -50761,7 +50781,7 @@
         "name": "HighlighterEncoder",
         "namespace": "_global.search._types"
       },
-      "specLocation": "_global/search/_types/highlighting.ts#L159-L162"
+      "specLocation": "_global/search/_types/highlighting.ts#L163-L166"
     },
     {
       "kind": "enum",
@@ -50777,7 +50797,7 @@
         "name": "HighlighterFragmenter",
         "namespace": "_global.search._types"
       },
-      "specLocation": "_global/search/_types/highlighting.ts#L164-L167"
+      "specLocation": "_global/search/_types/highlighting.ts#L168-L171"
     },
     {
       "kind": "enum",
@@ -50793,7 +50813,7 @@
         "name": "HighlighterOrder",
         "namespace": "_global.search._types"
       },
-      "specLocation": "_global/search/_types/highlighting.ts#L169-L172"
+      "specLocation": "_global/search/_types/highlighting.ts#L173-L176"
     },
     {
       "kind": "enum",
@@ -50806,7 +50826,7 @@
         "name": "HighlighterTagsSchema",
         "namespace": "_global.search._types"
       },
-      "specLocation": "_global/search/_types/highlighting.ts#L174-L176"
+      "specLocation": "_global/search/_types/highlighting.ts#L178-L180"
     },
     {
       "kind": "enum",
@@ -50830,7 +50850,7 @@
         "name": "HighlighterType",
         "namespace": "_global.search._types"
       },
-      "specLocation": "_global/search/_types/highlighting.ts#L178-L193"
+      "specLocation": "_global/search/_types/highlighting.ts#L182-L197"
     },
     {
       "kind": "interface",
@@ -71471,7 +71491,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L60-L70"
+      "specLocation": "_types/aggregations/bucket.ts#L63-L73"
     },
     {
       "kind": "interface",
@@ -72067,7 +72087,7 @@
         "name": "AggregateOrder",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1091-L1093",
+      "specLocation": "_types/aggregations/bucket.ts#L1094-L1096",
       "type": {
         "kind": "union_of",
         "items": [
@@ -73430,7 +73450,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L704-L717"
+      "specLocation": "_types/aggregations/bucket.ts#L707-L720"
     },
     {
       "kind": "interface",
@@ -73668,7 +73688,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L72-L110"
+      "specLocation": "_types/aggregations/bucket.ts#L75-L113"
     },
     {
       "kind": "interface",
@@ -73948,7 +73968,7 @@
         "namespace": "_types.aggregations"
       },
       "properties": [],
-      "specLocation": "_types/aggregations/bucket.ts#L53-L58"
+      "specLocation": "_types/aggregations/bucket.ts#L56-L61"
     },
     {
       "kind": "interface",
@@ -74492,7 +74512,7 @@
         "name": "CalendarInterval",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L265-L282"
+      "specLocation": "_types/aggregations/bucket.ts#L268-L285"
     },
     {
       "kind": "interface",
@@ -74847,7 +74867,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1156-L1222"
+      "specLocation": "_types/aggregations/bucket.ts#L1159-L1225"
     },
     {
       "kind": "type_alias",
@@ -74859,7 +74879,7 @@
         "name": "CategorizeTextAnalyzer",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1224-L1227",
+      "specLocation": "_types/aggregations/bucket.ts#L1227-L1230",
       "type": {
         "kind": "union_of",
         "items": [
@@ -75097,7 +75117,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L795-L804"
+      "specLocation": "_types/aggregations/bucket.ts#L798-L807"
     },
     {
       "kind": "interface",
@@ -75146,7 +75166,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L121-L126"
+      "specLocation": "_types/aggregations/bucket.ts#L124-L129"
     },
     {
       "kind": "interface",
@@ -75191,7 +75211,7 @@
         "name": "CompositeAggregateKey",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L128-L128",
+      "specLocation": "_types/aggregations/bucket.ts#L131-L131",
       "type": {
         "kind": "dictionary_of",
         "key": {
@@ -75278,7 +75298,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L130-L149"
+      "specLocation": "_types/aggregations/bucket.ts#L133-L152"
     },
     {
       "kind": "interface",
@@ -75356,7 +75376,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L173-L182"
+      "specLocation": "_types/aggregations/bucket.ts#L176-L185"
     },
     {
       "kind": "interface",
@@ -75414,7 +75434,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L151-L171",
+      "specLocation": "_types/aggregations/bucket.ts#L154-L174",
       "variants": {
         "kind": "container"
       }
@@ -75520,7 +75540,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L190-L198"
+      "specLocation": "_types/aggregations/bucket.ts#L193-L201"
     },
     {
       "kind": "interface",
@@ -75558,7 +75578,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L200-L203"
+      "specLocation": "_types/aggregations/bucket.ts#L203-L206"
     },
     {
       "kind": "interface",
@@ -75585,7 +75605,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L186-L188"
+      "specLocation": "_types/aggregations/bucket.ts#L189-L191"
     },
     {
       "kind": "interface",
@@ -75600,7 +75620,7 @@
         "namespace": "_types.aggregations"
       },
       "properties": [],
-      "specLocation": "_types/aggregations/bucket.ts#L184-L184"
+      "specLocation": "_types/aggregations/bucket.ts#L187-L187"
     },
     {
       "kind": "interface",
@@ -75691,8 +75711,8 @@
             "value": {
               "kind": "instance_of",
               "type": {
-                "name": "string",
-                "namespace": "_builtins"
+                "name": "CharFilter",
+                "namespace": "_types.analysis"
               }
             }
           }
@@ -75703,8 +75723,8 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "string",
-              "namespace": "_builtins"
+              "name": "Tokenizer",
+              "namespace": "_types.analysis"
             }
           }
         },
@@ -75716,14 +75736,14 @@
             "value": {
               "kind": "instance_of",
               "type": {
-                "name": "string",
-                "namespace": "_builtins"
+                "name": "TokenFilter",
+                "namespace": "_types.analysis"
               }
             }
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1229-L1233"
+      "specLocation": "_types/aggregations/bucket.ts#L1232-L1236"
     },
     {
       "kind": "interface",
@@ -75972,7 +75992,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L205-L263"
+      "specLocation": "_types/aggregations/bucket.ts#L208-L266"
     },
     {
       "kind": "interface",
@@ -76132,7 +76152,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L284-L310"
+      "specLocation": "_types/aggregations/bucket.ts#L287-L313"
     },
     {
       "kind": "interface",
@@ -76178,7 +76198,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L321-L334"
+      "specLocation": "_types/aggregations/bucket.ts#L324-L337"
     },
     {
       "kind": "interface",
@@ -76344,7 +76364,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L336-L360"
+      "specLocation": "_types/aggregations/bucket.ts#L339-L363"
     },
     {
       "kind": "interface",
@@ -76507,7 +76527,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L511-L520"
+      "specLocation": "_types/aggregations/bucket.ts#L514-L523"
     },
     {
       "kind": "interface",
@@ -76849,7 +76869,7 @@
         "name": "FieldDateMath",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L312-L319",
+      "specLocation": "_types/aggregations/bucket.ts#L315-L322",
       "type": {
         "kind": "union_of",
         "items": [
@@ -76991,7 +77011,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L377-L397"
+      "specLocation": "_types/aggregations/bucket.ts#L380-L400"
     },
     {
       "kind": "interface",
@@ -77178,7 +77198,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1280-L1307"
+      "specLocation": "_types/aggregations/bucket.ts#L1283-L1310"
     },
     {
       "kind": "interface",
@@ -77278,7 +77298,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1266-L1278"
+      "specLocation": "_types/aggregations/bucket.ts#L1269-L1281"
     },
     {
       "kind": "enum",
@@ -77540,7 +77560,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L399-L422"
+      "specLocation": "_types/aggregations/bucket.ts#L402-L425"
     },
     {
       "kind": "interface",
@@ -77645,7 +77665,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L424-L452"
+      "specLocation": "_types/aggregations/bucket.ts#L427-L455"
     },
     {
       "kind": "interface",
@@ -77999,7 +78019,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L454-L480"
+      "specLocation": "_types/aggregations/bucket.ts#L457-L483"
     },
     {
       "kind": "interface",
@@ -78107,7 +78127,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L482-L507"
+      "specLocation": "_types/aggregations/bucket.ts#L485-L510"
     },
     {
       "kind": "interface",
@@ -78143,7 +78163,7 @@
         "namespace": "_types.aggregations"
       },
       "properties": [],
-      "specLocation": "_types/aggregations/bucket.ts#L509-L509"
+      "specLocation": "_types/aggregations/bucket.ts#L512-L512"
     },
     {
       "kind": "interface",
@@ -78165,7 +78185,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L806-L811"
+      "specLocation": "_types/aggregations/bucket.ts#L809-L814"
     },
     {
       "kind": "interface",
@@ -78411,7 +78431,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L522-L568"
+      "specLocation": "_types/aggregations/bucket.ts#L525-L571"
     },
     {
       "kind": "interface",
@@ -79081,7 +79101,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1235-L1264"
+      "specLocation": "_types/aggregations/bucket.ts#L1238-L1267"
     },
     {
       "kind": "interface",
@@ -79214,7 +79234,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L570-L579"
+      "specLocation": "_types/aggregations/bucket.ts#L573-L582"
     },
     {
       "kind": "interface",
@@ -79284,7 +79304,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L581-L594"
+      "specLocation": "_types/aggregations/bucket.ts#L584-L597"
     },
     {
       "kind": "interface",
@@ -80027,7 +80047,7 @@
         "name": "MinimumInterval",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L112-L119"
+      "specLocation": "_types/aggregations/bucket.ts#L115-L122"
     },
     {
       "kind": "type_alias",
@@ -80128,7 +80148,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L596-L602"
+      "specLocation": "_types/aggregations/bucket.ts#L599-L605"
     },
     {
       "kind": "enum",
@@ -80499,7 +80519,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L646-L666",
+      "specLocation": "_types/aggregations/bucket.ts#L649-L669",
       "variants": {
         "kind": "container"
       }
@@ -80649,7 +80669,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L604-L644"
+      "specLocation": "_types/aggregations/bucket.ts#L607-L647"
     },
     {
       "kind": "interface",
@@ -80738,7 +80758,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L813-L822"
+      "specLocation": "_types/aggregations/bucket.ts#L816-L825"
     },
     {
       "kind": "interface",
@@ -80787,7 +80807,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L668-L673"
+      "specLocation": "_types/aggregations/bucket.ts#L671-L676"
     },
     {
       "kind": "interface",
@@ -80929,7 +80949,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L830-L844"
+      "specLocation": "_types/aggregations/bucket.ts#L833-L847"
     },
     {
       "kind": "interface",
@@ -80978,7 +80998,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L675-L680"
+      "specLocation": "_types/aggregations/bucket.ts#L678-L683"
     },
     {
       "kind": "interface",
@@ -80987,7 +81007,7 @@
         "namespace": "_types.aggregations"
       },
       "properties": [],
-      "specLocation": "_types/aggregations/bucket.ts#L824-L824"
+      "specLocation": "_types/aggregations/bucket.ts#L827-L827"
     },
     {
       "kind": "interface",
@@ -81361,7 +81381,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L762-L782"
+      "specLocation": "_types/aggregations/bucket.ts#L765-L785"
     },
     {
       "kind": "interface",
@@ -81477,7 +81497,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L682-L702"
+      "specLocation": "_types/aggregations/bucket.ts#L685-L705"
     },
     {
       "kind": "interface",
@@ -81655,7 +81675,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L719-L752"
+      "specLocation": "_types/aggregations/bucket.ts#L722-L755"
     },
     {
       "kind": "interface",
@@ -81804,7 +81824,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L754-L760"
+      "specLocation": "_types/aggregations/bucket.ts#L757-L763"
     },
     {
       "kind": "interface",
@@ -81932,7 +81952,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L784-L793"
+      "specLocation": "_types/aggregations/bucket.ts#L787-L796"
     },
     {
       "kind": "enum",
@@ -81954,7 +81974,7 @@
         "name": "SamplerAggregationExecutionHint",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L362-L375"
+      "specLocation": "_types/aggregations/bucket.ts#L365-L378"
     },
     {
       "kind": "interface",
@@ -81975,7 +81995,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L826-L828"
+      "specLocation": "_types/aggregations/bucket.ts#L829-L831"
     },
     {
       "kind": "interface",
@@ -82501,7 +82521,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L846-L923"
+      "specLocation": "_types/aggregations/bucket.ts#L849-L926"
     },
     {
       "kind": "interface",
@@ -82765,7 +82785,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L925-L1000"
+      "specLocation": "_types/aggregations/bucket.ts#L928-L1003"
     },
     {
       "kind": "interface",
@@ -84255,7 +84275,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1002-L1070"
+      "specLocation": "_types/aggregations/bucket.ts#L1005-L1073"
     },
     {
       "kind": "enum",
@@ -84273,7 +84293,7 @@
         "name": "TermsAggregationCollectMode",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1095-L1104"
+      "specLocation": "_types/aggregations/bucket.ts#L1098-L1107"
     },
     {
       "kind": "enum",
@@ -84295,7 +84315,7 @@
         "name": "TermsAggregationExecutionHint",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1106-L1111"
+      "specLocation": "_types/aggregations/bucket.ts#L1109-L1114"
     },
     {
       "kind": "interface",
@@ -84337,7 +84357,7 @@
         "name": "TermsExclude",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1116-L1117",
+      "specLocation": "_types/aggregations/bucket.ts#L1119-L1120",
       "type": {
         "kind": "union_of",
         "items": [
@@ -84372,7 +84392,7 @@
         "name": "TermsInclude",
         "namespace": "_types.aggregations"
       },
-      "specLocation": "_types/aggregations/bucket.ts#L1113-L1114",
+      "specLocation": "_types/aggregations/bucket.ts#L1116-L1117",
       "type": {
         "kind": "union_of",
         "items": [
@@ -84435,7 +84455,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1119-L1128"
+      "specLocation": "_types/aggregations/bucket.ts#L1122-L1131"
     },
     {
       "kind": "interface",
@@ -84548,7 +84568,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1072-L1085"
+      "specLocation": "_types/aggregations/bucket.ts#L1075-L1088"
     },
     {
       "kind": "interface",
@@ -85334,7 +85354,7 @@
           }
         }
       ],
-      "specLocation": "_types/aggregations/bucket.ts#L1130-L1154"
+      "specLocation": "_types/aggregations/bucket.ts#L1133-L1157"
     },
     {
       "kind": "interface",
@@ -172046,7 +172066,7 @@
             "value": {
               "kind": "instance_of",
               "type": {
-                "name": "CharFilter",
+                "name": "CharFilterDefinition",
                 "namespace": "_types.analysis"
               }
             }
@@ -172068,7 +172088,7 @@
             "value": {
               "kind": "instance_of",
               "type": {
-                "name": "TokenFilter",
+                "name": "TokenFilterDefinition",
                 "namespace": "_types.analysis"
               }
             }
@@ -172112,7 +172132,7 @@
             "value": {
               "kind": "instance_of",
               "type": {
-                "name": "Tokenizer",
+                "name": "TokenizerDefinition",
                 "namespace": "_types.analysis"
               }
             }
@@ -182422,9 +182442,9 @@
       },
       "examples": {
         "IndicesGetDataStreamMappingsResponseExample1": {
-          "description": "This is a response to `GET /_data_stream/my-data-stream/_settings` where my-data-stream that has two settings set. The `effective_settings` field shows additional settings that are pulled from its template.\n",
+          "description": "This is a response to `GET /_data_stream/my-data-stream/_mappings` where my-data-stream has two field mappings set. The `effective_mappings` field shows an additional field mapping that is pulled from its template.\n",
           "response_code": 200,
-          "summary": "Get data stream settings on a data stream",
+          "summary": "Get data stream mappings on a data stream",
           "type": "response",
           "value": "{\n  \"data_streams\": [\n    {\n      \"name\": \"my-data-stream\",\n      \"mappings\": {\n        \"properties\": {\n          \"field1\": {\n            \"type\": \"ip\"\n          },\n          \"field3\": {\n            \"type\": \"text\"\n          }\n        }\n      },\n      \"effective_mappings\": {\n        \"properties\": {\n          \"field1\": {\n            \"type\": \"ip\"\n          },\n          \"field2\": {\n            \"type\": \"text\"\n          },\n          \"field3\": {\n            \"type\": \"text\"\n          }\n        }\n      }\n    }\n  ]\n}"
         }
@@ -185546,16 +185566,16 @@
       },
       "examples": {
         "IndicesPutDataStreamMappingsResponseExample1": {
-          "description": "This shows a response to `PUT /_data_stream/my-data-stream/_settings` when two settings are successfully updated on the data stream. In this case, `index.number_of_shards` is only applied to the data stream -- it will be applied to the write index on rollover. The setting `index.lifecycle.name` is applied to the data stream and all backing indices.\n",
+          "description": "This shows a response to `PUT /_data_stream/my-data-stream/_mappings` when the mappings of two fields are successfully updated on the data stream. The mapping change is only applied to new write indices that are created during rollover. No indices are changed.\n",
           "response_code": 200,
-          "summary": "Change data stream settings on a data stream",
+          "summary": "Change data stream mappings on a data stream",
           "type": "response",
           "value": "{\n  \"data_streams\": [\n    {\n      \"name\": \"my-data-stream\",\n      \"applied_to_data_stream\": true,\n      \"mappings\": {\n        \"properties\": {\n          \"field1\": {\n            \"type\": \"ip\"\n          },\n          \"field3\": {\n            \"type\": \"text\"\n          }\n        }\n      },\n      \"effective_mappings\": {\n        \"properties\": {\n          \"field1\": {\n            \"type\": \"ip\"\n          },\n          \"field3\": {\n            \"type\": \"text\"\n          }\n        }\n      }\n    }\n  ]\n}"
         },
         "IndicesPutDataStreamMappingsResponseExample2": {
-          "description": "This shows a response to `PUT /_data_stream/my-data-stream/_settings` when a user attempts to set a setting that is not allowed on a data stream. As a result, no change was applied to the data stream.\n",
+          "description": "This shows a response to `PUT /_data_stream/my-data-stream/_mappings` when a user attempts to set a mapping with a field type that does not exist. As a result, no change was applied to the data stream.\n",
           "response_code": 200,
-          "summary": "Attempt to change a data stream setting that is not allowed",
+          "summary": "Attempt to change a data stream mapping that is not valid",
           "type": "response",
           "value": "{\n  \"data_streams\": [\n    {\n      \"name\": \"my-data-stream\",\n      \"applied_to_data_stream\": false,\n      \"error\": \"Failed to parse mapping: The mapper type [txt] declared on field [field1] does not exist. It might have been created within a future version or requires a plugin to be installed. Check the documentation.\",\n      \"mappings\": {\n        \"_doc\": {}\n      },\n      \"effective_mappings\": {\n        \"_doc\": {}\n      }\n    }\n  ]\n}"
         }
@@ -190444,8 +190464,8 @@
       },
       "examples": {
         "indicesRolloverResponseExample1": {
-          "description": "An abbreviated response from `GET /_segments`.\n",
-          "value": "{\n  \"_shards\": {},\n  \"indices\": {\n    \"test\": {\n      \"shards\": {\n        \"0\": [\n          {\n            \"routing\": {\n              \"state\": \"STARTED\",\n              \"primary\": true,\n              \"node\": \"zDC_RorJQCao9xf9pg3Fvw\"\n            },\n            \"num_committed_segments\": 0,\n            \"num_search_segments\": 1,\n            \"segments\": {\n              \"_0\": {\n                \"generation\": 0,\n                \"num_docs\": 1,\n                \"deleted_docs\": 0,\n                \"size_in_bytes\": 3800,\n                \"committed\": false,\n                \"search\": true,\n                \"version\": \"7.0.0\",\n                \"compound\": true,\n                \"attributes\": {}\n              }\n            }\n          }\n        ]\n      }\n    }\n  }\n}"
+          "description": "A successful response from `POST my-data-stream/_rollover` with rollover conditions in the request body. The data stream rolls over because the current write index meets one of the conditions: it contains 1,000 or more documents.\n",
+          "value": "{\n  \"acknowledged\": true,\n  \"shards_acknowledged\": true,\n  \"old_index\": \".ds-my-data-stream-2099.05.06-000001\",\n  \"new_index\": \".ds-my-data-stream-2099.05.07-000002\",\n  \"rolled_over\": true,\n  \"dry_run\": false,\n  \"lazy\": false,\n  \"conditions\": {\n    \"[max_age: 7d]\": false,\n    \"[max_docs: 1000]\": true,\n    \"[max_primary_shard_size: 50gb]\": false,\n    \"[max_primary_shard_docs: 2000]\": false\n  }\n}"
         }
       },
       "name": {
@@ -256013,9 +256033,9 @@
               "language": "Java"
             }
           ],
-          "description": "An example body for a `POST` request.",
-          "method_request": "POST",
-          "value": "_ml/anomaly_detectors/it_ops_new_logs/model_snapshots/1491852978/_update\n{\n  \"description\": \"Snapshot 1\",\n  \"retain\": true\n}"
+          "description": "An example body for a `POST _ml/anomaly_detectors/it_ops_new_logs/model_snapshots/1491852978/_update` request.",
+          "method_request": "POST _ml/anomaly_detectors/it_ops_new_logs/model_snapshots/1491852978/_update",
+          "value": "{\n  \"description\": \"Snapshot 1\",\n  \"retain\": true\n}"
         }
       },
       "inherits": {
@@ -271495,9 +271515,9 @@
               "language": "Java"
             }
           ],
-          "description": "Run `POST _query_rules/my-ruleset/_test` to test a ruleset. Provide the match criteria that you want to test against.\n",
-          "method_request": "POST _query_rules/my-ruleset/_test",
-          "value": "{\n  \"match_criteria\": {\n    \"query_string\": \"puggles\"\n  }\n}"
+          "description": "Run `PUT _query_rules/my-ruleset/_rule/my-rule1` to create a new query rule with the ID `my-rule1` in a query ruleset called `my-ruleset`. `my-rule1` will select documents to promote with IDs `id1` and `id2` when `user_query` contains `pugs` or `puggles` and `user_country` exactly matches `us`.\n",
+          "method_request": "PUT _query_rules/my-ruleset/_rule/my-rule1",
+          "value": "{\n    \"type\": \"pinned\",\n    \"criteria\": [\n        {\n            \"type\": \"contains\",\n            \"metadata\": \"user_query\",\n            \"values\": [ \"pugs\", \"puggles\" ]\n        },\n        {\n            \"type\": \"exact\",\n            \"metadata\": \"user_country\",\n            \"values\": [ \"us\" ]\n        }\n    ],\n    \"actions\": {\n        \"ids\": [\n            \"id1\",\n            \"id2\"\n        ]\n    }\n}"
         }
       },
       "inherits": {
@@ -271800,9 +271820,9 @@
               "language": "Java"
             }
           ],
-          "description": "Run `PUT _query_rules/my-ruleset` to create a new query ruleset. Two rules are associated with `my-ruleset`. `my-rule1` will pin documents with IDs `id1` and `id2` when `user_query` contains `pugs` or `puggles` and `user_country` exactly matches `us`. `my-rule2` will exclude documents from different specified indices with IDs `id3` and `id4` when the `query_string` fuzzily matches `rescue dogs`.\n",
-          "method_request": "PUT _query_rules/my-ruleset",
-          "value": "{\n    \"rules\": [\n        {\n            \"rule_id\": \"my-rule1\",\n            \"type\": \"pinned\",\n            \"criteria\": [\n                {\n                    \"type\": \"contains\",\n                    \"metadata\": \"user_query\",\n                    \"values\": [ \"pugs\", \"puggles\" ]\n                },\n                {\n                    \"type\": \"exact\",\n                    \"metadata\": \"user_country\",\n                    \"values\": [ \"us\" ]\n                }\n            ],\n            \"actions\": {\n                \"ids\": [\n                    \"id1\",\n                    \"id2\"\n                ]\n            }\n        },\n        {\n            \"rule_id\": \"my-rule2\",\n            \"type\": \"pinned\",\n            \"criteria\": [\n                {\n                    \"type\": \"fuzzy\",\n                    \"metadata\": \"user_query\",\n                    \"values\": [ \"rescue dogs\" ]\n                }\n            ],\n            \"actions\": {\n                \"docs\": [\n                    {\n                        \"_index\": \"index1\",\n                        \"_id\": \"id3\"\n                    },\n                    {\n                        \"_index\": \"index2\",\n                        \"_id\": \"id4\"\n                    }\n                ]\n            }\n        }\n    ]\n}"
+          "description": "Run `POST _query_rules/my-ruleset/_test` to test a ruleset. Provide the match criteria that you want to test against.\n",
+          "method_request": "POST _query_rules/my-ruleset/_test",
+          "value": "{\n  \"match_criteria\": {\n    \"query_string\": \"puggles\"\n  }\n}"
         }
       },
       "inherits": {
@@ -280565,10 +280585,10 @@
               "language": "Java"
             }
           ],
-          "description": "Run `POST /_security/role/only_remote_access_role` to configure a role with remote indices and remote cluster privileges for a remote cluster.",
-          "method_request": "POST /_security/role/only_remote_access_role",
+          "description": "Run `POST /_security/role` to add a role called `only_remote_access_role` with remote indices and remote cluster privileges for a remote cluster.",
+          "method_request": "POST /_security/role",
           "summary": "Role example 3",
-          "value": "{\n  \"remote_indices\": [\n    {\n      \"clusters\": [\"my_remote\"], \n      \"names\": [\"logs*\"], \n      \"privileges\": [\"read\", \"read_cross_cluster\", \"view_index_metadata\"] \n    }\n  ],\n  \"remote_cluster\": [\n    {\n      \"clusters\": [\"my_remote\"], \n      \"privileges\": [\"monitor_stats\"]  \n    }\n  ]\n}"
+          "value": "{\n  \"roles\": {\n    \"only_remote_access_role\": {\n      \"remote_indices\": [\n        {\n          \"clusters\": [\"my_remote\"],\n          \"names\": [\"logs*\"],\n          \"privileges\": [\"read\", \"read_cross_cluster\", \"view_index_metadata\"]\n        }\n      ],\n      \"remote_cluster\": [\n        {\n          \"clusters\": [\"my_remote\"],\n          \"privileges\": [\"monitor_stats\"]\n        }\n      ]\n    }\n  }\n}"
         }
       },
       "inherits": {
@@ -280664,7 +280684,7 @@
       },
       "examples": {
         "SecurityBulkPutRoleResponseExample1": {
-          "description": "A successful response from `POST /_security/role/my_admin_role` returns a JSON structure that shows whether the role has been created, updated, or had no changes made.\n",
+          "description": "A successful response from `POST /_security/role` returns a JSON structure that shows whether the role has been created, updated, or had no changes made.\n",
           "summary": "A successful response",
           "value": "{\n    \"created\": [ \n        \"my_admin_role\", \n        \"my_user_role\"\n    ]\n}"
         },
@@ -282384,8 +282404,8 @@
       },
       "examples": {
         "CreateCrossClusterApiKeyResponseExample1": {
-          "description": "A successful response from `POST /_security/service/elastic/fleet-server/credential/token`.\n",
-          "value": "{\n  \"created\": true,\n  \"token\": {\n    \"name\": \"Jk5J1HgBuyBK5TpDrdo4\",\n    \"value\": \"AAEAAWVsYXN0aWM...vZmxlZXQtc2VydmVyL3Rva2VuMTo3TFdaSDZ\"\n  }\n}"
+          "description": "A successful response from `POST /_security/cross_cluster/api_key` returns a JSON structure that provides API key information.\n",
+          "value": "{\n  \"id\": \"VuaCfGcBCdbkQm-e5aOx\",\n  \"name\": \"my-cross-cluster-api-key\",\n  \"expiration\": 1544068612110,\n  \"api_key\": \"ui2lp2axTNmsyakw9tvNnw\",\n  \"encoded\": \"VnVhQ2ZHY0JDZGJrUW0tZTVhT3g6dWkybHAyYXhUTm1zeWFrdzl0dk5udw==\"\n}"
         }
       },
       "name": {
@@ -295539,8 +295559,8 @@
       },
       "examples": {
         "SuggestUserProfilesResponseExample1": {
-          "description": "A successful response from `GET /_security/saml/metadata/saml1`. It contains the SAML metadata that was generated for the SAML realm as an XML string.\n",
-          "value": "{\n    \"metadata\" : \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><md:EntityDescriptor xmlns:md=\\\"urn:oasis:names:tc:SAML:2.0:metadata\\\" entityID=\\\"https://kibana.org\\\"><md:SPSSODescriptor AuthnRequestsSigned=\\\"false\\\" WantAssertionsSigned=\\\"true\\\" protocolSupportEnumeration=\\\"urn:oasis:names:tc:SAML:2.0:protocol\\\"><md:SingleLogoutService Binding=\\\"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\\\" Location=\\\"https://kibana.org/logout\\\"/><md:AssertionConsumerService Binding=\\\"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\\\" Location=\\\"https://kibana.org/api/security/saml/callback\\\" index=\\\"1\\\" isDefault=\\\"true\\\"/></md:SPSSODescriptor></md:EntityDescriptor>\"\n}"
+          "description": "A successful response from `POST /_security/profile/_suggest`. User `jacknich` is ranked highest because the profile matches both the `uids` and `labels` hints. User `jackspa` is ranked second because the profile matches only the `uids` hint. User `jackrea` is ranked lowest because the profile does not match any hints. However, it is not excluded from the response because it matches the `name` query.\n",
+          "value": "{\n  \"took\": 30,\n  \"total\": {\n    \"value\": 3,\n    \"relation\": \"eq\"\n  },\n  \"profiles\": [\n    {\n      \"uid\": \"u_79HkWkwmnBH5gqFKwoxggWPjEBOur1zLPXQPEl1VBW0_0\",\n      \"user\": {\n        \"username\": \"jacknich\",\n        \"roles\": [ \"admin\", \"other_role1\" ],\n        \"realm_name\": \"native\",\n        \"email\" : \"jacknich@example.com\",\n        \"full_name\": \"Jack Nicholson\"\n      },\n      \"labels\": {\n        \"direction\": \"north\"\n      },\n      \"data\": {}\n    },\n    {\n      \"uid\": \"u_8RKO7AKfEbSiIHZkZZ2LJy2MUSDPWDr3tMI_CkIGApU_0\",\n      \"user\": {\n        \"username\": \"jackspa\",\n        \"roles\": [ \"user\" ],\n        \"realm_name\": \"native\",\n        \"email\" : \"jackspa@example.com\",\n        \"full_name\": \"Jack Sparrow\"\n      },\n      \"labels\": {\n        \"direction\": \"south\"\n      },\n      \"data\": {}\n    },\n    {\n      \"uid\": \"u_P_0BMHgaOK3p7k-PFWUCbw9dQ-UFjt01oWJ_Dp2PmPc_0\",\n      \"user\": {\n        \"username\": \"jackrea\",\n        \"roles\": [ \"admin\" ],\n        \"realm_name\": \"native\",\n        \"email\" : \"jackrea@example.com\",\n        \"full_name\": \"Jack Reacher\"\n      },\n      \"labels\": {\n        \"direction\": \"west\"\n      },\n      \"data\": {}\n    }\n  ]\n}"
         }
       },
       "name": {

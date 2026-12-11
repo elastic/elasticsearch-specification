@@ -1719,7 +1719,7 @@ export interface SearchFieldSuggester {
 
 export interface SearchHighlight extends SearchHighlightBase {
   encoder?: SearchHighlighterEncoder
-  fields: Partial<Record<Field, SearchHighlightField>> | Partial<Record<Field, SearchHighlightField>>[]
+  fields: SearchHighlightFields
 }
 
 export interface SearchHighlightBase {
@@ -1750,6 +1750,8 @@ export interface SearchHighlightField extends SearchHighlightBase {
   fragment_offset?: integer
   matched_fields?: Fields
 }
+
+export type SearchHighlightFields = Record<Field, SearchHighlightField> | Partial<Record<Field, SearchHighlightField>>[]
 
 export type SearchHighlighterEncoder = 'default' | 'html'
 
@@ -4018,9 +4020,9 @@ export interface AggregationsCumulativeSumAggregation extends AggregationsPipeli
 }
 
 export interface AggregationsCustomCategorizeTextAnalyzer {
-  char_filter?: string[]
-  tokenizer?: string
-  filter?: string[]
+  char_filter?: AnalysisCharFilter[]
+  tokenizer?: AnalysisTokenizer
+  filter?: AnalysisTokenFilter[]
 }
 
 export interface AggregationsDateHistogramAggregate extends AggregationsMultiBucketAggregateBase<AggregationsDateHistogramBucket> {
@@ -13261,10 +13263,10 @@ export type IndicesIndexSettings = IndicesIndexSettingsKeys
 
 export interface IndicesIndexSettingsAnalysis {
   analyzer?: Record<string, AnalysisAnalyzer>
-  char_filter?: Record<string, AnalysisCharFilter>
-  filter?: Record<string, AnalysisTokenFilter>
+  char_filter?: Record<string, AnalysisCharFilterDefinition>
+  filter?: Record<string, AnalysisTokenFilterDefinition>
   normalizer?: Record<string, AnalysisNormalizer>
-  tokenizer?: Record<string, AnalysisTokenizer>
+  tokenizer?: Record<string, AnalysisTokenizerDefinition>
 }
 
 export interface IndicesIndexSettingsLifecycle {
