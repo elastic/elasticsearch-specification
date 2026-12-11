@@ -20,6 +20,7 @@
 import { RequestBase } from '@_types/Base'
 import {
   ExpandWildcards,
+  Field,
   Indices,
   MediaType,
   Metadata,
@@ -35,9 +36,10 @@ import {
   SourceField
 } from '@_types/mapping/meta-fields'
 import { Property } from '@_types/mapping/Property'
-import { RuntimeFields } from '@_types/mapping/RuntimeFields'
+import { RuntimeField } from '@_types/mapping/RuntimeFields'
 import { Duration } from '@_types/Time'
 import { Dictionary, SingleKeyDictionary } from '@spec_utils/Dictionary'
+import { WithNullValue } from '@spec_utils/utils'
 
 /**
  * Update field mappings.
@@ -172,7 +174,8 @@ export interface Request extends RequestBase {
     _source?: SourceField
     /**
      * Mapping of runtime fields for the index.
+     * To remove a runtime field from the mapping, set its value to `null`.
      */
-    runtime?: RuntimeFields
+    runtime?: Dictionary<Field, WithNullValue<RuntimeField>>
   }
 }
