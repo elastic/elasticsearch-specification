@@ -1,28 +1,22 @@
 # summary:
 description: >
-  An abbreviated response from `GET /_segments`.
+  A successful response from `POST my-data-stream/_rollover` with rollover conditions in the request body.
+  The data stream rolls over because the current write index meets one of the conditions: it contains 1,000 or more documents.
 # type: response
 # response_code: 200
-value:
-  _shards: {}
-  indices:
-    test:
-      shards:
-        0:
-          - routing:
-              state: STARTED
-              primary: true
-              node: zDC_RorJQCao9xf9pg3Fvw
-            num_committed_segments: 0
-            num_search_segments: 1
-            segments:
-              _0:
-                generation: 0
-                num_docs: 1
-                deleted_docs: 0
-                size_in_bytes: 3800
-                committed: false
-                search: true
-                version: '7.0.0'
-                compound: true
-                attributes: {}
+value: |-
+  {
+    "acknowledged": true,
+    "shards_acknowledged": true,
+    "old_index": ".ds-my-data-stream-2099.05.06-000001",
+    "new_index": ".ds-my-data-stream-2099.05.07-000002",
+    "rolled_over": true,
+    "dry_run": false,
+    "lazy": false,
+    "conditions": {
+      "[max_age: 7d]": false,
+      "[max_docs: 1000]": true,
+      "[max_primary_shard_size: 50gb]": false,
+      "[max_primary_shard_docs: 2000]": false
+    }
+  }
