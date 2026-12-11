@@ -4948,6 +4948,38 @@
           "visibility": "private"
         }
       },
+      "description": "Get backups.\n\nGet backups from the platform-managed data recovery repository.\nThis API is intended for internal operator use.\nBackups are returned in descending order by end time. Repository,\nsnapshot, and policy identifiers are not exposed.",
+      "docId": "data-recovery-get-backups",
+      "docUrl": "",
+      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-data-recovery-get-backups",
+      "name": "data_recovery.get_backups",
+      "request": {
+        "name": "Request",
+        "namespace": "data_recovery.get_backups"
+      },
+      "requestBodyRequired": false,
+      "response": {
+        "name": "Response",
+        "namespace": "data_recovery.get_backups"
+      },
+      "responseMediaType": [
+        "application/json"
+      ],
+      "urls": [
+        {
+          "methods": [
+            "GET"
+          ],
+          "path": "/_data_recovery/backups"
+        }
+      ]
+    },
+    {
+      "availability": {
+        "serverless": {
+          "visibility": "private"
+        }
+      },
       "description": "Get a recovery.\n\nGet the status and details of a recovery that was started with the start recovery API.\nThis API is intended for internal operator use.\nThe progress of a running recovery is reported as a percentage, and the repository and audit details of the recovery are not exposed.",
       "docId": "data-recovery-get-recovery",
       "docUrl": "",
@@ -4980,39 +5012,7 @@
           "visibility": "private"
         }
       },
-      "description": "Get recovery points.\n\nGet recovery points from the platform-managed data recovery repository.\nThis API is intended for internal operator use.\nRecovery points are returned in descending order by end time. Repository,\nsnapshot, and policy identifiers are not exposed.",
-      "docId": "data-recovery-get-recovery-points",
-      "docUrl": "",
-      "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-data-recovery-get-recovery-points",
-      "name": "data_recovery.get_recovery_points",
-      "request": {
-        "name": "Request",
-        "namespace": "data_recovery.get_recovery_points"
-      },
-      "requestBodyRequired": false,
-      "response": {
-        "name": "Response",
-        "namespace": "data_recovery.get_recovery_points"
-      },
-      "responseMediaType": [
-        "application/json"
-      ],
-      "urls": [
-        {
-          "methods": [
-            "GET"
-          ],
-          "path": "/_data_recovery/points"
-        }
-      ]
-    },
-    {
-      "availability": {
-        "serverless": {
-          "visibility": "private"
-        }
-      },
-      "description": "Get recovery sources.\n\nGet the logical sources captured at an exact recovery point in the platform-managed data recovery repository.\nThis API is intended for internal operator use. Repository, snapshot, and policy identifiers are not exposed.",
+      "description": "Get recovery sources.\n\nGet the logical sources captured in a backup in the platform-managed data recovery repository.\nThis API is intended for internal operator use. Repository, snapshot, and policy identifiers are not exposed.",
       "docId": "data-recovery-get-recovery-sources",
       "docUrl": "",
       "docUrlServerless": "https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-data-recovery-get-recovery-sources",
@@ -5034,7 +5034,7 @@
           "methods": [
             "GET"
           ],
-          "path": "/_data_recovery/sources"
+          "path": "/_data_recovery/backups/{backup_id}/sources"
         }
       ]
     },
@@ -5108,7 +5108,7 @@
           "visibility": "private"
         }
       },
-      "description": "Start a recovery.\n\nStart recovering indices and data streams from a recovery point.\nThis API is intended for internal operator use.\nDepending on the mode, the sources are either replaced with their state at the recovery point, over the data that currently exists,\nor recovered under new names.\nThe recovery runs in the background, so the API returns with a `202 Accepted` status once it has started.",
+      "description": "Start a recovery.\n\nStart recovering indices and data streams from a backup.\nThis API is intended for internal operator use.\nDepending on the mode, the sources are either replaced with their state at the backup, over the data that currently exists,\nor recovered under new names.\nThe recovery runs in the background, so the API returns with a `202 Accepted` status once it has started.",
       "docId": "data-recovery-start-recovery",
       "docUrl": "",
       "docUrlServerless": "",
@@ -154974,12 +154974,24 @@
     {
       "kind": "interface",
       "name": {
-        "name": "Point",
+        "name": "Backup",
         "namespace": "data_recovery._types"
       },
       "properties": [
         {
-          "description": "The time when creation of the recovery point started.",
+          "description": "The identifier of the backup.\nIt is the end time of the backup in ISO 8601 basic format, for example `20261001T100013000Z`.",
+          "name": "id",
+          "required": true,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "string",
+              "namespace": "_builtins"
+            }
+          }
+        },
+        {
+          "description": "The time when creation of the backup started.",
           "name": "start_time",
           "required": true,
           "type": {
@@ -154991,7 +155003,7 @@
           }
         },
         {
-          "description": "The time when creation of the recovery point completed.",
+          "description": "The time when creation of the backup completed.",
           "name": "end_time",
           "required": true,
           "type": {
@@ -155003,7 +155015,7 @@
           }
         }
       ],
-      "specLocation": "data_recovery/_types/Point.ts#L22-L27"
+      "specLocation": "data_recovery/_types/Backup.ts#L22-L32"
     },
     {
       "kind": "interface",
@@ -155037,14 +155049,14 @@
           }
         },
         {
-          "description": "The recovery point that the sources are recovered from.",
-          "name": "recovery_point",
+          "description": "The identifier of the backup that the sources are recovered from.",
+          "name": "backup_id",
           "required": true,
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Point",
-              "namespace": "data_recovery._types"
+              "name": "string",
+              "namespace": "_builtins"
             }
           }
         },
@@ -155178,7 +155190,7 @@
           }
         }
       ],
-      "specLocation": "data_recovery/_types/Recovery.ts#L46-L79"
+      "specLocation": "data_recovery/_types/Recovery.ts#L45-L78"
     },
     {
       "kind": "interface",
@@ -155224,7 +155236,7 @@
           }
         }
       ],
-      "specLocation": "data_recovery/_types/Recovery.ts#L37-L44"
+      "specLocation": "data_recovery/_types/Recovery.ts#L36-L43"
     },
     {
       "kind": "interface",
@@ -155246,7 +155258,7 @@
           }
         }
       ],
-      "specLocation": "data_recovery/_types/Recovery.ts#L28-L35"
+      "specLocation": "data_recovery/_types/Recovery.ts#L27-L34"
     },
     {
       "kind": "enum",
@@ -155278,7 +155290,7 @@
       },
       "properties": [
         {
-          "description": "The name of the index or data stream in the recovery point.",
+          "description": "The name of the index or data stream in the backup.",
           "name": "source",
           "required": true,
           "type": {
@@ -155331,6 +155343,108 @@
         "namespace": "data_recovery._types"
       },
       "specLocation": "data_recovery/_types/SourceType.ts#L20-L23"
+    },
+    {
+      "kind": "request",
+      "attachedBehaviors": [
+        "CommonQueryParameters"
+      ],
+      "body": {
+        "kind": "no_body"
+      },
+      "description": "Get backups.\n\nGet backups from the platform-managed data recovery repository.\nThis API is intended for internal operator use.\nBackups are returned in descending order by end time. Repository,\nsnapshot, and policy identifiers are not exposed.",
+      "inherits": {
+        "type": {
+          "name": "RequestBase",
+          "namespace": "_types"
+        }
+      },
+      "name": {
+        "name": "Request",
+        "namespace": "data_recovery.get_backups"
+      },
+      "path": [],
+      "query": [
+        {
+          "description": "Return only backups whose end time is earlier than this value.\nThe boundary is exclusive and can be set to the last backup's\nend time to retrieve the next page.",
+          "name": "end_time_before",
+          "required": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "DateTime",
+              "namespace": "_types"
+            }
+          }
+        },
+        {
+          "description": "The period to wait for the master node.\nIf the master node is not available before the timeout expires, the request fails and returns an error.\nTo indicate that the request should never timeout, set it to `-1`.",
+          "name": "master_timeout",
+          "required": false,
+          "serverDefault": "30s",
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "Duration",
+              "namespace": "_types"
+            }
+          }
+        },
+        {
+          "description": "The maximum number of backups to return. The value must be between 1 and 1000.",
+          "name": "size",
+          "required": false,
+          "serverDefault": 100,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "integer",
+              "namespace": "_types"
+            }
+          }
+        },
+        {
+          "description": "Return only backups whose start time is earlier than this value.\nThe boundary is exclusive.",
+          "name": "start_time_before",
+          "required": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "DateTime",
+              "namespace": "_types"
+            }
+          }
+        }
+      ],
+      "specLocation": "data_recovery/get_backups/DataRecoveryGetBackupsRequest.ts#L25-L69"
+    },
+    {
+      "kind": "response",
+      "body": {
+        "kind": "properties",
+        "properties": [
+          {
+            "description": "Backups in descending order by end time.",
+            "name": "backups",
+            "required": true,
+            "type": {
+              "kind": "array_of",
+              "value": {
+                "kind": "instance_of",
+                "type": {
+                  "name": "Backup",
+                  "namespace": "data_recovery._types"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "name": {
+        "name": "Response",
+        "namespace": "data_recovery.get_backups"
+      },
+      "specLocation": "data_recovery/get_backups/DataRecoveryGetBackupsResponse.ts#L22-L27"
     },
     {
       "kind": "request",
@@ -155427,12 +155541,12 @@
         "DataRecoveryGetRecoveryResponseExample1": {
           "description": "A recovery that is still running. The `completed_at` field is omitted, and `percent_complete` is an estimate.\n",
           "summary": "A running recovery",
-          "value": "{\n  \"recovery_id\": \"rec-0f3a9c1e\",\n  \"status\": \"running\",\n  \"recovery_point\": {\n    \"start_time\": \"2026-10-20T10:00:00.000Z\",\n    \"end_time\": \"2026-10-20T10:05:12.000Z\"\n  },\n  \"destination_mode\": \"rename\",\n  \"rename_strategy\": { \"prefix\": \"restored-\" },\n  \"requested_sources\": [\"logs-app-*\", \"orders\"],\n  \"sources\": [\n    { \"source\": \"logs-app-default\", \"type\": \"data_stream\", \"destination\": \"restored-logs-app-default\" },\n    { \"source\": \"orders\", \"type\": \"index\", \"destination\": \"restored-orders\" }\n  ],\n  \"metadata\": { \"ticket\": \"OPS-1234\" },\n  \"started_at\": \"2026-10-22T08:30:00.000Z\",\n  \"progress\": { \"percent_complete\": 42 },\n  \"failures\": [],\n  \"total_failure_count\": 0\n}"
+          "value": "{\n  \"recovery_id\": \"rec-0f3a9c1e\",\n  \"status\": \"running\",\n  \"backup_id\": \"20261020T100512000Z\",\n  \"destination_mode\": \"rename\",\n  \"rename_strategy\": { \"prefix\": \"restored-\" },\n  \"requested_sources\": [\"logs-app-*\", \"orders\"],\n  \"sources\": [\n    { \"source\": \"logs-app-default\", \"type\": \"data_stream\", \"destination\": \"restored-logs-app-default\" },\n    { \"source\": \"orders\", \"type\": \"index\", \"destination\": \"restored-orders\" }\n  ],\n  \"metadata\": { \"ticket\": \"OPS-1234\" },\n  \"started_at\": \"2026-10-22T08:30:00.000Z\",\n  \"progress\": { \"percent_complete\": 42 },\n  \"failures\": [],\n  \"total_failure_count\": 0\n}"
         },
         "DataRecoveryGetRecoveryResponseExample2": {
           "description": "A recovery that stopped without recovering every source. The `failures` list says which sources failed and why.\n",
           "summary": "A failed recovery",
-          "value": "{\n  \"recovery_id\": \"rec-7b21d4aa\",\n  \"status\": \"failed\",\n  \"recovery_point\": {\n    \"start_time\": \"2026-10-20T10:00:00.000Z\",\n    \"end_time\": \"2026-10-20T10:05:12.000Z\"\n  },\n  \"destination_mode\": \"replace\",\n  \"sources\": [\n    { \"source\": \"orders\", \"type\": \"index\", \"destination\": \"orders\" }\n  ],\n  \"metadata\": {},\n  \"started_at\": \"2026-10-22T08:30:00.000Z\",\n  \"completed_at\": \"2026-10-22T08:41:17.000Z\",\n  \"progress\": { \"percent_complete\": 50 },\n  \"failures\": [\n    { \"source\": \"orders\", \"reason\": \"restore_failed\", \"detail\": \"Failed to restore shard [0]\" }\n  ],\n  \"total_failure_count\": 1\n}"
+          "value": "{\n  \"recovery_id\": \"rec-7b21d4aa\",\n  \"status\": \"failed\",\n  \"backup_id\": \"20261020T100512000Z\",\n  \"destination_mode\": \"replace\",\n  \"sources\": [\n    { \"source\": \"orders\", \"type\": \"index\", \"destination\": \"orders\" }\n  ],\n  \"metadata\": {},\n  \"started_at\": \"2026-10-22T08:30:00.000Z\",\n  \"completed_at\": \"2026-10-22T08:41:17.000Z\",\n  \"progress\": { \"percent_complete\": 50 },\n  \"failures\": [\n    { \"source\": \"orders\", \"reason\": \"restore_failed\", \"detail\": \"Failed to restore shard [0]\" }\n  ],\n  \"total_failure_count\": 1\n}"
         }
       },
       "name": {
@@ -155442,96 +155556,6 @@
       "specLocation": "data_recovery/get_recovery/DataRecoveryGetRecoveryResponse.ts#L22-L25"
     },
     {
-      "kind": "request",
-      "attachedBehaviors": [
-        "CommonQueryParameters"
-      ],
-      "body": {
-        "kind": "no_body"
-      },
-      "description": "Get recovery points.\n\nGet recovery points from the platform-managed data recovery repository.\nThis API is intended for internal operator use.\nRecovery points are returned in descending order by end time. Repository,\nsnapshot, and policy identifiers are not exposed.",
-      "inherits": {
-        "type": {
-          "name": "RequestBase",
-          "namespace": "_types"
-        }
-      },
-      "name": {
-        "name": "Request",
-        "namespace": "data_recovery.get_recovery_points"
-      },
-      "path": [],
-      "query": [
-        {
-          "description": "Return only recovery points whose end time is earlier than this value.\nThe boundary is exclusive and can be set to the last recovery point's\nend time to retrieve the next page.",
-          "name": "end_time_before",
-          "required": false,
-          "type": {
-            "kind": "instance_of",
-            "type": {
-              "name": "DateTime",
-              "namespace": "_types"
-            }
-          }
-        },
-        {
-          "description": "The period to wait for the master node.\nIf the master node is not available before the timeout expires, the request fails and returns an error.\nTo indicate that the request should never timeout, set it to `-1`.",
-          "name": "master_timeout",
-          "required": false,
-          "serverDefault": "30s",
-          "type": {
-            "kind": "instance_of",
-            "type": {
-              "name": "Duration",
-              "namespace": "_types"
-            }
-          }
-        },
-        {
-          "description": "The maximum number of recovery points to return. The value must be between 1 and 1000.",
-          "name": "size",
-          "required": false,
-          "serverDefault": 100,
-          "type": {
-            "kind": "instance_of",
-            "type": {
-              "name": "integer",
-              "namespace": "_types"
-            }
-          }
-        }
-      ],
-      "specLocation": "data_recovery/get_recovery_points/DataRecoveryGetRecoveryPointsRequest.ts#L25-L64"
-    },
-    {
-      "kind": "response",
-      "body": {
-        "kind": "properties",
-        "properties": [
-          {
-            "description": "Recovery points in descending order by end time.",
-            "name": "recovery_points",
-            "required": true,
-            "type": {
-              "kind": "array_of",
-              "value": {
-                "kind": "instance_of",
-                "type": {
-                  "name": "Point",
-                  "namespace": "data_recovery._types"
-                }
-              }
-            }
-          }
-        ]
-      },
-      "name": {
-        "name": "Response",
-        "namespace": "data_recovery.get_recovery_points"
-      },
-      "specLocation": "data_recovery/get_recovery_points/DataRecoveryGetRecoveryPointsResponse.ts#L22-L27"
-    },
-    {
       "kind": "interface",
       "name": {
         "name": "RecoverySource",
@@ -155539,7 +155563,7 @@
       },
       "properties": [
         {
-          "description": "Whether the logical source was completely captured in the recovery point.\nFor a data stream, this includes its backing and failure-store indices.",
+          "description": "Whether the logical source was completely captured in the backup.\nFor a data stream, this includes its backing and failure-store indices.",
           "name": "complete",
           "required": true,
           "type": {
@@ -155585,7 +155609,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Get recovery sources.\n\nGet the logical sources captured at an exact recovery point in the platform-managed data recovery repository.\nThis API is intended for internal operator use. Repository, snapshot, and policy identifiers are not exposed.",
+      "description": "Get recovery sources.\n\nGet the logical sources captured in a backup in the platform-managed data recovery repository.\nThis API is intended for internal operator use. Repository, snapshot, and policy identifiers are not exposed.",
       "inherits": {
         "type": {
           "name": "RequestBase",
@@ -155596,37 +155620,23 @@
         "name": "Request",
         "namespace": "data_recovery.get_recovery_sources"
       },
-      "path": [],
-      "query": [
+      "path": [
         {
-          "description": "A comma-separated list of source expressions to match. Wildcards and exclusions prefixed with `-` are supported.",
-          "name": "expression",
+          "description": "The identifier of the backup, as returned when listing backups.",
+          "name": "backup_id",
           "required": true,
           "type": {
-            "kind": "union_of",
-            "items": [
-              {
-                "kind": "instance_of",
-                "type": {
-                  "name": "string",
-                  "namespace": "_builtins"
-                }
-              },
-              {
-                "kind": "array_of",
-                "value": {
-                  "kind": "instance_of",
-                  "type": {
-                    "name": "string",
-                    "namespace": "_builtins"
-                  }
-                }
-              }
-            ]
+            "kind": "instance_of",
+            "type": {
+              "name": "string",
+              "namespace": "_builtins"
+            }
           }
-        },
+        }
+      ],
+      "query": [
         {
-          "description": "If `true`, include logical sources that were not completely captured in the recovery point.",
+          "description": "If `true`, include logical sources that were not completely captured in the backup.",
           "name": "include_incomplete_sources",
           "required": false,
           "serverDefault": false,
@@ -155652,18 +155662,6 @@
           }
         },
         {
-          "description": "The exact end time of the recovery point.",
-          "name": "recovery_point_end_time",
-          "required": true,
-          "type": {
-            "kind": "instance_of",
-            "type": {
-              "name": "DateTime",
-              "namespace": "_types"
-            }
-          }
-        },
-        {
           "description": "The maximum number of matching sources to return. The value must be between 1 and 1000.",
           "name": "size",
           "required": false,
@@ -155675,9 +155673,36 @@
               "namespace": "_types"
             }
           }
+        },
+        {
+          "description": "A comma-separated list of source patterns to match. Wildcards and exclusions prefixed with `-` are supported.",
+          "name": "source_patterns",
+          "required": true,
+          "type": {
+            "kind": "union_of",
+            "items": [
+              {
+                "kind": "instance_of",
+                "type": {
+                  "name": "string",
+                  "namespace": "_builtins"
+                }
+              },
+              {
+                "kind": "array_of",
+                "value": {
+                  "kind": "instance_of",
+                  "type": {
+                    "name": "string",
+                    "namespace": "_builtins"
+                  }
+                }
+              }
+            ]
+          }
         }
       ],
-      "specLocation": "data_recovery/get_recovery_sources/DataRecoveryGetRecoverySourcesRequest.ts#L25-L67"
+      "specLocation": "data_recovery/get_recovery_sources/DataRecoveryGetRecoverySourcesRequest.ts#L25-L69"
     },
     {
       "kind": "response",
@@ -155697,13 +155722,13 @@
             }
           },
           {
-            "description": "The selected recovery point.",
-            "name": "recovery_point",
+            "description": "The selected backup.",
+            "name": "backup",
             "required": true,
             "type": {
               "kind": "instance_of",
               "type": {
-                "name": "Point",
+                "name": "Backup",
                 "namespace": "data_recovery._types"
               }
             }
@@ -156209,7 +156234,7 @@
         "DataRecoveryListRecoveriesResponseExample1": {
           "description": "The most recent recoveries first. The `has_more` field is `true`, so more recoveries can be retrieved by paging from the last one.\n",
           "summary": "A page of recoveries",
-          "value": "{\n  \"recoveries\": [\n    {\n      \"recovery_id\": \"rec-0f3a9c1e\",\n      \"status\": \"running\",\n      \"recovery_point\": {\n        \"start_time\": \"2026-10-20T10:00:00.000Z\",\n        \"end_time\": \"2026-10-20T10:05:12.000Z\"\n      },\n      \"destination_mode\": \"rename\",\n      \"rename_strategy\": { \"prefix\": \"restored-\" },\n      \"requested_sources\": [\"orders\"],\n      \"sources\": [\n        { \"source\": \"orders\", \"type\": \"index\", \"destination\": \"restored-orders\" }\n      ],\n      \"metadata\": {},\n      \"started_at\": \"2026-10-22T08:30:00.000Z\",\n      \"progress\": { \"percent_complete\": 42 },\n      \"failures\": [],\n      \"total_failure_count\": 0\n    },\n    {\n      \"recovery_id\": \"rec-3c9e51b0\",\n      \"status\": \"completed\",\n      \"recovery_point\": {\n        \"start_time\": \"2026-10-19T10:00:00.000Z\",\n        \"end_time\": \"2026-10-19T10:04:58.000Z\"\n      },\n      \"destination_mode\": \"replace\",\n      \"sources\": [\n        { \"source\": \"logs-app-default\", \"type\": \"data_stream\", \"destination\": \"logs-app-default\" }\n      ],\n      \"metadata\": {},\n      \"started_at\": \"2026-10-21T14:02:00.000Z\",\n      \"completed_at\": \"2026-10-21T14:09:40.000Z\",\n      \"progress\": { \"percent_complete\": 100 },\n      \"failures\": [],\n      \"total_failure_count\": 0\n    }\n  ],\n  \"has_more\": true\n}"
+          "value": "{\n  \"recoveries\": [\n    {\n      \"recovery_id\": \"rec-0f3a9c1e\",\n      \"status\": \"running\",\n      \"backup_id\": \"20261020T100512000Z\",\n      \"destination_mode\": \"rename\",\n      \"rename_strategy\": { \"prefix\": \"restored-\" },\n      \"requested_sources\": [\"orders\"],\n      \"sources\": [\n        { \"source\": \"orders\", \"type\": \"index\", \"destination\": \"restored-orders\" }\n      ],\n      \"metadata\": {},\n      \"started_at\": \"2026-10-22T08:30:00.000Z\",\n      \"progress\": { \"percent_complete\": 42 },\n      \"failures\": [],\n      \"total_failure_count\": 0\n    },\n    {\n      \"recovery_id\": \"rec-3c9e51b0\",\n      \"status\": \"completed\",\n      \"backup_id\": \"20261019T100458000Z\",\n      \"destination_mode\": \"replace\",\n      \"sources\": [\n        { \"source\": \"logs-app-default\", \"type\": \"data_stream\", \"destination\": \"logs-app-default\" }\n      ],\n      \"metadata\": {},\n      \"started_at\": \"2026-10-21T14:02:00.000Z\",\n      \"completed_at\": \"2026-10-21T14:09:40.000Z\",\n      \"progress\": { \"percent_complete\": 100 },\n      \"failures\": [],\n      \"total_failure_count\": 0\n    }\n  ],\n  \"has_more\": true\n}"
         }
       },
       "name": {
@@ -156222,7 +156247,7 @@
       "kind": "enum",
       "members": [
         {
-          "description": "Replace each source with its state at the recovery point, in the place where it currently is.",
+          "description": "Replace each source with its state at the backup, in the place where it currently is.",
           "name": "replace"
         },
         {
@@ -156279,14 +156304,14 @@
         "kind": "properties",
         "properties": [
           {
-            "description": "The exact end time of the recovery point to recover from, as a date or epoch milliseconds.\nAn `end_time` returned when listing recovery points can be passed back as it is.",
-            "name": "recovery_point_end_time",
+            "description": "The identifier of the backup to recover from.\nAn `id` returned when listing backups can be passed back as it is.",
+            "name": "backup_id",
             "required": true,
             "type": {
               "kind": "instance_of",
               "type": {
-                "name": "DateTime",
-                "namespace": "_types"
+                "name": "string",
+                "namespace": "_builtins"
               }
             }
           },
@@ -156343,7 +156368,7 @@
           }
         ]
       },
-      "description": "Start a recovery.\n\nStart recovering indices and data streams from a recovery point.\nThis API is intended for internal operator use.\nDepending on the mode, the sources are either replaced with their state at the recovery point, over the data that currently exists,\nor recovered under new names.\nThe recovery runs in the background, so the API returns with a `202 Accepted` status once it has started.",
+      "description": "Start a recovery.\n\nStart recovering indices and data streams from a backup.\nThis API is intended for internal operator use.\nDepending on the mode, the sources are either replaced with their state at the backup, over the data that currently exists,\nor recovered under new names.\nThe recovery runs in the background, so the API returns with a `202 Accepted` status once it has started.",
       "inherits": {
         "type": {
           "name": "RequestBase",
@@ -156390,13 +156415,13 @@
             }
           },
           {
-            "description": "The recovery point that the sources are recovered from.",
-            "name": "recovery_point",
+            "description": "The backup that the sources are recovered from.",
+            "name": "backup",
             "required": true,
             "type": {
               "kind": "instance_of",
               "type": {
-                "name": "Point",
+                "name": "Backup",
                 "namespace": "data_recovery._types"
               }
             }

@@ -149064,7 +149064,7 @@
       "kind": "enum",
       "members": [
         {
-          "description": "Replace each source with its state at the recovery point, in the place where it currently is.",
+          "description": "Replace each source with its state at the backup, in the place where it currently is.",
           "name": "replace"
         },
         {

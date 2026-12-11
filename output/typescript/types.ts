@@ -11797,7 +11797,8 @@ export interface DanglingIndicesListDanglingIndicesResponse {
   dangling_indices: DanglingIndicesListDanglingIndicesDanglingIndex[]
 }
 
-export interface DataRecoveryPoint {
+export interface DataRecoveryBackup {
+  id: string
   start_time: DateTime
   end_time: DateTime
 }
@@ -11805,7 +11806,7 @@ export interface DataRecoveryPoint {
 export interface DataRecoveryRecovery {
   recovery_id: string
   status: DataRecoveryRecoveryRunStatus
-  recovery_point: DataRecoveryPoint
+  backup_id: string
   destination_mode: DataRecoveryStartRecoveryRecoveryMode
   rename_strategy?: DataRecoveryStartRecoveryRenameStrategy
   requested_sources?: string[]
@@ -11838,21 +11839,22 @@ export interface DataRecoveryResolvedRecoverySource {
 
 export type DataRecoverySourceType = 'index' | 'data_stream'
 
+export interface DataRecoveryGetBackupsRequest extends RequestBase {
+  end_time_before?: DateTime
+  master_timeout?: Duration
+  size?: integer
+  start_time_before?: DateTime
+}
+
+export interface DataRecoveryGetBackupsResponse {
+  backups: DataRecoveryBackup[]
+}
+
 export interface DataRecoveryGetRecoveryRequest extends RequestBase {
   recovery_id: Id
 }
 
 export type DataRecoveryGetRecoveryResponse = DataRecoveryRecovery
-
-export interface DataRecoveryGetRecoveryPointsRequest extends RequestBase {
-  end_time_before?: DateTime
-  master_timeout?: Duration
-  size?: integer
-}
-
-export interface DataRecoveryGetRecoveryPointsResponse {
-  recovery_points: DataRecoveryPoint[]
-}
 
 export interface DataRecoveryGetRecoverySourcesRecoverySource {
   complete: boolean
@@ -11861,16 +11863,16 @@ export interface DataRecoveryGetRecoverySourcesRecoverySource {
 }
 
 export interface DataRecoveryGetRecoverySourcesRequest extends RequestBase {
-  expression: string | string[]
+  backup_id: string
   include_incomplete_sources?: boolean
   master_timeout?: Duration
-  recovery_point_end_time: DateTime
   size?: integer
+  source_patterns: string | string[]
 }
 
 export interface DataRecoveryGetRecoverySourcesResponse {
   has_more: boolean
-  recovery_point: DataRecoveryPoint
+  backup: DataRecoveryBackup
   sources: DataRecoveryGetRecoverySourcesRecoverySource[]
 }
 
@@ -11919,7 +11921,7 @@ export interface DataRecoveryStartRecoveryRenameStrategy {
 export interface DataRecoveryStartRecoveryRequest extends RequestBase {
   master_timeout?: Duration
   body?: {
-    recovery_point_end_time: DateTime
+    backup_id: string
     sources: string[]
     mode: DataRecoveryStartRecoveryRecoveryMode
     rename_strategy?: DataRecoveryStartRecoveryRenameStrategy
@@ -11929,7 +11931,7 @@ export interface DataRecoveryStartRecoveryRequest extends RequestBase {
 
 export interface DataRecoveryStartRecoveryResponse {
   recovery_id: string
-  recovery_point: DataRecoveryPoint
+  backup: DataRecoveryBackup
   resolved_sources: DataRecoveryResolvedRecoverySource[]
 }
 
