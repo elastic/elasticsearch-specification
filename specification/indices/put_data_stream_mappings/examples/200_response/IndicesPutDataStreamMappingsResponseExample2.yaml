@@ -1,7 +1,7 @@
-summary: Attempt to change a data stream setting that is not allowed
+summary: Attempt to change a data stream mapping that is not valid
 description: >
-  This shows a response to `PUT /_data_stream/my-data-stream/_settings` when a user attempts to set a setting that is
-  not allowed on a data stream. As a result, no change was applied to the data stream.
+  This shows a response to `PUT /_data_stream/my-data-stream/_mappings` when a user attempts to set a mapping with a
+  field type that does not exist. As a result, no change was applied to the data stream.
 type: response
 response_code: 200
 value: |-
