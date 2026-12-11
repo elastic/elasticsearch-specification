@@ -42676,6 +42676,7 @@
                     ]
                   },
                   "priority": {
+                    "description": "The priority of the rule.\nRules with a priority are applied first, in ascending order of priority.\nRules without a priority are applied next, in the order they appear in the ruleset.\nThe value must be between 0 and 1000000.\nIf the rule has no priority, updating it with this API moves it to the end of the ruleset.",
                     "type": "number"
                   }
                 },
@@ -42841,7 +42842,7 @@
           "query_rules"
         ],
         "summary": "Create or update a query ruleset",
-        "description": "There is a limit of 100 rules per ruleset.\nThis limit can be increased by using the `xpack.applications.rules.max_rules_per_ruleset` cluster setting.\n\nIMPORTANT: Due to limitations within pinned queries, you can only select documents using `ids` or `docs`, but cannot use both in single rule.\nIt is advised to use one or the other in query rulesets, to avoid errors.\nAdditionally, pinned queries have a maximum limit of 100 pinned hits.\nIf multiple matching rules pin more than 100 documents, only the first 100 documents are pinned in the order they are specified in the ruleset.\n\n## Required authorization\n\n* Cluster privileges: `manage_search_query_rules`\n",
+        "description": "If the ruleset already exists, this request replaces the whole ruleset and deletes any rules that are not in the request body.\nTo add or update one rule without changing the others, use the create or update query rule API.\n\nThere is a limit of 100 rules per ruleset.\nThis limit can be increased by using the `xpack.applications.rules.max_rules_per_ruleset` cluster setting.\n\nIMPORTANT: Due to limitations within pinned queries, you can only select documents using `ids` or `docs`, but cannot use both in single rule.\nIt is advised to use one or the other in query rulesets, to avoid errors.\nAdditionally, pinned queries have a maximum limit of 100 pinned hits.\nIf multiple matching rules pin more than 100 documents, only the first 100 documents are pinned in the order they are specified in the ruleset.\n\n## Required authorization\n\n* Cluster privileges: `manage_search_query_rules`\n",
         "externalDocs": {
           "description": "About editing rules and rulesets",
           "url": "https://www.elastic.co/docs/solutions/search/query-rules-ui#edit-a-rule",
@@ -134502,6 +134503,7 @@
             ]
           },
           "priority": {
+            "description": "The priority of the rule.\nRules with a priority are applied first, in ascending order of priority.\nRules without a priority are applied next, in the order they appear in the ruleset.\nThe value must be between 0 and 1000000.",
             "type": "number"
           }
         },

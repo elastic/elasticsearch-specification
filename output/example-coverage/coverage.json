@@ -15499,7 +15499,7 @@
     "query_rules.put_rule": {
       "namespace": "query_rules",
       "public": true,
-      "requestLocation": "specification/query_rules/put_rule/QueryRulePutRequest.ts#L28-L83",
+      "requestLocation": "specification/query_rules/put_rule/QueryRulePutRequest.ts#L28-L90",
       "responseLocation": "specification/query_rules/put_rule/QueryRulePutResponse.ts#L22-L26",
       "requestExamples": {
         "QueryRulePutRequestExample1": [
@@ -15516,7 +15516,7 @@
       },
       "okResponseExamples": 0,
       "notInClient": [],
-      "location": "specification/query_rules/put_rule/QueryRulePutRequest.ts#L28-L83",
+      "location": "specification/query_rules/put_rule/QueryRulePutRequest.ts#L28-L90",
       "cells": {
         "Python": 1,
         "JavaScript": 1,
@@ -15534,7 +15534,7 @@
     "query_rules.put_ruleset": {
       "namespace": "query_rules",
       "public": true,
-      "requestLocation": "specification/query_rules/put_ruleset/QueryRulesetPutRequest.ts#L23-L62",
+      "requestLocation": "specification/query_rules/put_ruleset/QueryRulesetPutRequest.ts#L23-L65",
       "responseLocation": "specification/query_rules/put_ruleset/QueryRulesetPutResponse.ts#L22-L26",
       "requestExamples": {
         "QueryRulesetPutRequestExample1": [
@@ -15551,7 +15551,7 @@
       },
       "okResponseExamples": 0,
       "notInClient": [],
-      "location": "specification/query_rules/put_ruleset/QueryRulesetPutRequest.ts#L23-L62",
+      "location": "specification/query_rules/put_ruleset/QueryRulesetPutRequest.ts#L23-L65",
       "cells": {
         "Python": 1,
         "JavaScript": 1,
