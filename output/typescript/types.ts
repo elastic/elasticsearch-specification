@@ -2706,6 +2706,8 @@ export type Duration = string | -1 | 0
 
 export type DurationLarge = string
 
+export type DurationString = string
+
 export type DurationValue<Unit = unknown> = Unit
 
 export interface ElasticsearchVersionInfo {
@@ -13067,13 +13069,13 @@ export interface IndicesDataStreamIndex {
 }
 
 export interface IndicesDataStreamLifecycle {
-  data_retention?: Duration
-  effective_retention?: Duration
+  data_retention?: DurationString
+  effective_retention?: DurationString
   retention_determined_by?: IndicesRetentionSource
   downsampling?: IndicesDownsamplingRound[]
   downsampling_method?: IndicesSamplingMethod
   enabled?: boolean
-  frozen_after?: Duration
+  frozen_after?: DurationString
 }
 
 export interface IndicesDataStreamLifecycleRolloverConditions {
@@ -13128,12 +13130,12 @@ export interface IndicesFailureStore {
 }
 
 export interface IndicesFailureStoreLifecycle {
-  data_retention?: Duration
+  data_retention?: DurationString
   enabled?: boolean
 }
 
 export interface IndicesFailureStoreLifecycleTemplate {
-  data_retention?: Duration | null
+  data_retention?: DurationString | null
   enabled?: boolean
 }
 
@@ -14101,8 +14103,8 @@ export interface IndicesGetDataLifecycleResponse {
 }
 
 export interface IndicesGetDataLifecycleGlobalRetention {
-  max_retention?: Duration
-  default_retention?: Duration
+  max_retention?: DurationString
+  default_retention?: DurationString
 }
 
 export interface IndicesGetDataLifecycleStatsDataStreamStats {
@@ -14366,7 +14368,7 @@ export interface IndicesPutDataLifecycleRequest extends RequestBase {
   master_timeout?: Duration
   timeout?: Duration
   body?: {
-    data_retention?: Duration
+    data_retention?: DurationString
     downsampling?: IndicesDownsamplingRound[]
     downsampling_method?: IndicesSamplingMethod
     enabled?: boolean

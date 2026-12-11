@@ -17125,7 +17125,7 @@
                     "description": "If defined, every document added to this data stream will be stored at least for this time frame.\nAny time after this duration the document could be deleted.\nWhen empty, every document in this data stream will be stored indefinitely.",
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/_types.Duration"
+                        "$ref": "#/components/schemas/_types.DurationString"
                       }
                     ]
                   },
@@ -84138,7 +84138,7 @@
             "description": "If defined, every document added to this data stream will be stored at least for this time frame.\nAny time after this duration the document could be deleted.\nWhen empty, every document in this data stream will be stored indefinitely.",
             "allOf": [
               {
-                "$ref": "#/components/schemas/_types.Duration"
+                "$ref": "#/components/schemas/_types.DurationString"
               }
             ]
           },
@@ -84146,7 +84146,7 @@
             "description": "The least amount of time data should be kept by elasticsearch.",
             "allOf": [
               {
-                "$ref": "#/components/schemas/_types.Duration"
+                "$ref": "#/components/schemas/_types.DurationString"
               }
             ]
           },
@@ -84179,6 +84179,13 @@
             "type": "boolean"
           }
         }
+      },
+      "_types.DurationString": {
+        "externalDocs": {
+          "url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/api-conventions#time-units"
+        },
+        "description": "A duration expressed as a string, such as `7d` or `30d`. Units can be `nanos`, `micros`, `ms` (milliseconds),\n`s` (seconds), `m` (minutes), `h` (hours) and `d` (days).\nUnlike `Duration`, it doesn't accept the JSON numbers `-1` and `0`.",
+        "type": "string"
       },
       "indices._types.RetentionSource": {
         "type": "string",
@@ -91286,7 +91293,7 @@
             "description": "If defined, every document added to this data stream will be stored at least for this time frame.\nAny time after this duration the document could be deleted.\nWhen empty, every document in this data stream will be stored indefinitely.",
             "allOf": [
               {
-                "$ref": "#/components/schemas/_types.Duration"
+                "$ref": "#/components/schemas/_types.DurationString"
               }
             ]
           },
@@ -92080,7 +92087,7 @@
             "description": "If defined, every document added to this data stream will be stored at least for this time frame.\nAny time after this duration the document could be deleted.\nWhen empty, every document in this data stream will be stored indefinitely.",
             "oneOf": [
               {
-                "$ref": "#/components/schemas/_types.Duration"
+                "$ref": "#/components/schemas/_types.DurationString"
               },
               {
                 "nullable": true,
@@ -100180,14 +100187,14 @@
           "max_retention": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/_types.Duration"
+                "$ref": "#/components/schemas/_types.DurationString"
               }
             ]
           },
           "default_retention": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/_types.Duration"
+                "$ref": "#/components/schemas/_types.DurationString"
               }
             ]
           }

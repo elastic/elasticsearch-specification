@@ -62111,7 +62111,27 @@
         "name": "DurationLarge",
         "namespace": "_types"
       },
-      "specLocation": "_types/Time.ts#L63-L68",
+      "specLocation": "_types/Time.ts#L72-L77",
+      "type": {
+        "kind": "instance_of",
+        "type": {
+          "name": "string",
+          "namespace": "_builtins"
+        }
+      }
+    },
+    {
+      "kind": "type_alias",
+      "description": "A duration expressed as a string, such as `7d` or `30d`. Units can be `nanos`, `micros`, `ms` (milliseconds),\n`s` (seconds), `m` (minutes), `h` (hours) and `d` (days).\nUnlike `Duration`, it doesn't accept the JSON numbers `-1` and `0`.",
+      "docId": "time-value",
+      "docUrl": "https://github.com/elastic/elasticsearch/blob/current/libs/core/src/main/java/org/elasticsearch/core/TimeValue.java",
+      "extDocId": "time-units",
+      "extDocUrl": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/api-conventions#time-units",
+      "name": {
+        "name": "DurationString",
+        "namespace": "_types"
+      },
+      "specLocation": "_types/Time.ts#L63-L70",
       "type": {
         "kind": "instance_of",
         "type": {
@@ -62132,7 +62152,7 @@
         "name": "DurationValue",
         "namespace": "_types"
       },
-      "specLocation": "_types/Time.ts#L70-L70",
+      "specLocation": "_types/Time.ts#L79-L79",
       "type": {
         "kind": "instance_of",
         "type": {
@@ -70560,7 +70580,7 @@
         "name": "TimeUnit",
         "namespace": "_types"
       },
-      "specLocation": "_types/Time.ts#L72-L80"
+      "specLocation": "_types/Time.ts#L81-L89"
     },
     {
       "kind": "type_alias",
@@ -170020,7 +170040,7 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Duration",
+              "name": "DurationString",
               "namespace": "_types"
             }
           }
@@ -170032,7 +170052,7 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Duration",
+              "name": "DurationString",
               "namespace": "_types"
             }
           }
@@ -170104,7 +170124,7 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Duration",
+              "name": "DurationString",
               "namespace": "_types"
             }
           }
@@ -170512,7 +170532,7 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Duration",
+              "name": "DurationString",
               "namespace": "_types"
             }
           }
@@ -170551,7 +170571,7 @@
               {
                 "kind": "instance_of",
                 "type": {
-                  "name": "Duration",
+                  "name": "DurationString",
                   "namespace": "_types"
                 }
               },
@@ -181885,7 +181905,7 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Duration",
+              "name": "DurationString",
               "namespace": "_types"
             }
           }
@@ -181896,7 +181916,7 @@
           "type": {
             "kind": "instance_of",
             "type": {
-              "name": "Duration",
+              "name": "DurationString",
               "namespace": "_types"
             }
           }
@@ -185183,7 +185203,7 @@
             "type": {
               "kind": "instance_of",
               "type": {
-                "name": "Duration",
+                "name": "DurationString",
                 "namespace": "_types"
               }
             }
