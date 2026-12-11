@@ -20,6 +20,7 @@
 import { RequestBase } from '@_types/Base'
 import { Id, MediaType, Metadata } from '@_types/common'
 import { Duration } from '@_types/Time'
+import { WithNullValue } from '@spec_utils/utils'
 import {
   Destination,
   RetentionPolicyContainer,
@@ -110,8 +111,9 @@ export interface Request extends RequestBase {
     /**
      * Defines a retention policy for the transform. Data that meets the defined
      * criteria is deleted from the destination index.
+     * To remove the retention policy from the transform, set this property to `null`.
      */
-    retention_policy?: RetentionPolicyContainer | null
+    retention_policy?: WithNullValue<RetentionPolicyContainer>
     /**
      * When true, force reminting of the transform's internal cloud API key from the
      * caller's cloud credential without requiring other configuration changes.
