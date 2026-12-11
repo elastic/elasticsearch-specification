@@ -17522,7 +17522,7 @@
           "stability": "stable"
         }
       },
-      "description": "Reset an anomaly detection job.\n\nAll model state and results are deleted. The job is ready to start over as if\nit had just been created.\nIt is not currently possible to reset multiple jobs using wildcards or a\ncomma separated list.",
+      "description": "Reset an anomaly detection job.\n\nAll model state and results are deleted. The job is ready to start over as if\nit had just been created.\nThe job must be closed. If it is open, the request returns a `409` conflict\nerror. To close it, use the close anomaly detection jobs API.\nIt is not currently possible to reset multiple jobs using wildcards or a\ncomma separated list.",
       "docId": "ml-reset-job",
       "docTag": "ml anomaly",
       "docUrl": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ml-reset-job",
@@ -227908,6 +227908,18 @@
           }
         },
         {
+          "description": "An indication of how strongly the anomaly is multi bucket or single bucket. The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is purely single bucket and +5.0 means the anomaly is purely multi bucket.",
+          "name": "multi_bucket_impact",
+          "required": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "double",
+              "namespace": "_types"
+            }
+          }
+        },
+        {
           "description": "The field used to split the data. In particular, this property is used for analyzing the splits with respect to the history of all splits. It is used for finding unusual values in the population of all splits.",
           "name": "over_field_name",
           "required": false,
@@ -228028,7 +228040,7 @@
           }
         }
       ],
-      "specLocation": "ml/_types/Anomaly.ts#L24-L121"
+      "specLocation": "ml/_types/Anomaly.ts#L24-L125"
     },
     {
       "kind": "interface",
@@ -228212,7 +228224,7 @@
           }
         }
       ],
-      "specLocation": "ml/_types/Anomaly.ts#L123-L139"
+      "specLocation": "ml/_types/Anomaly.ts#L127-L143"
     },
     {
       "kind": "interface",
@@ -228342,7 +228354,7 @@
           }
         }
       ],
-      "specLocation": "ml/_types/Anomaly.ts#L157-L198"
+      "specLocation": "ml/_types/Anomaly.ts#L161-L202"
     },
     {
       "kind": "interface",
@@ -233727,7 +233739,7 @@
           }
         }
       ],
-      "specLocation": "ml/_types/Anomaly.ts#L146-L155"
+      "specLocation": "ml/_types/Anomaly.ts#L150-L159"
     },
     {
       "kind": "interface",
@@ -234510,7 +234522,7 @@
           }
         }
       ],
-      "specLocation": "ml/_types/Anomaly.ts#L141-L144"
+      "specLocation": "ml/_types/Anomaly.ts#L145-L148"
     },
     {
       "kind": "interface",
@@ -252813,7 +252825,7 @@
       "body": {
         "kind": "no_body"
       },
-      "description": "Reset an anomaly detection job.\n\nAll model state and results are deleted. The job is ready to start over as if\nit had just been created.\nIt is not currently possible to reset multiple jobs using wildcards or a\ncomma separated list.",
+      "description": "Reset an anomaly detection job.\n\nAll model state and results are deleted. The job is ready to start over as if\nit had just been created.\nThe job must be closed. If it is open, the request returns a `409` conflict\nerror. To close it, use the close anomaly detection jobs API.\nIt is not currently possible to reset multiple jobs using wildcards or a\ncomma separated list.",
       "examples": {
         "MlResetJobExample1": {
           "alternatives": [
@@ -252909,7 +252921,7 @@
           }
         }
       ],
-      "specLocation": "ml/reset_job/MlResetJobRequest.ts#L23-L67"
+      "specLocation": "ml/reset_job/MlResetJobRequest.ts#L23-L69"
     },
     {
       "kind": "response",
