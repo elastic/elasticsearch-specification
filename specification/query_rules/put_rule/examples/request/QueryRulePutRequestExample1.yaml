@@ -1,8 +1,29 @@
 # summary:
-method_request: POST _query_rules/my-ruleset/_test
+method_request: PUT _query_rules/my-ruleset/_rule/my-rule1
 description: >
-  Run `POST _query_rules/my-ruleset/_test` to test a ruleset. Provide the match criteria that you want to test against.
+  Run `PUT _query_rules/my-ruleset/_rule/my-rule1` to create a new query rule with the ID `my-rule1` in a query ruleset called
+  `my-ruleset`. `my-rule1` will select documents to promote with IDs `id1` and `id2` when `user_query` contains `pugs` or `puggles`
+  and `user_country` exactly matches `us`.
 # type: request
-value:
-  match_criteria:
-    query_string: puggles
+value: |-
+  {
+      "type": "pinned",
+      "criteria": [
+          {
+              "type": "contains",
+              "metadata": "user_query",
+              "values": [ "pugs", "puggles" ]
+          },
+          {
+              "type": "exact",
+              "metadata": "user_country",
+              "values": [ "us" ]
+          }
+      ],
+      "actions": {
+          "ids": [
+              "id1",
+              "id2"
+          ]
+      }
+  }
