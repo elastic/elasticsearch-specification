@@ -107075,7 +107075,7 @@
               "type": "object",
               "properties": {
                 "query": {
-                  "description": "Query in the Lucene query string syntax.",
+                  "description": "The query to validate, written in Query DSL.",
                   "allOf": [
                     {
                       "$ref": "#/components/schemas/_types.query_dsl.QueryContainer"
