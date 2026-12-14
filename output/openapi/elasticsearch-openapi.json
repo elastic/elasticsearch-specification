@@ -112832,11 +112832,6 @@
           "search_routing": {
             "description": "Value used to route search operations to a specific shard.\nIf specified, this overwrites the `routing` value for search operations.\nData stream aliases don’t support this parameter.",
             "type": "string"
-          },
-          "must_exist": {
-            "description": "If `true`, the alias must exist to perform the action.",
-            "default": false,
-            "type": "boolean"
           }
         }
       },
@@ -112882,7 +112877,7 @@
             ]
           },
           "must_exist": {
-            "description": "If `true`, the alias must exist to perform the action.",
+            "description": "If `true`, the request fails if the alias doesn't exist on the target, and none of the actions in the request are applied.",
             "default": false,
             "type": "boolean"
           }
@@ -112906,11 +112901,6 @@
                 "$ref": "#/components/schemas/_types.Indices"
               }
             ]
-          },
-          "must_exist": {
-            "description": "If `true`, the alias must exist to perform the action.",
-            "default": false,
-            "type": "boolean"
           }
         }
       },

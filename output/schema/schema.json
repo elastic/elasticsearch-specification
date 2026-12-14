@@ -194880,22 +194880,9 @@
               "namespace": "_builtins"
             }
           }
-        },
-        {
-          "description": "If `true`, the alias must exist to perform the action.",
-          "name": "must_exist",
-          "required": false,
-          "serverDefault": false,
-          "type": {
-            "kind": "instance_of",
-            "type": {
-              "name": "boolean",
-              "namespace": "_builtins"
-            }
-          }
         }
       ],
-      "specLocation": "indices/update_aliases/types.ts#L41-L97"
+      "specLocation": "indices/update_aliases/types.ts#L41-L93"
     },
     {
       "kind": "interface",
@@ -195122,7 +195109,7 @@
           }
         },
         {
-          "description": "If `true`, the alias must exist to perform the action.",
+          "description": "If `true`, the request fails if the alias doesn't exist on the target, and none of the actions in the request are applied.",
           "name": "must_exist",
           "required": false,
           "serverDefault": false,
@@ -195135,7 +195122,7 @@
           }
         }
       ],
-      "specLocation": "indices/update_aliases/types.ts#L99-L124"
+      "specLocation": "indices/update_aliases/types.ts#L95-L120"
     },
     {
       "kind": "interface",
@@ -195167,22 +195154,9 @@
               "namespace": "_types"
             }
           }
-        },
-        {
-          "description": "If `true`, the alias must exist to perform the action.",
-          "name": "must_exist",
-          "required": false,
-          "serverDefault": false,
-          "type": {
-            "kind": "instance_of",
-            "type": {
-              "name": "boolean",
-              "namespace": "_builtins"
-            }
-          }
         }
       ],
-      "specLocation": "indices/update_aliases/types.ts#L126-L141"
+      "specLocation": "indices/update_aliases/types.ts#L122-L133"
     },
     {
       "kind": "request",
