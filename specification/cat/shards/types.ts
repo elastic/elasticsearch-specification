@@ -77,7 +77,7 @@ export class ShardsRecord {
    */
   'sync_id'?: string
   /**
-   * The reason for the last change to the state of an unassigned shard.
+   * The reason the shard became unassigned.
    * It does not explain why the shard is currently unassigned; use the cluster allocation explain API for that information.
    * Returned values include:
    * `ALLOCATION_FAILED`: Unassigned as a result of a failed allocation of the shard.

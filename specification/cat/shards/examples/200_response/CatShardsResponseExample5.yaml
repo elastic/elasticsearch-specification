@@ -1,7 +1,7 @@
 summary: Reasons for unassigned shards
 description: >
   A successful response from `GET _cat/shards?h=index,shard,prirep,state,unassigned.reason&format=json`.
-  It includes the `unassigned.reason` column, which records the reason for the last change to the state of an unassigned shard.
+  It includes the `unassigned.reason` column, which records why the shard became unassigned.
   For assigned shards, the column is `null`.
 # type: response
 # response_code: 200
@@ -33,6 +33,6 @@ value: |-
       "shard": "0",
       "prirep": "r",
       "state": "UNASSIGNED",
-      "unassigned.reason": "ALLOCATION_FAILED"
+      "unassigned.reason": "NODE_LEFT"
     }
   ]
