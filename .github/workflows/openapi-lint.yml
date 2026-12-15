@@ -31,19 +31,17 @@ jobs:
       - name: Lint stateful spec
         uses: elastic/docs-actions/openapi/lint@v1
         with:
-          spec-path: output/openapi/elasticsearch-openapi-docs-final.json
+          spec-path: output/openapi/elasticsearch-openapi-docs-api-explorer.json
 
       - name: Lint serverless spec
         uses: elastic/docs-actions/openapi/lint@v1
         with:
-          spec-path: output/openapi/elasticsearch-serverless-openapi-docs-final.json
+          spec-path: output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json
 
-      # API Explorer overlays start from the same docs specs, so the docs preview reuses this build.
-      # Same target openapi-publish.yml uses, so the preview matches what merging publishes.
-      - name: Build API Explorer specs
+      # The linted specs are the ones openapi-publish.yml publishes, so the preview matches what merging publishes.
+      - name: Stage API Explorer specs
         continue-on-error: true # the docs preview must never fail the lint
         run: |
-          make overlay-api-explorer
           mkdir -p api-preview
           cp output/openapi/elasticsearch-openapi-docs-api-explorer.json api-preview/elasticsearch.json
           cp output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json api-preview/elasticsearch-serverless.json
