@@ -83,6 +83,9 @@ which needs the [.NET SDK](https://dotnet.microsoft.com/download) 8 or later. Th
 `.config/dotnet-tools.json`, and `dotnet tool restore` installs it. In CI, the shared `openapi/overlay` action from
 `elastic/docs-actions` applies the same overlays.
 
+`make lint-docs` lints the OpenAPI documents with [Spectral](https://github.com/stoplightio/spectral) and the shared
+Elastic ruleset that the `openapi/lint` action in `elastic/docs-actions` runs in CI.
+
 ## Specification Viewer
 
 An interactive viewer for the Elasticsearch specification is available

@@ -42,7 +42,7 @@ setup:	## Install dependencies for contrib target
 	@npm install --prefix typescript-generator
 	@npm install --prefix validator
 	@npm install --prefix specification
-	@npm install @redocly/cli
+	@npm install
 	@npm install --prefix docs/examples
 
 clean-dep:	## Clean npm dependencies
@@ -76,14 +76,8 @@ dump-routes: ## Create a new schema with all generics expanded
 
 overlay-api-explorer: ## Apply overlays to OpenAPI documents for API Explorer (needs the .NET SDK)
 	@dotnet tool restore
-	@dotnet clio apply "output/openapi/elasticsearch-serverless-openapi-docs.json" --overlay "docs/overlays/elasticsearch-serverless-openapi-overlays.yaml" --overlay "docs/overlays/elasticsearch-shared-overlays.yaml" --output "output/openapi/elasticsearch-serverless-openapi-docs-overlaid.json" --force
-	@dotnet clio apply "output/openapi/elasticsearch-openapi-docs.json" --overlay "docs/overlays/elasticsearch-openapi-overlays.yaml" --overlay "docs/overlays/elasticsearch-shared-overlays.yaml" --output "output/openapi/elasticsearch-openapi-docs-overlaid.json" --force
-	@make bundle-api-explorer
-
-bundle-api-explorer: ## Bundle the overlaid OpenAPI documents for API Explorer
-	@npx @redocly/cli bundle output/openapi/elasticsearch-serverless-openapi-docs-overlaid.json --ext json -o output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json
-	@npx @redocly/cli bundle output/openapi/elasticsearch-openapi-docs-overlaid.json --ext json -o output/openapi/elasticsearch-openapi-docs-api-explorer.json
-	rm output/openapi/elasticsearch-serverless-openapi-docs-overlaid.json output/openapi/elasticsearch-openapi-docs-overlaid.json
+	@dotnet clio apply "output/openapi/elasticsearch-serverless-openapi-docs.json" --overlay "docs/overlays/elasticsearch-serverless-openapi-overlays.yaml" --overlay "docs/overlays/elasticsearch-shared-overlays.yaml" --output "output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json" --force
+	@dotnet clio apply "output/openapi/elasticsearch-openapi-docs.json" --overlay "docs/overlays/elasticsearch-openapi-overlays.yaml" --overlay "docs/overlays/elasticsearch-shared-overlays.yaml" --output "output/openapi/elasticsearch-openapi-docs-api-explorer.json" --force
 
 example-coverage: ## Write output/example-coverage/coverage.json (run `make generate` first; Generate Output renders report.md from it)
 	@npm run example-coverage --silent --prefix compiler
@@ -96,14 +90,17 @@ generate-language-examples:
 lint:
 	@npm run lint --prefix specification
 
-lint-docs: ## Lint the OpenAPI documents after overlays
-	@npx @redocly/cli lint "output/openapi/elasticsearch-*.json" --config "docs/linters/redocly.yaml" --format stylish --max-problems 500
+# The shared Elastic ruleset that the openapi/lint action in elastic/docs-actions runs in CI
+OPENAPI_RULESET := https://raw.githubusercontent.com/elastic/docs-actions/v1/openapi/lint/ruleset.yaml
 
-lint-docs-stateful: ## Lint only the elasticsearch-openapi-docs-api-explorer.json file
-	@npx @redocly/cli lint "output/openapi/elasticsearch-openapi-docs-api-explorer.json" --config "docs/linters/redocly.yaml" --format stylish --max-problems 500
+lint-docs: ## Lint the OpenAPI documents with the shared Elastic ruleset (shows errors only)
+	@npx spectral lint "output/openapi/elasticsearch-*.json" --ruleset "$(OPENAPI_RULESET)" --display-only-failures
 
-lint-docs-serverless: ## Lint only the serverless OpenAPI document after overlays
-	@npx @redocly/cli lint "output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json" --config "docs/linters/redocly.yaml" --format stylish --max-problems 500
+lint-docs-stateful: ## Lint only the Elasticsearch API Explorer document
+	@npx spectral lint "output/openapi/elasticsearch-openapi-docs-api-explorer.json" --ruleset "$(OPENAPI_RULESET)"
+
+lint-docs-serverless: ## Lint only the Elasticsearch Serverless API Explorer document
+	@npx spectral lint "output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json" --ruleset "$(OPENAPI_RULESET)"
 
 contrib: | lint generate compile license-check spec-format-fix transform-to-openapi filter-for-serverless lint-docs ## Pre contribution target
 
