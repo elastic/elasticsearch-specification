@@ -36,8 +36,9 @@ export class Policy {
    * The fields in the source indices that the enrich policy adds to incoming documents.
    * If one of these fields is inside a nested field, the policy execution fails.
    *
-   * An ES|QL `ENRICH` command returns an error if a requested enrich field is an object field.
    * An enrich processor can use object fields as enrich fields.
+   * An ES|QL `ENRICH` command returns an error if a requested enrich field is an object field.
+   * List each field inside the object by name instead.
    */
   enrich_fields: Fields
   /**
