@@ -46,7 +46,7 @@ export class Policy {
   indices: Indices
   /**
    * The field in the source indices that is used to match incoming documents.
-   */ 
+   */
   match_field: Field
   query?: QueryContainer
   name?: Name
