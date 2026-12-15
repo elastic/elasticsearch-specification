@@ -48,7 +48,7 @@ import { GroupBy } from '@tasks/_types/GroupBy'
  * @rest_spec_name reindex_rethrottle
  * @availability stack since=2.4.0 stability=stable
  * @availability serverless stability=stable visibility=public
- * @doc_tag document
+ * @doc_tag reindex
  * @doc_id docs-reindex
  * @cluster_privileges manage_reindex
  */
