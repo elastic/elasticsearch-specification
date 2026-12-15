@@ -32,6 +32,12 @@ export enum PolicyType {
 }
 
 export class Policy {
+  /**
+   * Fields from the source indices to copy onto matching documents.
+   * The ingest enrich processor can copy an object field as a whole.
+   * ES|QL `ENRICH` adds a column only for each leaf field (a field with a mapping type such as `keyword` or `long`, not an object field).
+   * A `nested` field cannot appear in the field path; policy execution fails.
+   */
   enrich_fields: Fields
   indices: Indices
   match_field: Field
