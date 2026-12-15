@@ -477,12 +477,15 @@ impl<'a> TypesAndComponents<'a> {
     /// Register an enumeration and return the schema reference.
     fn convert_enum(&mut self, enumm: &Enum) -> anyhow::Result<Schema> {
 
-        // Collect all members and their aliases
+        // Collect all members and their aliases. Two members can declare the same alias (for example
+        // `mfcc` in the cat anomaly detector columns), and JSON Schema enum values must be unique.
+        let mut seen = std::collections::HashSet::new();
         let enum_values = enumm.members.iter()
             .flat_map(|m|
                 std::iter::once(m.name.clone())
                 .chain(m.aliases.iter().cloned())
             )
+            .filter(|v| seen.insert(v.clone()))
             .map(Some) // enumeration below is a Vec<Option<String>>
             .collect::<Vec<_>>();
 
