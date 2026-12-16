@@ -2579,7 +2579,7 @@ export interface AcknowledgedResponseBase {
 
 export type AggregateName = string
 
-export type BulkByPaginatedSearchFailure = BulkIndexByScrollFailure | ShardFailure
+export type BulkByPaginatedSearchFailure = BulkIndexByScrollFailure | PaginatedSearchFailure
 
 export interface BulkIndexByScrollFailure {
   cause: ErrorCause
@@ -3105,6 +3105,14 @@ export type NodeStatsLevel = 'node' | 'indices' | 'shards'
 export type Normalization = 'no' | 'h1' | 'h2' | 'h3' | 'z'
 
 export type OpType = 'index' | 'create'
+
+export interface PaginatedSearchFailure {
+  index?: IndexName
+  node?: NodeId
+  reason: ErrorCause
+  shard?: integer
+  status: integer
+}
 
 export type Password = string
 
