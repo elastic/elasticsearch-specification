@@ -32,8 +32,17 @@ export enum PolicyType {
 }
 
 export class Policy {
+  /**
+   * The fields in the source indices that the enrich policy adds to incoming documents.
+   */
   enrich_fields: Fields
+  /**
+   * A list of one or more source indices that store enrich data as documents.
+   */
   indices: Indices
+  /**
+   * The field in the source indices that is used to match incoming documents.
+   */
   match_field: Field
   query?: QueryContainer
   name?: Name
