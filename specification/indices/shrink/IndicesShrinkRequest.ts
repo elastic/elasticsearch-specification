@@ -110,7 +110,7 @@ export interface Request extends RequestBase {
      */
     wait_for_active_shards?: WaitForActiveShards
   }
-  body: {
+  body?: {
     /**
      * The key is the alias name.
      * Index alias names support date math.
