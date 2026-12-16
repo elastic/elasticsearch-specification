@@ -151094,8 +151094,7 @@
               }
             }
           }
-        },
-        "required": true
+        }
       },
       "indices.simulate_template": {
         "content": {
@@ -152263,8 +152262,7 @@
               }
             }
           }
-        },
-        "required": true
+        }
       },
       "scripts_painless_execute": {
         "content": {
