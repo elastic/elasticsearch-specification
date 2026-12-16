@@ -56,9 +56,9 @@ export class GetResult<TDocument> {
    */
   _routing?: string
   /**
-   * The slice the document belongs to, for a slice-enabled index (`index.slice.enabled` set to `true`).
-   * @availability stack since=9.5.0 visibility=feature_flag feature_flag=slice_indexing
-   * @availability serverless visibility=feature_flag feature_flag=slice_indexing
+   * The slice the document belongs to, for a slice index (`index.slice.enabled` set to `true`).
+   * @availability stack since=9.7.0 stability=tech_preview
+   * @availability serverless stability=tech_preview visibility=public
    */
   _slice?: SliceId
   /**

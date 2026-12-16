@@ -24,10 +24,12 @@ export class PointInTimeReference {
   id: Id
   keep_alive?: Duration
   /**
-   * The slice identifiers to search within the point in time: a single slice, a comma-separated list such as `tenant-a,tenant-b`, or `_all` to search all slices.
-   * @availability stack since=9.6.0 visibility=feature_flag feature_flag=slice_indexing
-   * @availability serverless visibility=feature_flag feature_flag=slice_indexing
+   * The slices to search within the point in time: a single slice or a comma-separated list, such as `slice_a,slice_b`.
+   * Required when the point in time was opened over a slice index (`index.slice.enabled` set to `true`).
+   * @availability stack since=9.7.0 stability=tech_preview
+   * @availability serverless stability=tech_preview visibility=public
    * @codegen_name route_slice
+   * @ext_doc_id slice-indices
    */
   _slice?: SliceId
 }

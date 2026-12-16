@@ -162,14 +162,12 @@ export interface Request extends RequestBase {
      */
     search_type?: SearchType
     /**
-     * The slice identifier for routing the search to a specific slice.
-     * When provided at the top level, all sub-searches are routed to shards matching the given slice value.
-     * Use the special value `_all` to query all slices without restricting to a routing value.
-     * When omitted, all slices are targeted.
-     * Individual sub-search headers can also specify `_slice` to override the top-level setting.
-     * @availability stack since=9.5.0 visibility=feature_flag feature_flag=slice_indexing
-     * @availability serverless visibility=feature_flag feature_flag=slice_indexing
+     * The slices to search in slice indices (`index.slice.enabled` set to `true`) for all searches: a single slice or a comma-separated list, such as `slice_a,slice_b`.
+     * A search header can set its own `_slice`. A search that targets a slice index must specify its slices. Cannot be combined with `routing`.
+     * @availability stack since=9.7.0 stability=tech_preview
+     * @availability serverless stability=tech_preview visibility=public
      * @codegen_name route_slice
+     * @ext_doc_id slice-indices
      */
     _slice?: SliceIds
     /**

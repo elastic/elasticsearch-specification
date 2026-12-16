@@ -173,10 +173,11 @@ export interface Request<TDocument, TPartialDocument> extends RequestBase {
      */
     index?: IndexName
     /**
-     * The default slice identifier for a slice-enabled index (`index.slice.enabled` set to `true`), applied to the items that do not specify their own `_slice`.
-     * @availability stack since=9.6.0 visibility=feature_flag feature_flag=slice_indexing
-     * @availability serverless visibility=feature_flag feature_flag=slice_indexing
+     * The default slice for the items that do not specify their own `_slice`, for a slice index (`index.slice.enabled` set to `true`).
+     * @availability stack since=9.7.0 stability=tech_preview
+     * @availability serverless stability=tech_preview visibility=public
      * @codegen_name route_slice
+     * @ext_doc_id slice-indices
      */
     _slice?: SliceId
   }

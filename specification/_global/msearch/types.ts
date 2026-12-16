@@ -68,12 +68,12 @@ export class MultisearchHeader {
   allow_partial_search_results?: boolean
   ignore_throttled?: boolean
   /**
-   * The slice identifier for routing the search to a specific slice.
-   * Use the special value `_all` to query all slices without restricting to a routing value.
-   * When omitted, all slices are targeted.
-   * @availability stack since=9.5.0 visibility=feature_flag feature_flag=slice_indexing
-   * @availability serverless visibility=feature_flag feature_flag=slice_indexing
+   * The slices to search in slice indices (`index.slice.enabled` set to `true`): a single slice or a comma-separated list, such as `slice_a,slice_b`.
+   * It overrides the `_slice` query parameter. Required when the search targets a slice index, unless the `_slice` query parameter is set.
+   * @availability stack since=9.7.0 stability=tech_preview
+   * @availability serverless stability=tech_preview visibility=public
    * @codegen_name route_slice
+   * @ext_doc_id slice-indices
    */
   _slice?: SliceId
 }

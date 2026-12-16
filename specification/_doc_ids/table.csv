@@ -964,6 +964,7 @@ shape,https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/shap
 shard-request-cache,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/shard-request-cache,[use-doc-url],,About the shard request cache
 simulate-ingest-api,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-simulate-ingest,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/simulate-ingest-api.html,More about simulating ingestion
 simulate-pipeline-api,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-ingest-simulate,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-ingest-simulate,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/simulate-pipeline-api.html,More about simulating a pipeline
+slice-indices,https://www.elastic.co/docs/reference/elasticsearch/index-settings/slice-indices,[use-doc-url],,More about slice indices
 slice-scroll,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results#slice-scroll,[use-doc-url],,About paginating search results
 slm-api-delete-policy,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-slm-delete-lifecycle,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/slm-api-delete-policy.html,More about deleting a policy
 slm-api-execute-lifecycle,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-slm-execute-lifecycle,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/slm-api-execute-lifecycle.html,More about running a policy

@@ -117,11 +117,12 @@ export interface Request extends RequestBase {
      */
     routing?: Routing
     /**
-     * The slice identifier for a slice-enabled index (`index.slice.enabled` set to `true`), which scopes the point in time to that slice.
-     * When omitted, the point in time covers all slices.
-     * @availability stack since=9.6.0 visibility=feature_flag feature_flag=slice_indexing
-     * @availability serverless visibility=feature_flag feature_flag=slice_indexing
+     * The slices of slice indices (`index.slice.enabled` set to `true`) that the point in time covers: a single slice or a comma-separated list, such as `slice_a,slice_b`.
+     * Required when any targeted index is a slice index. The point in time only opens on the shards that hold these slices.
+     * @availability stack since=9.7.0 stability=tech_preview
+     * @availability serverless stability=tech_preview visibility=public
      * @codegen_name route_slice
+     * @ext_doc_id slice-indices
      */
     _slice?: SliceIds
     /**

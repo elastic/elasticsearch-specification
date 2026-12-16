@@ -63,12 +63,13 @@ export class Destination {
    */
   routing?: string
   /**
-   * The slice identifier used to route the reindexed documents to a specific slice of the destination index.
-   * Not allowed when `index.slice.enabled` is `false` for the destination index.
-   * When `index.slice.enabled` is `true`, it is required unless the source is read with `_slice`, in which case each document keeps its source slice, or a script sets `ctx._slice`.
-   * @availability stack since=9.5.0 visibility=feature_flag feature_flag=slice_indexing
-   * @availability serverless visibility=feature_flag feature_flag=slice_indexing
+   * The slice of the destination slice index (`index.slice.enabled` set to `true`) to write every document to.
+   * Not allowed when the destination is not a slice index.
+   * When omitted and the destination is a slice index, each document is written to the slice it was read from. This requires every source index to be a slice index, the source to set `_slice`, or a script to set `ctx._slice`.
+   * @availability stack since=9.7.0 stability=tech_preview
+   * @availability serverless stability=tech_preview visibility=public
    * @codegen_name route_slice
+   * @ext_doc_id slice-indices
    */
   _slice?: SliceId
   /**
@@ -117,12 +118,13 @@ export class Source {
    */
   slice?: SlicedScroll
   /**
-   * The slice of a slice-enabled source index (`index.slice.enabled` set to `true`) to read, or `_all` to read all slices.
-   * The reindexed documents keep the slice they are read from, unless `_slice` is set in `dest`.
+   * The slice of the source slice indices (`index.slice.enabled` set to `true`) to read.
+   * When omitted, every slice is read. The documents keep the slice they are read from, unless `_slice` is set in `dest`.
    * Not supported when reindexing from a remote cluster.
-   * @availability stack since=9.6.0 visibility=feature_flag feature_flag=slice_indexing
-   * @availability serverless visibility=feature_flag feature_flag=slice_indexing
+   * @availability stack since=9.7.0 stability=tech_preview
+   * @availability serverless stability=tech_preview visibility=public
    * @codegen_name route_slice
+   * @ext_doc_id slice-indices
    */
   _slice?: SliceId
   /**

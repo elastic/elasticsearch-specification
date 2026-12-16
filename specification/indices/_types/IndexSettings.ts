@@ -165,6 +165,11 @@ export class IndexSettings
   analysis?: IndexSettingsAnalysis
   settings?: IndexSettings
   time_series?: IndexSettingsTimeSeries
+  /**
+   * @availability stack since=9.7.0 stability=tech_preview
+   * @availability serverless stability=tech_preview visibility=public
+   */
+  slice?: IndexSettingsSlice
   queries?: Queries
   requests?: Requests
   /**
@@ -371,6 +376,18 @@ export class IndexSettingsAnalysis {
   filter?: Dictionary<string, TokenFilterDefinition>
   normalizer?: Dictionary<string, Normalizer>
   tokenizer?: Dictionary<string, TokenizerDefinition>
+}
+
+export class IndexSettingsSlice {
+  /**
+   * If `true`, the index is a slice index: its documents are partitioned into named slices, a document's `_id` is unique within its slice, and reads, writes, and searches must specify the slices they target.
+   * It can only be set when the index is created, and cannot be combined with `index.mode` set to `time_series`.
+   * @server_default false
+   * @availability stack since=9.7.0 stability=tech_preview
+   * @availability serverless stability=tech_preview visibility=public
+   * @ext_doc_id slice-indices
+   */
+  enabled?: boolean
 }
 
 export class IndexSettingsTimeSeries {

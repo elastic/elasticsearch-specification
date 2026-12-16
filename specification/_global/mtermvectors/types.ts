@@ -80,11 +80,12 @@ export class Operation {
    */
   routing?: string
   /**
-   * The slice the document belongs to, for a slice-enabled index (`index.slice.enabled` set to `true`).
-   * It overrides the `_slice` set in the request path.
-   * @availability stack since=9.5.0 visibility=feature_flag feature_flag=slice_indexing
-   * @availability serverless visibility=feature_flag feature_flag=slice_indexing
+   * The slice of the document in a slice index (`index.slice.enabled` set to `true`).
+   * It overrides the slice set in the request path. Cannot be combined with `routing`.
+   * @availability stack since=9.7.0 stability=tech_preview
+   * @availability serverless stability=tech_preview visibility=public
    * @codegen_name route_slice
+   * @ext_doc_id slice-indices
    */
   _slice?: SliceId
   /**
