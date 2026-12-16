@@ -89633,7 +89633,7 @@
                 ]
               },
               "similarity": {
-                "description": "The vector similarity metric to use in kNN search.\n\nDocuments are ranked by their vector field's similarity to the query vector. The `_score` of each document will\nbe derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds\nto a higher ranking.\n\nDefaults to `l2_norm` when `element_type` is `bit` otherwise defaults to `cosine`.\n\n`bit` vectors only support `l2_norm` as their similarity metric.\n\nThis parameter can only be specified when `index` is `true`.",
+                "description": "The vector similarity metric to use in kNN search.\n\nDocuments are ranked by their vector field's similarity to the query vector. The `_score` of each document will\nbe derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds\nto a higher ranking.\n\nDefaults to:\n\n- `l2_norm` when `element_type` is `bit`.\n- `dot_product` when `element_type` is `byte` and the index type is `bbq_disk`.\n- `cosine` otherwise.\n\n`bit` vectors only support `l2_norm` as their similarity metric. `byte` vectors with the `bbq_disk` index type\ndo not support `cosine`.\n\nThis parameter can only be specified when `index` is `true`.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/_types.mapping.DenseVectorSimilarity"

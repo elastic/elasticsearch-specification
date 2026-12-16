@@ -97133,7 +97133,7 @@
         "name": "DenseVectorElementType",
         "namespace": "_types.mapping"
       },
-      "specLocation": "_types/mapping/DenseVectorProperty.ts#L64-L85"
+      "specLocation": "_types/mapping/DenseVectorProperty.ts#L69-L90"
     },
     {
       "kind": "interface",
@@ -97361,7 +97361,7 @@
           }
         }
       ],
-      "specLocation": "_types/mapping/DenseVectorProperty.ts#L134-L235"
+      "specLocation": "_types/mapping/DenseVectorProperty.ts#L139-L240"
     },
     {
       "kind": "interface",
@@ -97383,7 +97383,7 @@
           }
         }
       ],
-      "specLocation": "_types/mapping/DenseVectorProperty.ts#L293-L301"
+      "specLocation": "_types/mapping/DenseVectorProperty.ts#L299-L307"
     },
     {
       "kind": "enum",
@@ -97403,7 +97403,7 @@
               "stability": "stable"
             }
           },
-          "description": "This utilizes the DiskBBQ algorithm, a version of Inverted Vector File (IVF) that uses BBQ to quantize vectors.\nOnly supports `element_type` of `float`.\n\nThis not only significantly reduces memory usage, but also allows for indexing and searching of very large datasets that do not fit in memory.\nUnlike HNSW, this index type loses performance gracefully as the index grows larger than memory.",
+          "description": "This utilizes the DiskBBQ algorithm, a version of Inverted Vector File (IVF) that uses BBQ to quantize vectors.\nSupports `element_type` of `float` and `bfloat16`, and `byte` on indices created in 9.7.0 or later.\n`byte` vectors with `bbq_disk` do not support `cosine` similarity.\n\nThis not only significantly reduces memory usage, but also allows for indexing and searching of very large datasets that do not fit in memory.\nUnlike HNSW, this index type loses performance gracefully as the index grows larger than memory.",
           "name": "bbq_disk"
         },
         {
@@ -97435,7 +97435,7 @@
         "name": "DenseVectorIndexOptionsType",
         "namespace": "_types.mapping"
       },
-      "specLocation": "_types/mapping/DenseVectorProperty.ts#L237-L291"
+      "specLocation": "_types/mapping/DenseVectorProperty.ts#L242-L297"
     },
     {
       "kind": "interface",
@@ -97509,7 +97509,7 @@
           }
         },
         {
-          "description": "The vector similarity metric to use in kNN search.\n\nDocuments are ranked by their vector field's similarity to the query vector. The `_score` of each document will\nbe derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds\nto a higher ranking.\n\nDefaults to `l2_norm` when `element_type` is `bit` otherwise defaults to `cosine`.\n\n`bit` vectors only support `l2_norm` as their similarity metric.\n\nThis parameter can only be specified when `index` is `true`.",
+          "description": "The vector similarity metric to use in kNN search.\n\nDocuments are ranked by their vector field's similarity to the query vector. The `_score` of each document will\nbe derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds\nto a higher ranking.\n\nDefaults to:\n\n- `l2_norm` when `element_type` is `bit`.\n- `dot_product` when `element_type` is `byte` and the index type is `bbq_disk`.\n- `cosine` otherwise.\n\n`bit` vectors only support `l2_norm` as their similarity metric. `byte` vectors with the `bbq_disk` index type\ndo not support `cosine`.\n\nThis parameter can only be specified when `index` is `true`.",
           "name": "similarity",
           "required": false,
           "type": {
@@ -97521,7 +97521,7 @@
           }
         }
       ],
-      "specLocation": "_types/mapping/DenseVectorProperty.ts#L23-L62"
+      "specLocation": "_types/mapping/DenseVectorProperty.ts#L23-L67"
     },
     {
       "kind": "enum",
@@ -97547,7 +97547,7 @@
         "name": "DenseVectorSimilarity",
         "namespace": "_types.mapping"
       },
-      "specLocation": "_types/mapping/DenseVectorProperty.ts#L87-L132"
+      "specLocation": "_types/mapping/DenseVectorProperty.ts#L92-L137"
     },
     {
       "kind": "type_alias",
