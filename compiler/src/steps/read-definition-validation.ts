@@ -50,9 +50,7 @@ export default async function readDefinitionValidation (model: model.Model): Pro
           for (const key in property) {
             // Avoid carrying aliases from overloaded types
             if (key === 'required' || key === 'aliases') continue
-            if (readProperty[key] == null) {
-              readProperty[key] = property[key]
-            }
+            readProperty[key] ??= property[key]
           }
         }
       }

@@ -1,22 +1,26 @@
 summary: Role example 3
-method_request: POST /_security/role/only_remote_access_role
+method_request: POST /_security/role
 description:
-  Run `POST /_security/role/only_remote_access_role` to configure a role with remote indices and remote cluster
+  Run `POST /_security/role` to add a role called `only_remote_access_role` with remote indices and remote cluster
   privileges for a remote cluster.
 # type: request
 value: |-
   {
-    "remote_indices": [
-      {
-        "clusters": ["my_remote"], 
-        "names": ["logs*"], 
-        "privileges": ["read", "read_cross_cluster", "view_index_metadata"] 
+    "roles": {
+      "only_remote_access_role": {
+        "remote_indices": [
+          {
+            "clusters": ["my_remote"],
+            "names": ["logs*"],
+            "privileges": ["read", "read_cross_cluster", "view_index_metadata"]
+          }
+        ],
+        "remote_cluster": [
+          {
+            "clusters": ["my_remote"],
+            "privileges": ["monitor_stats"]
+          }
+        ]
       }
-    ],
-    "remote_cluster": [
-      {
-        "clusters": ["my_remote"], 
-        "privileges": ["monitor_stats"]  
-      }
-    ]
+    }
   }

@@ -12,10 +12,10 @@ value: |-
     "current_state" : "unassigned",
     "unassigned_info" : {
       "at" : "2017-01-04T18:03:28.464Z",
-      "failed shard on node [mEKjwwzLT1yJVb8UxT6anw]: failed recovery, failure RecoveryFailedException",
+      "details": "failed shard on node [mEKjwwzLT1yJVb8UxT6anw]: failed recovery, failure RecoveryFailedException",
       "reason": "ALLOCATION_FAILED",
       "failed_allocation_attempts": 5,
-      "last_allocation_status": "no",
+      "last_allocation_status": "no"
     },
     "can_allocate": "no",
     "allocate_explanation": "cannot allocate because allocation is not permitted to any of the nodes",

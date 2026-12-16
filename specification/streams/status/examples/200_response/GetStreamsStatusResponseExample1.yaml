@@ -5,10 +5,10 @@ value: |-
   {
     "logs": {
       "enabled": false
-    }
+    },
     "logs.ecs": {
       "enabled": true
-    }
+    },
     "logs.otel": {
       "enabled": true
     }

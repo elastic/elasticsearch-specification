@@ -23,6 +23,9 @@ import { QueryRule } from '../_types/QueryRuleset'
 /**
  * Create or update a query ruleset.
  *
+ * If the ruleset already exists, this request replaces the whole ruleset and deletes any rules that are not in the request body.
+ * To add or update one rule without changing the others, use the create or update query rule API.
+ *
  * There is a limit of 100 rules per ruleset.
  * This limit can be increased by using the `xpack.applications.rules.max_rules_per_ruleset` cluster setting.
  *

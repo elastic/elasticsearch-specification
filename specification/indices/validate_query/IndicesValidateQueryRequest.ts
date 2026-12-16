@@ -147,7 +147,7 @@ export interface Request extends RequestBase {
   }
   body?: {
     /**
-     * Query in the Lucene query string syntax.
+     * The query to validate, written in Query DSL.
      */
     query?: QueryContainer
   }

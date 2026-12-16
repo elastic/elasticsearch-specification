@@ -49,6 +49,9 @@ export interface Request extends RequestBase {
   path_parts: {
     /**
      * The name of the label.
+     *
+     * On Serverless and on Elasticsearch 9.7.0 and later, a one-day read limit applies when this path part is `__name__`.
+     * Values of any other label use the requested range.
      */
     name: string
     /**
@@ -69,11 +72,31 @@ export interface Request extends RequestBase {
     /**
      * The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.
      * Defaults to 24 hours before `end`.
+     *
+     * On Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__`, this value is the lower bound of the range.
+     * If it is at most one day before `end`, the endpoint reads from this value.
+     * If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning.
+     * The default of 24 hours before `end` is within that limit, so it is read in full.
+     * Values of any other label use the requested range.
+     *
+     * On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored.
+     * To remove the limit, use a setting value of `-1`.
+     * `esql.query.metrics_info_max_time_range` is not available on Serverless.
      */
     start?: string
     /**
      * The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.
      * Defaults to the current time.
+     *
+     * On Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__`, this value is the upper bound of the range.
+     * The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`.
+     * The limit does not move `end`.
+     * If this value is in the future, the limit is counted back from the current time instead.
+     * Values of any other label use the requested range.
+     *
+     * On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read.
+     * To remove the limit, use a setting value of `-1`.
+     * `esql.query.metrics_info_max_time_range` is not available on Serverless.
      */
     end?: string
     /**

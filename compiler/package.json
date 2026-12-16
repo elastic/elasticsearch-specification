@@ -4,8 +4,8 @@
   "description": "A library that exposes the elasticsearch client specification as a validatable and iteratable source",
   "main": "src/index.ts",
   "scripts": {
-    "lint": "ts-standard src",
-    "lint:fix": "ts-standard --fix src",
+    "lint": "eslint src",
+    "lint:fix": "eslint --fix src",
     "format:check": "prettier --config .prettierrc.json --loglevel warn --check ../specification/",
     "format:fix": "prettier --config .prettierrc.json --loglevel warn --write ../specification/",
     "format:fix-examples": "prettier --config .prettierrc.json --loglevel warn --write ../specification/**/*.yaml",
@@ -15,6 +15,7 @@
     "transform-to-rest-api-spec": "ts-node src/transform/schema-to-rest-api-spec.ts",
     "filter-by-availability": "ts-node src/transform/filter-by-availability.ts",
     "dump-routes": "ts-node src/dump/extract-routes.ts",
+    "example-coverage": "ts-node src/dump/example-coverage.ts",
     "compile:specification": "tsc --project ../specification/tsconfig.json --noEmit",
     "build": "rm -rf lib && tsc",
     "validate-ts-view": "tsc --noEmit ../output/typescript/types.ts",
@@ -28,22 +29,24 @@
     "@types/node": "^24",
     "ava": "^6",
     "c8": "^10",
+    "eslint": "^9.39.5",
+    "neostandard": "^0.14.1",
     "prettier": "2.5.1",
     "prettier-plugin-organize-imports": "^4.0.0",
     "ts-node": "^10.4.0",
-    "ts-standard": "^11.0.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "typescript-eslint": "^8.74.0"
   },
   "dependencies": {
     "chalk": "^4.1.2",
     "compiler-wasm-lib": "file:../compiler-rs/compiler-wasm-lib/pkg",
     "fastest-levenshtein": "^1.0.12",
+    "minimist": "^1.2.6",
     "ora": "^5.4.1",
     "safe-stable-stringify": "^2.5.0",
     "semver": "^7.5.2",
     "ts-morph": "^26",
-    "zx": "^8.8.5",
-    "minimist": "^1.2.6"
+    "zx": "^8.8.5"
   },
   "engines": {
     "node": ">=24"

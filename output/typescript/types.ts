@@ -1719,7 +1719,7 @@ export interface SearchFieldSuggester {
 
 export interface SearchHighlight extends SearchHighlightBase {
   encoder?: SearchHighlighterEncoder
-  fields: Partial<Record<Field, SearchHighlightField>> | Partial<Record<Field, SearchHighlightField>>[]
+  fields: SearchHighlightFields
 }
 
 export interface SearchHighlightBase {
@@ -1750,6 +1750,8 @@ export interface SearchHighlightField extends SearchHighlightBase {
   fragment_offset?: integer
   matched_fields?: Fields
 }
+
+export type SearchHighlightFields = Record<Field, SearchHighlightField> | Partial<Record<Field, SearchHighlightField>>[]
 
 export type SearchHighlighterEncoder = 'default' | 'html'
 
@@ -2703,6 +2705,8 @@ export interface DocStats {
 export type Duration = string | -1 | 0
 
 export type DurationLarge = string
+
+export type DurationString = string
 
 export type DurationValue<Unit = unknown> = Unit
 
@@ -4018,9 +4022,9 @@ export interface AggregationsCumulativeSumAggregation extends AggregationsPipeli
 }
 
 export interface AggregationsCustomCategorizeTextAnalyzer {
-  char_filter?: string[]
-  tokenizer?: string
-  filter?: string[]
+  char_filter?: AnalysisCharFilter[]
+  tokenizer?: AnalysisTokenizer
+  filter?: AnalysisTokenFilter[]
 }
 
 export interface AggregationsDateHistogramAggregate extends AggregationsMultiBucketAggregateBase<AggregationsDateHistogramBucket> {
@@ -5159,7 +5163,7 @@ export interface AggregationsWeightedAverageValue {
 export interface AggregationsWeightedAvgAggregate extends AggregationsSingleMetricAggregateBase {
 }
 
-export type AnalysisAnalyzer = AnalysisCustomAnalyzer | AnalysisFingerprintAnalyzer | AnalysisKeywordAnalyzer | AnalysisNoriAnalyzer | AnalysisPatternAnalyzer | AnalysisSimpleAnalyzer | AnalysisStandardAnalyzer | AnalysisStopAnalyzer | AnalysisWhitespaceAnalyzer | AnalysisIcuAnalyzer | AnalysisPolishAnalyzer | AnalysisKuromojiAnalyzer | AnalysisSmartcnAnalyzer | AnalysisSnowballAnalyzer | AnalysisArabicAnalyzer | AnalysisArmenianAnalyzer | AnalysisBasqueAnalyzer | AnalysisBengaliAnalyzer | AnalysisBrazilianAnalyzer | AnalysisBulgarianAnalyzer | AnalysisCatalanAnalyzer | AnalysisChineseAnalyzer | AnalysisCjkAnalyzer | AnalysisCzechAnalyzer | AnalysisDanishAnalyzer | AnalysisDutchAnalyzer | AnalysisEnglishAnalyzer | AnalysisEstonianAnalyzer | AnalysisFinnishAnalyzer | AnalysisFrenchAnalyzer | AnalysisGalicianAnalyzer | AnalysisGermanAnalyzer | AnalysisGreekAnalyzer | AnalysisHindiAnalyzer | AnalysisHungarianAnalyzer | AnalysisIndonesianAnalyzer | AnalysisIrishAnalyzer | AnalysisItalianAnalyzer | AnalysisLatvianAnalyzer | AnalysisLithuanianAnalyzer | AnalysisNorwegianAnalyzer | AnalysisPersianAnalyzer | AnalysisPortugueseAnalyzer | AnalysisRomanianAnalyzer | AnalysisRussianAnalyzer | AnalysisSerbianAnalyzer | AnalysisSoraniAnalyzer | AnalysisSpanishAnalyzer | AnalysisSwedishAnalyzer | AnalysisTurkishAnalyzer | AnalysisThaiAnalyzer
+export type AnalysisAnalyzer = AnalysisCustomAnalyzer | AnalysisFingerprintAnalyzer | AnalysisKeywordAnalyzer | AnalysisNoriAnalyzer | AnalysisPatternAnalyzer | AnalysisSimpleAnalyzer | AnalysisStandardAnalyzer | AnalysisStopAnalyzer | AnalysisWhitespaceAnalyzer | AnalysisIcuAnalyzer | AnalysisPolishAnalyzer | AnalysisKuromojiAnalyzer | AnalysisSmartcnAnalyzer | AnalysisSnowballAnalyzer | AnalysisArabicAnalyzer | AnalysisArmenianAnalyzer | AnalysisBasqueAnalyzer | AnalysisBengaliAnalyzer | AnalysisBrazilianAnalyzer | AnalysisBulgarianAnalyzer | AnalysisCatalanAnalyzer | AnalysisChineseAnalyzer | AnalysisCjkAnalyzer | AnalysisCzechAnalyzer | AnalysisDanishAnalyzer | AnalysisDutchAnalyzer | AnalysisEnglishAnalyzer | AnalysisEstonianAnalyzer | AnalysisFinnishAnalyzer | AnalysisFrenchAnalyzer | AnalysisGalicianAnalyzer | AnalysisGermanAnalyzer | AnalysisGreekAnalyzer | AnalysisHindiAnalyzer | AnalysisHungarianAnalyzer | AnalysisIndonesianAnalyzer | AnalysisIrishAnalyzer | AnalysisItalianAnalyzer | AnalysisLatvianAnalyzer | AnalysisLithuanianAnalyzer | AnalysisNorwegianAnalyzer | AnalysisPersianAnalyzer | AnalysisPortugueseAnalyzer | AnalysisRomanianAnalyzer | AnalysisRussianAnalyzer | AnalysisSerbianAnalyzer | AnalysisSoraniAnalyzer | AnalysisSpanishAnalyzer | AnalysisSwedishAnalyzer | AnalysisTurkishAnalyzer | AnalysisThaiAnalyzer | AnalysisUkrainianAnalyzer
 
 export interface AnalysisApostropheTokenFilter extends AnalysisTokenFilterBase {
   type: 'apostrophe'
@@ -5169,6 +5173,7 @@ export interface AnalysisArabicAnalyzer {
   type: 'arabic'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5184,6 +5189,7 @@ export interface AnalysisArmenianAnalyzer {
   type: 'armenian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5196,6 +5202,7 @@ export interface AnalysisBasqueAnalyzer {
   type: 'basque'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5203,6 +5210,7 @@ export interface AnalysisBengaliAnalyzer {
   type: 'bengali'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5214,6 +5222,7 @@ export interface AnalysisBrazilianAnalyzer {
   type: 'brazilian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisBrazilianStemTokenFilter extends AnalysisTokenFilterBase {
@@ -5224,6 +5233,7 @@ export interface AnalysisBulgarianAnalyzer {
   type: 'bulgarian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5231,6 +5241,7 @@ export interface AnalysisCatalanAnalyzer {
   type: 'catalan'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5258,6 +5269,7 @@ export interface AnalysisCjkAnalyzer {
   type: 'cjk'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export type AnalysisCjkBigramIgnoredScript = 'han' | 'hangul' | 'hiragana' | 'katakana'
@@ -5283,7 +5295,7 @@ export interface AnalysisClassicTokenizer extends AnalysisTokenizerBase {
 
 export interface AnalysisCommonGramsTokenFilter extends AnalysisTokenFilterBase {
   type: 'common_grams'
-  common_words?: string[]
+  common_words?: string | string[]
   common_words_path?: string
   ignore_case?: boolean
   query_mode?: boolean
@@ -5323,6 +5335,7 @@ export interface AnalysisCzechAnalyzer {
   type: 'czech'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5334,6 +5347,7 @@ export interface AnalysisDanishAnalyzer {
   type: 'danish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisDecimalDigitTokenFilter extends AnalysisTokenFilterBase {
@@ -5356,6 +5370,7 @@ export interface AnalysisDutchAnalyzer {
   type: 'dutch'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5383,7 +5398,7 @@ export interface AnalysisEdgeNGramTokenizer extends AnalysisTokenizerBase {
 
 export interface AnalysisElisionTokenFilter extends AnalysisTokenFilterBase {
   type: 'elision'
-  articles?: string[]
+  articles?: string | string[]
   articles_path?: string
   articles_case?: SpecUtilsStringified<boolean>
 }
@@ -5392,6 +5407,7 @@ export interface AnalysisEnglishAnalyzer {
   type: 'english'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5399,6 +5415,7 @@ export interface AnalysisEstonianAnalyzer {
   type: 'estonian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisFingerprintAnalyzer {
@@ -5408,6 +5425,7 @@ export interface AnalysisFingerprintAnalyzer {
   separator?: string
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisFingerprintTokenFilter extends AnalysisTokenFilterBase {
@@ -5420,6 +5438,7 @@ export interface AnalysisFinnishAnalyzer {
   type: 'finnish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5431,6 +5450,7 @@ export interface AnalysisFrenchAnalyzer {
   type: 'french'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5442,6 +5462,7 @@ export interface AnalysisGalicianAnalyzer {
   type: 'galician'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5449,6 +5470,7 @@ export interface AnalysisGermanAnalyzer {
   type: 'german'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5464,12 +5486,14 @@ export interface AnalysisGreekAnalyzer {
   type: 'greek'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisHindiAnalyzer {
   type: 'hindi'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5486,6 +5510,7 @@ export interface AnalysisHungarianAnalyzer {
   type: 'hungarian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5578,6 +5603,7 @@ export interface AnalysisIndonesianAnalyzer {
   type: 'indonesian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5585,6 +5611,7 @@ export interface AnalysisIrishAnalyzer {
   type: 'irish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5592,6 +5619,7 @@ export interface AnalysisItalianAnalyzer {
   type: 'italian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5643,8 +5671,13 @@ export interface AnalysisKeywordTokenizer extends AnalysisTokenizerBase {
 
 export interface AnalysisKuromojiAnalyzer {
   type: 'kuromoji'
+  user_dictionary_rules?: string[]
+  lenient?: boolean
   mode?: AnalysisKuromojiTokenizationMode
   user_dictionary?: string
+  stopwords?: AnalysisStopWords
+  stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisKuromojiIterationMarkCharFilter extends AnalysisCharFilterBase {
@@ -5679,12 +5712,14 @@ export interface AnalysisKuromojiTokenizer extends AnalysisTokenizerBase {
   user_dictionary?: string
   user_dictionary_rules?: string[]
   discard_compound_token?: boolean
+  lenient?: boolean
 }
 
 export interface AnalysisLatvianAnalyzer {
   type: 'latvian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5708,6 +5743,7 @@ export interface AnalysisLithuanianAnalyzer {
   type: 'lithuanian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5790,6 +5826,7 @@ export interface AnalysisNorwegianAnalyzer {
   type: 'norwegian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5810,6 +5847,7 @@ export interface AnalysisPatternAnalyzer {
   pattern?: string
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisPatternCaptureTokenFilter extends AnalysisTokenFilterBase {
@@ -5844,6 +5882,7 @@ export interface AnalysisPersianAnalyzer {
   type: 'persian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisPersianNormalizationTokenFilter extends AnalysisTokenFilterBase {
@@ -5896,6 +5935,7 @@ export interface AnalysisPortugueseAnalyzer {
   type: 'portuguese'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5916,6 +5956,7 @@ export interface AnalysisRomanianAnalyzer {
   type: 'romanian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5923,6 +5964,7 @@ export interface AnalysisRussianAnalyzer {
   type: 'russian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -5942,6 +5984,7 @@ export interface AnalysisSerbianAnalyzer {
   type: 'serbian'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -6003,6 +6046,7 @@ export interface AnalysisSnowballAnalyzer {
   version?: VersionString
   language: AnalysisSnowballLanguage
   stopwords?: AnalysisStopWords
+  stopwords_case?: boolean
 }
 
 export type AnalysisSnowballLanguage = 'Arabic' | 'Armenian' | 'Basque' | 'Catalan' | 'Danish' | 'Dutch' | 'English' | 'Estonian' | 'Finnish' | 'French' | 'German' | 'German2' | 'Hungarian' | 'Italian' | 'Irish' | 'Kp' | 'Lithuanian' | 'Lovins' | 'Norwegian' | 'Porter' | 'Portuguese' | 'Romanian' | 'Russian' | 'Serbian' | 'Spanish' | 'Swedish' | 'Turkish'
@@ -6016,6 +6060,7 @@ export interface AnalysisSoraniAnalyzer {
   type: 'sorani'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -6027,6 +6072,7 @@ export interface AnalysisSpanishAnalyzer {
   type: 'spanish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -6035,6 +6081,7 @@ export interface AnalysisStandardAnalyzer {
   max_token_length?: integer
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisStandardTokenizer extends AnalysisTokenizerBase {
@@ -6059,6 +6106,7 @@ export interface AnalysisStopAnalyzer {
   version?: VersionString
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisStopTokenFilter extends AnalysisTokenFilterBase {
@@ -6077,6 +6125,7 @@ export interface AnalysisSwedishAnalyzer {
   type: 'swedish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
@@ -6105,6 +6154,7 @@ export interface AnalysisThaiAnalyzer {
   type: 'thai'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
 }
 
 export interface AnalysisThaiTokenizer extends AnalysisTokenizerBase {
@@ -6142,12 +6192,21 @@ export interface AnalysisTurkishAnalyzer {
   type: 'turkish'
   stopwords?: AnalysisStopWords
   stopwords_path?: string
+  stopwords_case?: boolean
   stem_exclusion?: string[]
 }
 
 export interface AnalysisUaxEmailUrlTokenizer extends AnalysisTokenizerBase {
   type: 'uax_url_email'
   max_token_length?: integer
+}
+
+export interface AnalysisUkrainianAnalyzer {
+  type: 'ukrainian'
+  stopwords?: AnalysisStopWords
+  stopwords_path?: string
+  stopwords_case?: boolean
+  stem_exclusion?: string[]
 }
 
 export interface AnalysisUniqueTokenFilter extends AnalysisTokenFilterBase {
@@ -11738,7 +11797,8 @@ export interface DanglingIndicesListDanglingIndicesResponse {
   dangling_indices: DanglingIndicesListDanglingIndicesDanglingIndex[]
 }
 
-export interface DataRecoveryPoint {
+export interface DataRecoveryBackup {
+  id: string
   start_time: DateTime
   end_time: DateTime
 }
@@ -11746,9 +11806,10 @@ export interface DataRecoveryPoint {
 export interface DataRecoveryRecovery {
   recovery_id: string
   status: DataRecoveryRecoveryRunStatus
-  recovery_point: DataRecoveryPoint
+  backup_id: string
   destination_mode: DataRecoveryStartRecoveryRecoveryMode
   rename_strategy?: DataRecoveryStartRecoveryRenameStrategy
+  requested_sources?: string[]
   sources: DataRecoveryResolvedRecoverySource[]
   metadata: Metadata
   started_at: DateTime
@@ -11778,21 +11839,22 @@ export interface DataRecoveryResolvedRecoverySource {
 
 export type DataRecoverySourceType = 'index' | 'data_stream'
 
+export interface DataRecoveryGetBackupsRequest extends RequestBase {
+  end_time_before?: DateTime
+  master_timeout?: Duration
+  size?: integer
+  start_time_before?: DateTime
+}
+
+export interface DataRecoveryGetBackupsResponse {
+  backups: DataRecoveryBackup[]
+}
+
 export interface DataRecoveryGetRecoveryRequest extends RequestBase {
   recovery_id: Id
 }
 
 export type DataRecoveryGetRecoveryResponse = DataRecoveryRecovery
-
-export interface DataRecoveryGetRecoveryPointsRequest extends RequestBase {
-  end_time_before?: DateTime
-  master_timeout?: Duration
-  size?: integer
-}
-
-export interface DataRecoveryGetRecoveryPointsResponse {
-  recovery_points: DataRecoveryPoint[]
-}
 
 export interface DataRecoveryGetRecoverySourcesRecoverySource {
   complete: boolean
@@ -11801,16 +11863,16 @@ export interface DataRecoveryGetRecoverySourcesRecoverySource {
 }
 
 export interface DataRecoveryGetRecoverySourcesRequest extends RequestBase {
-  expression: string | string[]
+  backup_id: string
   include_incomplete_sources?: boolean
   master_timeout?: Duration
-  recovery_point_end_time: DateTime
   size?: integer
+  source_patterns: string | string[]
 }
 
 export interface DataRecoveryGetRecoverySourcesResponse {
   has_more: boolean
-  recovery_point: DataRecoveryPoint
+  backup: DataRecoveryBackup
   sources: DataRecoveryGetRecoverySourcesRecoverySource[]
 }
 
@@ -11859,7 +11921,7 @@ export interface DataRecoveryStartRecoveryRenameStrategy {
 export interface DataRecoveryStartRecoveryRequest extends RequestBase {
   master_timeout?: Duration
   body?: {
-    recovery_point_end_time: DateTime
+    backup_id: string
     sources: string[]
     mode: DataRecoveryStartRecoveryRecoveryMode
     rename_strategy?: DataRecoveryStartRecoveryRenameStrategy
@@ -11869,7 +11931,7 @@ export interface DataRecoveryStartRecoveryRequest extends RequestBase {
 
 export interface DataRecoveryStartRecoveryResponse {
   recovery_id: string
-  recovery_point: DataRecoveryPoint
+  backup: DataRecoveryBackup
   resolved_sources: DataRecoveryResolvedRecoverySource[]
 }
 
@@ -13009,13 +13071,13 @@ export interface IndicesDataStreamIndex {
 }
 
 export interface IndicesDataStreamLifecycle {
-  data_retention?: Duration
-  effective_retention?: Duration
+  data_retention?: DurationString
+  effective_retention?: DurationString
   retention_determined_by?: IndicesRetentionSource
   downsampling?: IndicesDownsamplingRound[]
   downsampling_method?: IndicesSamplingMethod
   enabled?: boolean
-  frozen_after?: Duration
+  frozen_after?: DurationString
 }
 
 export interface IndicesDataStreamLifecycleRolloverConditions {
@@ -13070,12 +13132,12 @@ export interface IndicesFailureStore {
 }
 
 export interface IndicesFailureStoreLifecycle {
-  data_retention?: Duration
+  data_retention?: DurationString
   enabled?: boolean
 }
 
 export interface IndicesFailureStoreLifecycleTemplate {
-  data_retention?: Duration | null
+  data_retention?: DurationString | null
   enabled?: boolean
 }
 
@@ -13205,10 +13267,10 @@ export type IndicesIndexSettings = IndicesIndexSettingsKeys
 
 export interface IndicesIndexSettingsAnalysis {
   analyzer?: Record<string, AnalysisAnalyzer>
-  char_filter?: Record<string, AnalysisCharFilter>
-  filter?: Record<string, AnalysisTokenFilter>
+  char_filter?: Record<string, AnalysisCharFilterDefinition>
+  filter?: Record<string, AnalysisTokenFilterDefinition>
   normalizer?: Record<string, AnalysisNormalizer>
-  tokenizer?: Record<string, AnalysisTokenizer>
+  tokenizer?: Record<string, AnalysisTokenizerDefinition>
 }
 
 export interface IndicesIndexSettingsLifecycle {
@@ -14043,8 +14105,8 @@ export interface IndicesGetDataLifecycleResponse {
 }
 
 export interface IndicesGetDataLifecycleGlobalRetention {
-  max_retention?: Duration
-  default_retention?: Duration
+  max_retention?: DurationString
+  default_retention?: DurationString
 }
 
 export interface IndicesGetDataLifecycleStatsDataStreamStats {
@@ -14308,7 +14370,7 @@ export interface IndicesPutDataLifecycleRequest extends RequestBase {
   master_timeout?: Duration
   timeout?: Duration
   body?: {
-    data_retention?: Duration
+    data_retention?: DurationString
     downsampling?: IndicesDownsamplingRound[]
     downsampling_method?: IndicesSamplingMethod
     enabled?: boolean
@@ -15124,7 +15186,6 @@ export interface IndicesUpdateAliasesAddAction {
   is_write_index?: boolean
   routing?: string
   search_routing?: string
-  must_exist?: boolean
 }
 
 export interface IndicesUpdateAliasesAliasActionResult {
@@ -15156,7 +15217,6 @@ export interface IndicesUpdateAliasesRemoveAction {
 export interface IndicesUpdateAliasesRemoveIndexAction {
   index?: IndexName
   indices?: Indices
-  must_exist?: boolean
 }
 
 export interface IndicesUpdateAliasesRequest extends RequestBase {
@@ -23244,7 +23304,7 @@ export type SecurityGrantApiKeyApiKeyGrantType = 'access_token' | 'password' | '
 export interface SecurityGrantApiKeyGrantApiKey {
   name: Name
   expiration?: DurationLarge
-  role_descriptors?: Record<string, SecurityRoleDescriptor> | Record<string, SecurityRoleDescriptor>[]
+  role_descriptors?: Record<string, SecurityRoleDescriptor>
   metadata?: Metadata
 }
 

@@ -17,15 +17,15 @@
  * under the License.
  */
 
-import { Point } from '../_types/Point'
+import { Backup } from '../_types/Backup'
 import { ResolvedRecoverySource } from '../_types/ResolvedRecoverySource'
 
 export class Response {
   body: {
     /** The identifier of the recovery that was started. */
     recovery_id: string
-    /** The recovery point that the sources are recovered from. */
-    recovery_point: Point
+    /** The backup that the sources are recovered from. */
+    backup: Backup
     /** The sources that the requested source expressions resolved to, with the destinations that they are recovered to. */
     resolved_sources: ResolvedRecoverySource[]
   }

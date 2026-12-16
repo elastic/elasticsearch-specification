@@ -7,37 +7,7 @@ value: |-
     "views": [
       {
         "name": ".ml-anomalies",
-        "query": """
-          FROM .ml-anomalies-* METADATA _index
-          | WHERE result_type IN ("bucket", "record", "influencer")
-          | EVAL score = COALESCE(anomaly_score, record_score, influencer_score),
-                 initial_score = COALESCE(initial_anomaly_score, initial_record_score, initial_influencer_score)
-          | KEEP timestamp,
-                 event.ingested,
-                 job_id,
-                 result_type,
-                 is_interim,
-                 score,
-                 initial_score,
-                 bucket_span,
-                 function,
-                 function_description,
-                 field_name,
-                 by_field_name,
-                 by_field_value,
-                 over_field_name,
-                 over_field_value,
-                 partition_field_name,
-                 partition_field_value,
-                 influencer_field_name,
-                 influencer_field_value,
-                 detector_index,
-                 actual,
-                 typical,
-                 event_count,
-                 processing_time_ms,
-                 _index
-        """,
+        "query": "FROM .ml-anomalies-* METADATA _index\n| WHERE result_type IN (\"bucket\", \"record\", \"influencer\")\n| EVAL score = COALESCE(anomaly_score, record_score, influencer_score),\n       initial_score = COALESCE(initial_anomaly_score, initial_record_score, initial_influencer_score)\n| KEEP timestamp,\n       event.ingested,\n       job_id,\n       result_type,\n       is_interim,\n       score,\n       initial_score,\n       bucket_span,\n       function,\n       function_description,\n       field_name,\n       by_field_name,\n       by_field_value,\n       over_field_name,\n       over_field_value,\n       partition_field_name,\n       partition_field_value,\n       influencer_field_name,\n       influencer_field_value,\n       detector_index,\n       actual,\n       typical,\n       event_count,\n       processing_time_ms,\n       _index",
         "description": "View that contains the results of machine learning anomaly detection jobs.",
         "reserved": true
       }

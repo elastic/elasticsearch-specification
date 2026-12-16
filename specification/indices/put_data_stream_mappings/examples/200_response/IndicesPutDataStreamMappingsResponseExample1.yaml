@@ -1,8 +1,8 @@
-summary: Change data stream settings on a data stream
+summary: Change data stream mappings on a data stream
 description: >
-  This shows a response to `PUT /_data_stream/my-data-stream/_settings` when two settings are successfully updated on
-  the data stream. In this case, `index.number_of_shards` is only applied to the data stream -- it will be applied to
-  the write index on rollover. The setting `index.lifecycle.name` is applied to the data stream and all backing indices.
+  This shows a response to `PUT /_data_stream/my-data-stream/_mappings` when the mappings of two fields are successfully
+  updated on the data stream. The mapping change is only applied to new write indices that are created during rollover.
+  No indices are changed.
 type: response
 response_code: 200
 value: |-

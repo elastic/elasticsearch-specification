@@ -1,13 +1,13 @@
 # summary:
 description: >
-  A successful response from `POST /_security/service/elastic/fleet-server/credential/token`.
+  A successful response from `POST /_security/cross_cluster/api_key` returns a JSON structure that provides API key information.
 # type: response
 # response_code:
 value: |-
   {
-    "created": true,
-    "token": {
-      "name": "Jk5J1HgBuyBK5TpDrdo4",
-      "value": "AAEAAWVsYXN0aWM...vZmxlZXQtc2VydmVyL3Rva2VuMTo3TFdaSDZ"
-    }
+    "id": "VuaCfGcBCdbkQm-e5aOx",
+    "name": "my-cross-cluster-api-key",
+    "expiration": 1544068612110,
+    "api_key": "ui2lp2axTNmsyakw9tvNnw",
+    "encoded": "VnVhQ2ZHY0JDZGJrUW0tZTVhT3g6dWkybHAyYXhUTm1zeWFrdzl0dk5udw=="
   }

@@ -370,8 +370,8 @@ export {
         if (type.kind === 'request' && type.path.some(p => p.name.startsWith('stub'))) {
           return null
         }
-        if (type.kind === 'response' && type.body != null &&
-            type.body.kind === 'properties' &&
+        if (type.kind === 'response' &&
+            type.body?.kind === 'properties' &&
             type.body.properties.some(p => p.name.startsWith('stub'))) {
           return null
         }

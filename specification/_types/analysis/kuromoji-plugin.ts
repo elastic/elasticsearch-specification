@@ -25,8 +25,33 @@ import { TokenizerBase } from './tokenizers'
 
 export class KuromojiAnalyzer {
   type: 'kuromoji'
+  /**
+   * User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together.
+   */
+  user_dictionary_rules?: string[]
+  /**
+   * If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.
+   * @server_default false
+   */
+  lenient?: boolean
   mode?: KuromojiTokenizationMode
   user_dictionary?: string
+  /**
+   * A predefined stop words list like `_english_`, or an array of stop words.
+   * Defaults to the Japanese stop words from the Lucene `JapaneseAnalyzer`.
+   * The `_japanese_` list is only available on the `ja_stop` token filter.
+   */
+  stopwords?: StopWords
+  /**
+   * The path to a file that contains a list of stop words to remove.
+   * This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.
+   */
+  stopwords_path?: string
+  /**
+   * If `true`, stop word matching is case insensitive.
+   * @server_default false
+   */
+  stopwords_case?: boolean
 }
 
 export class JaStopTokenFilter extends TokenFilterBase {
@@ -70,4 +95,9 @@ export class KuromojiTokenizer extends TokenizerBase {
   user_dictionary?: string
   user_dictionary_rules?: string[]
   discard_compound_token?: boolean
+  /**
+   * If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.
+   * @server_default false
+   */
+  lenient?: boolean
 }

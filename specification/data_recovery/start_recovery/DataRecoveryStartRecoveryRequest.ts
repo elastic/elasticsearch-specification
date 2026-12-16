@@ -19,15 +19,15 @@
 
 import { RequestBase } from '@_types/Base'
 import { MediaType, Metadata } from '@_types/common'
-import { DateTime, Duration } from '@_types/Time'
+import { Duration } from '@_types/Time'
 import { RecoveryMode, RenameStrategy } from './types'
 
 /**
  * Start a recovery.
  *
- * Start recovering indices and data streams from a recovery point.
+ * Start recovering indices and data streams from a backup.
  * This API is intended for internal operator use.
- * Depending on the mode, the sources are either replaced with their state at the recovery point, over the data that currently exists,
+ * Depending on the mode, the sources are either replaced with their state at the backup, over the data that currently exists,
  * or recovered under new names.
  * The recovery runs in the background, so the API returns with a `202 Accepted` status once it has started.
  * @rest_spec_name data_recovery.start_recovery
@@ -54,10 +54,10 @@ export interface Request extends RequestBase {
   }
   body: {
     /**
-     * The exact end time of the recovery point to recover from, as a date or epoch milliseconds.
-     * An `end_time` returned when listing recovery points can be passed back as it is.
+     * The identifier of the backup to recover from.
+     * An `id` returned when listing backups can be passed back as it is.
      */
-    recovery_point_end_time: DateTime
+    backup_id: string
     /**
      * The sources to recover. Each value is an index or data stream expression. Wildcards and exclusions prefixed with `-` are supported.
      * The list must not be empty and must not contain blank values.

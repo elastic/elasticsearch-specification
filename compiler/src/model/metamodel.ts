@@ -232,7 +232,7 @@ export class Behavior {
  * An interface type
  */
 export class Interface extends BaseType {
-  kind: 'interface'
+  declare kind: 'interface'
   /**
    * Open generic parameters. The name is that of the parameter, the namespace is an arbitrary value that allows
    * this fully qualified type name to be used when this open generic parameter is used in property's type.
@@ -296,7 +296,7 @@ export class Example {
  */
 export class Request extends BaseType {
   // Note: does not extend Interface as properties are split across path, query and body
-  kind: 'request'
+  declare kind: 'request'
   generics?: TypeName[]
   /** The parent defines additional body properties that are added to the body, that has to be a PropertyBody */
   inherits?: Inherits
@@ -326,7 +326,7 @@ export class Request extends BaseType {
  * A response type
  */
 export class Response extends BaseType {
-  kind: 'response'
+  declare kind: 'response'
   generics?: TypeName[]
   body: Body
   behaviors?: Behavior[]
@@ -385,7 +385,7 @@ export class EnumMember {
  * An enumeration
  */
 export class Enum extends BaseType {
-  kind: 'enum'
+  declare kind: 'enum'
   /**
    * If the enum is open, it means that other than the specified values it can accept an arbitrary value.
    * If this property is not present, it means that the enum is not open (in other words, is closed).
@@ -398,7 +398,7 @@ export class Enum extends BaseType {
  * An alias for an existing type.
  */
 export class TypeAlias extends BaseType {
-  kind: 'type_alias'
+  declare kind: 'type_alias'
   type: ValueOf
   /** generic parameters: either concrete types or open parameters from the enclosing type */
   generics?: TypeName[]

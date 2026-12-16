@@ -151,10 +151,10 @@ value: |-
       },
       "node_count" : 1,
       "memory": {
-        anomaly_detectors_memory_bytes: 0,
-        data_frame_analytics_memory_bytes: 0,
-        pytorch_inference_memory_bytes: 0,
-        total_used_memory_bytes: 0
+        "anomaly_detectors_memory_bytes": 0,
+        "data_frame_analytics_memory_bytes": 0,
+        "pytorch_inference_memory_bytes": 0,
+        "total_used_memory_bytes": 0
       }
     },
     "inference": {

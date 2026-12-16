@@ -83,7 +83,7 @@ import { Destination, Source } from './types'
  * @availability stack since=2.3.0 stability=stable
  * @availability serverless stability=stable visibility=public
  * @index_privileges read, write
- * @doc_tag document
+ * @doc_tag reindex
  * @ext_doc_id reindex-indices
  * @doc_id docs-reindex
  */

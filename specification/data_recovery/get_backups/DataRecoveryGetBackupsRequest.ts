@@ -23,28 +23,28 @@ import { DateTime, Duration } from '@_types/Time'
 import { MediaType } from '@_types/common'
 
 /**
- * Get recovery points.
+ * Get backups.
  *
- * Get recovery points from the platform-managed data recovery repository.
+ * Get backups from the platform-managed data recovery repository.
  * This API is intended for internal operator use.
- * Recovery points are returned in descending order by end time. Repository,
+ * Backups are returned in descending order by end time. Repository,
  * snapshot, and policy identifiers are not exposed.
- * @rest_spec_name data_recovery.get_recovery_points
+ * @rest_spec_name data_recovery.get_backups
  * @availability serverless visibility=private
- * @doc_id data-recovery-get-recovery-points
+ * @doc_id data-recovery-get-backups
  */
 export interface Request extends RequestBase {
   urls: [
     {
-      path: '/_data_recovery/points'
+      path: '/_data_recovery/backups'
       methods: ['GET']
     }
   ]
   response_media_type: MediaType.Json
   query_parameters: {
     /**
-     * Return only recovery points whose end time is earlier than this value.
-     * The boundary is exclusive and can be set to the last recovery point's
+     * Return only backups whose end time is earlier than this value.
+     * The boundary is exclusive and can be set to the last backup's
      * end time to retrieve the next page.
      */
     end_time_before?: DateTime
@@ -56,9 +56,14 @@ export interface Request extends RequestBase {
      */
     master_timeout?: Duration
     /**
-     * The maximum number of recovery points to return. The value must be between 1 and 1000.
+     * The maximum number of backups to return. The value must be between 1 and 1000.
      * @server_default 100
      */
     size?: integer
+    /**
+     * Return only backups whose start time is earlier than this value.
+     * The boundary is exclusive.
+     */
+    start_time_before?: DateTime
   }
 }

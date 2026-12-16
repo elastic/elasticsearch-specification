@@ -17,6 +17,7 @@
  * under the License.
  */
 
+// eslint-disable-next-line camelcase -- name exported by the wasm library
 import { convert_schema_to_openapi } from 'compiler-wasm-lib'
 
 // Remove the 2 first args ("ts-node", "schema-to-openapi.ts")

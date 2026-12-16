@@ -54,6 +54,12 @@ export class QueryRule {
    * The format of this action depends on the rule type.
    */
   actions: QueryRuleActions
+  /**
+   * The priority of the rule.
+   * Rules with a priority are applied first, in ascending order of priority.
+   * Rules without a priority are applied next, in the order they appear in the ruleset.
+   * The value must be between 0 and 1000000.
+   */
   priority?: integer
 }
 

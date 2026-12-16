@@ -18,6 +18,9 @@
  */
 
 import { ValueType } from '@_types/aggregations/metric'
+import { CharFilter } from '@_types/analysis/char_filters'
+import { TokenFilter } from '@_types/analysis/token_filters'
+import { Tokenizer } from '@_types/analysis/tokenizers'
 import {
   EmptyObject,
   Field,
@@ -1227,9 +1230,9 @@ export class CategorizeTextAggregation extends Aggregation {
 export type CategorizeTextAnalyzer = string | CustomCategorizeTextAnalyzer
 
 export class CustomCategorizeTextAnalyzer {
-  char_filter?: string[]
-  tokenizer?: string
-  filter?: string[]
+  char_filter?: CharFilter[]
+  tokenizer?: Tokenizer
+  filter?: TokenFilter[]
 }
 
 export class IpPrefixAggregation extends BucketAggregationBase {

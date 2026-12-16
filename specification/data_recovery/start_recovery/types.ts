@@ -18,7 +18,7 @@
  */
 
 export enum RecoveryMode {
-  /** Replace each source with its state at the recovery point, in the place where it currently is. */
+  /** Replace each source with its state at the backup, in the place where it currently is. */
   replace,
   /** Recover each source under a new name, which is derived from its name by the `rename_strategy`. */
   rename

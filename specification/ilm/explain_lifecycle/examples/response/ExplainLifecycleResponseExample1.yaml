@@ -18,7 +18,7 @@ value: |-
         "phase": "new",
         "phase_time_millis": 1538475653317,
         "phase_time": "2018-10-15T13:45:22.577Z",
-        "action": "complete"
+        "action": "complete",
         "action_time_millis": 1538475653317,
         "action_time": "2018-10-15T13:45:22.577Z",
         "step": "complete",
