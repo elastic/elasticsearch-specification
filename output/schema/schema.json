@@ -11025,7 +11025,7 @@
         "name": "Request",
         "namespace": "indices.shrink"
       },
-      "requestBodyRequired": true,
+      "requestBodyRequired": false,
       "requestMediaType": [
         "application/json"
       ],
@@ -20678,7 +20678,7 @@
         "name": "Request",
         "namespace": "rollup.rollup_search"
       },
-      "requestBodyRequired": true,
+      "requestBodyRequired": false,
       "requestMediaType": [
         "application/json"
       ],
