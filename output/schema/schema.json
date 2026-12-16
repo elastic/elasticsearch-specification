@@ -60644,7 +60644,7 @@
           {
             "kind": "instance_of",
             "type": {
-              "name": "ShardFailure",
+              "name": "PaginatedSearchFailure",
               "namespace": "_types"
             }
           }
@@ -66113,6 +66113,73 @@
       "specLocation": "_types/common.ts#L279-L288"
     },
     {
+      "kind": "interface",
+      "description": "A search failure of a delete by query, reindex or update by query request.\n\nThe `index`, `node` and `shard` properties are absent when the failure has no shard information.",
+      "name": {
+        "name": "PaginatedSearchFailure",
+        "namespace": "_types"
+      },
+      "properties": [
+        {
+          "name": "index",
+          "required": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "IndexName",
+              "namespace": "_types"
+            }
+          }
+        },
+        {
+          "name": "node",
+          "required": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "NodeId",
+              "namespace": "_types"
+            }
+          }
+        },
+        {
+          "name": "reason",
+          "required": true,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "ErrorCause",
+              "namespace": "_types"
+            }
+          }
+        },
+        {
+          "name": "shard",
+          "required": false,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "integer",
+              "namespace": "_types"
+            }
+          }
+        },
+        {
+          "description": "The HTTP status code of the failure.",
+          "name": "status",
+          "required": true,
+          "type": {
+            "kind": "instance_of",
+            "type": {
+              "name": "integer",
+              "namespace": "_types"
+            }
+          }
+        }
+      ],
+      "specLocation": "_types/Errors.ts#L76-L88"
+    },
+    {
       "kind": "type_alias",
       "name": {
         "name": "Password",
@@ -70154,7 +70221,7 @@
           }
         }
       ],
-      "specLocation": "_types/Errors.ts#L76-L81"
+      "specLocation": "_types/Errors.ts#L90-L95"
     },
     {
       "kind": "type_alias",

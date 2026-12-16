@@ -84852,7 +84852,7 @@
             "$ref": "#/components/schemas/_types.BulkIndexByScrollFailure"
           },
           {
-            "$ref": "#/components/schemas/_types.ShardFailure"
+            "$ref": "#/components/schemas/_types.PaginatedSearchFailure"
           }
         ]
       },
@@ -84888,6 +84888,44 @@
           "cause",
           "id",
           "index",
+          "status"
+        ]
+      },
+      "_types.PaginatedSearchFailure": {
+        "description": "A search failure of a delete by query, reindex or update by query request.\n\nThe `index`, `node` and `shard` properties are absent when the failure has no shard information.",
+        "type": "object",
+        "properties": {
+          "index": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/_types.IndexName"
+              }
+            ]
+          },
+          "node": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/_types.NodeId"
+              }
+            ]
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/_types.ErrorCause"
+              }
+            ]
+          },
+          "shard": {
+            "type": "number"
+          },
+          "status": {
+            "description": "The HTTP status code of the failure.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "reason",
           "status"
         ]
       },
