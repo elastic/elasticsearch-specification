@@ -12232,6 +12232,7 @@ export interface EsqlEsqlQuerySettings {
   wildcards_match_views?: boolean
   wildcards_match_datasets?: boolean
   exemplars?: EsqlEsqlExemplars
+  param_any_value?: string
 }
 
 export interface EsqlEsqlResult {
