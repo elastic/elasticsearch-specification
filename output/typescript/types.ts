@@ -17959,6 +17959,7 @@ export interface MlAnomaly {
   initial_record_score: double
   is_interim: boolean
   job_id: string
+  multi_bucket_impact?: double
   over_field_name?: string
   over_field_value?: string
   partition_field_name?: string
