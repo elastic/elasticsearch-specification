@@ -108634,6 +108634,7 @@
         "type": "object",
         "properties": {
           "enrich_fields": {
+            "description": "The fields in the source indices that the enrich policy adds to incoming documents.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/_types.Fields"
@@ -108641,6 +108642,7 @@
             ]
           },
           "indices": {
+            "description": "A list of one or more source indices that store enrich data as documents.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/_types.Indices"
@@ -108648,6 +108650,7 @@
             ]
           },
           "match_field": {
+            "description": "The field in the source indices that is used to match incoming documents.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/_types.Field"

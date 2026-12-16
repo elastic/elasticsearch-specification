@@ -175340,6 +175340,7 @@
       },
       "properties": [
         {
+          "description": "The fields in the source indices that the enrich policy adds to incoming documents.",
           "name": "enrich_fields",
           "required": true,
           "type": {
@@ -175351,6 +175352,7 @@
           }
         },
         {
+          "description": "A list of one or more source indices that store enrich data as documents.",
           "name": "indices",
           "required": true,
           "type": {
@@ -175362,6 +175364,7 @@
           }
         },
         {
+          "description": "The field in the source indices that is used to match incoming documents.",
           "name": "match_field",
           "required": true,
           "type": {
@@ -175406,7 +175409,7 @@
           }
         }
       ],
-      "specLocation": "enrich/_types/Policy.ts#L34-L41"
+      "specLocation": "enrich/_types/Policy.ts#L34-L50"
     },
     {
       "generics": [
