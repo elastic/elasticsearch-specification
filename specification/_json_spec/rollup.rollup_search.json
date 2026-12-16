@@ -42,7 +42,7 @@
     },
     "body": {
       "description": "The search request body",
-      "required": true
+      "required": false
     }
   }
 }
