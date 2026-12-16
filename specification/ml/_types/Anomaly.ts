@@ -83,7 +83,7 @@ export class Anomaly {
    */
   job_id: string
   /**
-   * An indication of how strongly the anomaly is multi bucket or single bucket. The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is purely single bucket and +5.0 means the anomaly is purely multi bucket. This field is not present for population analysis results.
+   * An indication of how strongly the anomaly is multi bucket or single bucket. The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is purely single bucket and +5.0 means the anomaly is purely multi bucket. It is not the same as `anomaly_score_explanation.multi_bucket_impact`, which is an integer. This field is not present for population analysis results.
    */
   multi_bucket_impact?: double
   /**
