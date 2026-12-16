@@ -52,9 +52,14 @@ export class DenseVectorProperty extends PropertyBase {
    * be derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds
    * to a higher ranking.
    *
-   * Defaults to `l2_norm` when `element_type` is `bit` otherwise defaults to `cosine`.
+   * Defaults to:
    *
-   * `bit` vectors only support `l2_norm` as their similarity metric.
+   * - `l2_norm` when `element_type` is `bit`.
+   * - `dot_product` when `element_type` is `byte` and the index type is `bbq_disk`.
+   * - `cosine` otherwise.
+   *
+   * `bit` vectors only support `l2_norm` as their similarity metric. `byte` vectors with the `bbq_disk` index type
+   * do not support `cosine`.
    *
    * This parameter can only be specified when `index` is `true`.
    */
@@ -249,7 +254,8 @@ export enum DenseVectorIndexOptionsType {
   bbq_hnsw,
   /**
    * This utilizes the DiskBBQ algorithm, a version of Inverted Vector File (IVF) that uses BBQ to quantize vectors.
-   * Only supports `element_type` of `float`.
+   * Supports `element_type` of `float` and `bfloat16`, and `byte` on indices created in 9.7.0 or later.
+   * `byte` vectors with `bbq_disk` do not support `cosine` similarity.
    *
    * This not only significantly reduces memory usage, but also allows for indexing and searching of very large datasets that do not fit in memory.
    * Unlike HNSW, this index type loses performance gracefully as the index grows larger than memory.
