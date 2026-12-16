@@ -64,12 +64,26 @@ export class ShardFailure {
 /** @codegen_names bulk, search */
 export type BulkByPaginatedSearchFailure =
   | BulkIndexByScrollFailure
-  | ShardFailure
+  | PaginatedSearchFailure
 
 export class BulkIndexByScrollFailure {
   cause: ErrorCause
   id: Id
   index: IndexName
+  status: integer
+}
+
+/**
+ * A search failure of a delete by query, reindex or update by query request.
+ *
+ * The `index`, `node` and `shard` properties are absent when the failure has no shard information.
+ */
+export class PaginatedSearchFailure {
+  index?: IndexName
+  node?: NodeId
+  reason: ErrorCause
+  shard?: integer
+  /** The HTTP status code of the failure. */
   status: integer
 }
 

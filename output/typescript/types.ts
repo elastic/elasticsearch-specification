@@ -2579,7 +2579,7 @@ export interface AcknowledgedResponseBase {
 
 export type AggregateName = string
 
-export type BulkByPaginatedSearchFailure = BulkIndexByScrollFailure | ShardFailure
+export type BulkByPaginatedSearchFailure = BulkIndexByScrollFailure | PaginatedSearchFailure
 
 export interface BulkIndexByScrollFailure {
   cause: ErrorCause
@@ -3105,6 +3105,14 @@ export type NodeStatsLevel = 'node' | 'indices' | 'shards'
 export type Normalization = 'no' | 'h1' | 'h2' | 'h3' | 'z'
 
 export type OpType = 'index' | 'create'
+
+export interface PaginatedSearchFailure {
+  index?: IndexName
+  node?: NodeId
+  reason: ErrorCause
+  shard?: integer
+  status: integer
+}
 
 export type Password = string
 
@@ -12232,6 +12240,7 @@ export interface EsqlEsqlQuerySettings {
   wildcards_match_views?: boolean
   wildcards_match_datasets?: boolean
   exemplars?: EsqlEsqlExemplars
+  param_any_value?: string
 }
 
 export interface EsqlEsqlResult {
@@ -17959,6 +17968,7 @@ export interface MlAnomaly {
   initial_record_score: double
   is_interim: boolean
   job_id: string
+  multi_bucket_impact?: double
   over_field_name?: string
   over_field_value?: string
   partition_field_name?: string
