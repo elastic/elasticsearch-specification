@@ -13787,7 +13787,7 @@
     "ml.reset_job": {
       "namespace": "ml",
       "public": true,
-      "requestLocation": "specification/ml/reset_job/MlResetJobRequest.ts#L23-L67",
+      "requestLocation": "specification/ml/reset_job/MlResetJobRequest.ts#L23-L69",
       "responseLocation": "specification/ml/reset_job/MlResetJobResponse.ts#L22-L25",
       "requestExamples": {
         "MlResetJobExample1": [
@@ -13804,7 +13804,7 @@
       },
       "okResponseExamples": 0,
       "notInClient": [],
-      "location": "specification/ml/reset_job/MlResetJobRequest.ts#L23-L67",
+      "location": "specification/ml/reset_job/MlResetJobRequest.ts#L23-L69",
       "cells": {
         "Python": 1,
         "JavaScript": 1,
