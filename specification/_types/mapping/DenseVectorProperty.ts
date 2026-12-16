@@ -52,10 +52,14 @@ export class DenseVectorProperty extends PropertyBase {
    * be derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds
    * to a higher ranking.
    *
-   * Defaults to `l2_norm` when `element_type` is `bit` otherwise defaults to `cosine`. When `element_type` is `byte`
-   * and the index type is `bbq_disk`, defaults to `dot_product`.
+   * Defaults to:
    *
-   * `bit` vectors only support `l2_norm` as their similarity metric.
+   * - `l2_norm` when `element_type` is `bit`.
+   * - `dot_product` when `element_type` is `byte` and the index type is `bbq_disk`.
+   * - `cosine` otherwise.
+   *
+   * `bit` vectors only support `l2_norm` as their similarity metric. `byte` vectors with the `bbq_disk` index type
+   * do not support `cosine`.
    *
    * This parameter can only be specified when `index` is `true`.
    */
