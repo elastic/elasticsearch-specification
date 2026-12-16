@@ -248,6 +248,15 @@ esql-query-params,https://www.elastic.co/docs/explore-analyze/query-filter/langu
 esql-returning-localized-results,https://www.elastic.co/docs/explore-analyze/query-filter/languages/esql-rest#esql-locale-param,[use-doc-url],,About using the ES|QL rest API
 esql-timezones,https://www.elastic.co/docs/explore-analyze/query-filter/languages/esql-rest#esql-timezones,[use-doc-url],,About using the ES|QL rest API
 esql-query-settings,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-set-sources,[use-doc-url],,About setting ES|QL query settings
+esql-setting-time-zone,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-time_zone,[use-doc-url],,About the ES|QL time_zone query setting
+esql-setting-approximation,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-approximation,[use-doc-url],,About the ES|QL approximation query setting
+esql-setting-column-metadata,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-column_metadata,[use-doc-url],,About the ES|QL column_metadata query setting
+esql-setting-project-routing,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-project_routing,[use-doc-url],,About the ES|QL project_routing query setting
+esql-setting-unmapped-fields,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-unmapped_fields,[use-doc-url],,About the ES|QL unmapped_fields query setting
+esql-setting-wildcards-match-views,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-wildcards_match_views,[use-doc-url],,About the ES|QL wildcards_match_views query setting
+esql-setting-wildcards-match-datasets,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-wildcards_match_datasets,[use-doc-url],,About the ES|QL wildcards_match_datasets query setting
+esql-setting-exemplars,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-exemplars,[use-doc-url],,About the ES|QL exemplars query setting
+esql-setting-param-any-value,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-param_any_value,[use-doc-url],,About the ES|QL param_any_value query setting
 esql-get-query,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-esql-get-query,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-esql-get-query,,About a specific running ES|QL
 esql-list-queries,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-esql-list-queries,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-esql-list-queries,,More about running ES|QL queries
 esql-get-view,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-esql-get-view,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-esql-get-view,,Get an ES|QL view
