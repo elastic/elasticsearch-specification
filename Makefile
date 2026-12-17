@@ -90,17 +90,14 @@ generate-language-examples:
 lint:
 	@npm run lint --prefix specification
 
-# The shared Elastic ruleset that the openapi/lint action in elastic/docs-actions runs in CI
-OPENAPI_RULESET := https://raw.githubusercontent.com/elastic/docs-actions/v1/openapi/lint/ruleset.yaml
+lint-docs: ## Lint the OpenAPI documents after overlays
+	@npx @redocly/cli lint "output/openapi/elasticsearch-*.json" --config "docs/linters/redocly.yaml" --format stylish --max-problems 500
 
-lint-docs: ## Lint the OpenAPI documents with the shared Elastic ruleset (shows errors only)
-	@npx spectral lint "output/openapi/elasticsearch-*.json" --ruleset "$(OPENAPI_RULESET)" --display-only-failures
+lint-docs-stateful: ## Lint only the elasticsearch-openapi-docs-api-explorer.json file
+	@npx @redocly/cli lint "output/openapi/elasticsearch-openapi-docs-api-explorer.json" --config "docs/linters/redocly.yaml" --format stylish --max-problems 500
 
-lint-docs-stateful: ## Lint only the Elasticsearch API Explorer document
-	@npx spectral lint "output/openapi/elasticsearch-openapi-docs-api-explorer.json" --ruleset "$(OPENAPI_RULESET)"
-
-lint-docs-serverless: ## Lint only the Elasticsearch Serverless API Explorer document
-	@npx spectral lint "output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json" --ruleset "$(OPENAPI_RULESET)"
+lint-docs-serverless: ## Lint only the serverless OpenAPI document after overlays
+	@npx @redocly/cli lint "output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json" --config "docs/linters/redocly.yaml" --format stylish --max-problems 500
 
 contrib: | lint generate compile license-check spec-format-fix transform-to-openapi filter-for-serverless lint-docs ## Pre contribution target
 

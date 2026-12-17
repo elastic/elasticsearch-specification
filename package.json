@@ -3,13 +3,11 @@
     "transform-to-openapi": "npm run transform-to-openapi --prefix compiler --"
   },
   "dependencies": {
+    "@redocly/cli": "^1.34.24",
     "simple-git": "^3.36.0"
   },
   "version": "overlay",
   "overrides": {
     "js-yaml": "4.3.2"
-  },
-  "devDependencies": {
-    "@stoplight/spectral-cli": "6.17.1"
   }
 }
