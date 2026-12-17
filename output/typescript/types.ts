@@ -14741,7 +14741,6 @@ export interface IndicesUpdateAliasesAddAction {
   is_write_index?: boolean
   routing?: string
   search_routing?: string
-  must_exist?: boolean
 }
 
 export interface IndicesUpdateAliasesRemoveAction {
@@ -14755,7 +14754,6 @@ export interface IndicesUpdateAliasesRemoveAction {
 export interface IndicesUpdateAliasesRemoveIndexAction {
   index?: IndexName
   indices?: Indices
-  must_exist?: boolean
 }
 
 export interface IndicesUpdateAliasesRequest extends RequestBase {
