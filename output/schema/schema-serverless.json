@@ -41411,7 +41411,7 @@
         "kind": "properties",
         "properties": [
           {
-            "description": "Query in the Lucene query string syntax.",
+            "description": "The query to validate, written in Query DSL.",
             "name": "query",
             "required": false,
             "type": {
