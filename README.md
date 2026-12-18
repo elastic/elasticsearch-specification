@@ -78,6 +78,11 @@ $ make overlay-api-explorer
 
 Overlays, such as tags, titles, descriptions and security schemes, go in the files in `docs/overlays`.
 
+`make overlay-api-explorer` applies the overlays with the [BinkyLabs OpenAPI Overlays CLI](https://github.com/BinkyLabs/openapi-overlays-dotnet),
+which needs the [.NET SDK](https://dotnet.microsoft.com/download) 8 or later. The tool version is pinned in
+`.config/dotnet-tools.json`, and `dotnet tool restore` installs it. In CI, the shared `openapi/overlay` action from
+`elastic/docs-actions` applies the same overlays.
+
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md)

@@ -1,6 +1,6 @@
 name: Build OpenAPI docs specs
 description: >
-  Install dependencies and build the overlayed docs-ready OpenAPI spec. `make overlay-api-explorer` writes the
+  Install dependencies and build the overlayed docs-ready OpenAPI spec. The overlay step writes the
   API Explorer spec to output/openapi/elasticsearch-openapi-docs-api-explorer.json.
 
 runs:
@@ -21,6 +21,9 @@ runs:
       shell: bash
       run: make transform-to-openapi-for-docs
 
-    - name: Apply OpenAPI overlays
-      shell: bash
-      run: make overlay-api-explorer
+    - name: Apply stack overlays
+      uses: elastic/docs-actions/openapi/overlay@v1
+      with:
+        spec-path: output/openapi/elasticsearch-openapi-docs.json
+        output-path: output/openapi/elasticsearch-openapi-docs-api-explorer.json
+        overlays: docs/overlays/elasticsearch-openapi-overlays.yaml docs/overlays/elasticsearch-shared-overlays.yaml
