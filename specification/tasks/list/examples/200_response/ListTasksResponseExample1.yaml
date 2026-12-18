@@ -1,4 +1,4 @@
-# summary:
+summary: Get more information about tasks
 description: >
   A successful response from `GET _tasks?actions=*search&detailed`
   The `detailed` parameter affects the `description` field, which contains human readable text that identifies the particular request that the task is performing.
