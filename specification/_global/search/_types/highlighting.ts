@@ -151,9 +151,13 @@ export class HighlightBase {
 
 export class Highlight extends HighlightBase {
   encoder?: HighlighterEncoder
-  fields:
-    | SingleKeyDictionary<Field, HighlightField>
-    | SingleKeyDictionary<Field, HighlightField>[]
+  /**
+   * The fields to retrieve highlights for.
+   * You can use wildcards to specify fields.
+   * Elasticsearch highlights the fields in the order that they are sent, but JSON objects are unordered.
+   * To be explicit about the order in which the fields are highlighted, specify the fields as an array of objects with one field each.
+   */
+  fields: HighlightFields
 }
 
 export enum HighlighterEncoder {
@@ -195,3 +199,8 @@ export class HighlightField extends HighlightBase {
   fragment_offset?: integer
   matched_fields?: Fields
 }
+
+/** @codegen_names dict, array */
+export type HighlightFields =
+  | Dictionary<Field, HighlightField>
+  | SingleKeyDictionary<Field, HighlightField>[]
