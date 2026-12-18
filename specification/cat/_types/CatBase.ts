@@ -306,7 +306,7 @@ export enum CatAnomalyDetectorColumn {
   'model.failed_category_count',
   /**
    * The number of categories that match more than 1% of categorized documents.
-   * @aliases mfcc, modelFrequentCategoryCount
+   * @aliases modelFrequentCategoryCount
    */
   'model.frequent_category_count',
   /**
