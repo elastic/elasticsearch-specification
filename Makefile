@@ -41,7 +41,7 @@ setup:	## Install dependencies for contrib target
 	@npm install --prefix typescript-generator
 	@npm install --prefix validator
 	@npm install --prefix specification
-	@npm install @redocly/cli bump-cli
+	@npm install
 	@npm install --prefix docs/examples
 
 clean-dep:	## Clean npm dependencies
@@ -71,15 +71,10 @@ filter-for-serverless: ## Generate the serverless version from the compiled sche
 dump-routes: ## Create a new schema with all generics expanded
 	@npm run dump-routes --prefix compiler
 
-overlay-api-explorer: ## Apply overlays to OpenAPI documents for API Explorer
-	@npx bump overlay "output/openapi/elasticsearch-serverless-openapi-docs.json" "docs/overlays/elasticsearch-serverless-openapi-overlays.yaml" > "output/openapi/elasticsearch-serverless-openapi-docs.ae-tmp1.json"
-	@npx bump overlay "output/openapi/elasticsearch-serverless-openapi-docs.ae-tmp1.json" "docs/overlays/elasticsearch-shared-overlays.yaml" > "output/openapi/elasticsearch-serverless-openapi-docs.ae-tmp2.json"
-	@npx @redocly/cli bundle output/openapi/elasticsearch-serverless-openapi-docs.ae-tmp2.json --ext json -o output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json
-	@npx bump overlay "output/openapi/elasticsearch-openapi-docs.json" "docs/overlays/elasticsearch-openapi-overlays.yaml" > "output/openapi/elasticsearch-openapi-docs.ae-tmp1.json"
-	@npx bump overlay "output/openapi/elasticsearch-openapi-docs.ae-tmp1.json" "docs/overlays/elasticsearch-shared-overlays.yaml" > "output/openapi/elasticsearch-openapi-docs.ae-tmp2.json"
-	@npx @redocly/cli bundle output/openapi/elasticsearch-openapi-docs.ae-tmp2.json --ext json -o output/openapi/elasticsearch-openapi-docs-api-explorer.json
-	rm output/openapi/elasticsearch-serverless-openapi-docs.ae-tmp*.json
-	rm output/openapi/elasticsearch-openapi-docs.ae-tmp*.json
+overlay-api-explorer: ## Apply overlays to OpenAPI documents for API Explorer (needs the .NET SDK)
+	@dotnet tool restore
+	@dotnet clio apply "output/openapi/elasticsearch-serverless-openapi-docs.json" --overlay "docs/overlays/elasticsearch-serverless-openapi-overlays.yaml" --overlay "docs/overlays/elasticsearch-shared-overlays.yaml" --output "output/openapi/elasticsearch-serverless-openapi-docs-api-explorer.json" --force
+	@dotnet clio apply "output/openapi/elasticsearch-openapi-docs.json" --overlay "docs/overlays/elasticsearch-openapi-overlays.yaml" --overlay "docs/overlays/elasticsearch-shared-overlays.yaml" --output "output/openapi/elasticsearch-openapi-docs-api-explorer.json" --force
 
 generate-language-examples:
 	@npm update --prefix docs/examples @elastic/request-converter @elastic/request-converter-dotnet
