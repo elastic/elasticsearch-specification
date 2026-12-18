@@ -70,19 +70,18 @@ To generate the JSON representation that is used for documentation purposes, the
 # Generate the OpenAPI files
 $ make transform-to-openapi-for-docs
 
-# Apply fixes for Bump.sh
-$ make overlay-docs
-
-# Or apply fixes for API Explorer, which keeps the schema detail Bump.sh cannot render
+# Apply the overlays for API Explorer
 $ make overlay-api-explorer
 
 # The generated output can be found in ./output/openapi/
 ```
 
-Overlays that only exist because Bump.sh cannot render some schema detail, such as removing a long `oneOf` or `enum`,
-go in `docs/overlays/elasticsearch-shared-bump-overlays.yaml` or `docs/overlays/elasticsearch-openapi-bump-overlays.yaml`.
-Every other overlay, such as tags, titles, descriptions and security schemes, goes in the other overlay files, which
-both builds apply.
+Overlays, such as tags, titles, descriptions and security schemes, go in the files in `docs/overlays`.
+
+`make overlay-api-explorer` applies the overlays with the [BinkyLabs OpenAPI Overlays CLI](https://github.com/BinkyLabs/openapi-overlays-dotnet),
+which needs the [.NET SDK](https://dotnet.microsoft.com/download) 8 or later. The tool version is pinned in
+`.config/dotnet-tools.json`, and `dotnet tool restore` installs it. In CI, the shared `openapi/overlay` action from
+`elastic/docs-actions` applies the same overlays.
 
 ## Specification Viewer
 
