@@ -398,7 +398,8 @@ impl ExternalDocument for Property {
 pub enum ServerDefault {
     Boolean(bool),
     String(String),
-    Number(f64),
+    // serde_json::Number keeps integers as integers, so a default of 100 is not written as 100.0
+    Number(serde_json::Number),
     StringArray(Vec<String>),
     NumberArray(Vec<String>),
 }
