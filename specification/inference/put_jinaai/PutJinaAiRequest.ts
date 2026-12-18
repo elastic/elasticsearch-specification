@@ -29,12 +29,12 @@ import {
 import { InferenceChunkingSettings } from '@inference/_types/Services'
 
 /**
- * Create an JinaAI inference endpoint.
+ * Create a JinaAI inference endpoint.
  *
- * Create an inference endpoint to perform an inference task with the `jinaai` service.
+ * Creates an inference endpoint that connects to the hosted Jina API (`"service": "jinaai"`) using a Jina AI API key.
+ * For Elastic-managed hosting without managing a Jina AI API key, use [Elastic Inference Service (EIS)](https://www.elastic.co/docs/explore-analyze/elastic-inference/eis) with `"service": "elastic"`.
  *
- * To review the available `rerank` models, refer to <https://jina.ai/reranker>.
- * To review the available `embedding` and `text_embedding` models, refer to <https://jina.ai/embeddings/>.
+ * For available Jina models, deployment options, and supported task types (`embedding`, `text_embedding`, and `rerank`), refer to the [Jina models](https://www.elastic.co/docs/explore-analyze/machine-learning/nlp/ml-nlp-jina) documentation.
  * @rest_spec_name inference.put_jinaai
  * @availability stack since=8.18.0 stability=stable visibility=public
  * @availability serverless stability=stable visibility=public
@@ -70,7 +70,7 @@ export interface Request extends RequestBase {
   body: {
     /**
      * The chunking configuration object.
-     * Applies only to the `embedding` and text_embedding` task types.
+     * Applies only to the `embedding` and `text_embedding` task types.
      * Not applicable to the `rerank` task type.
      * @ext_doc_id inference-chunking
      */

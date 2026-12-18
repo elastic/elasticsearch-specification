@@ -1997,9 +1997,8 @@ export class JinaAIServiceSettings {
    */
   rate_limit?: RateLimitSetting
   /**
-   * For an `embedding` or `text_embedding` task, the similarity measure. One of cosine, dot_product, l2_norm.
-   * The default values varies with the embedding type.
-   * For example, a float embedding type uses a `dot_product` similarity measure by default.
+   * For an `embedding` or `text_embedding` task, the similarity measure. One of `cosine`, `dot_product`, `l2_norm`.
+   * The default value varies with the embedding type: `cosine` for `float` embeddings, and `l2_norm` for `bit` and `binary` embeddings.
    */
   similarity?: JinaAISimilarityType
   /**
@@ -2046,9 +2045,12 @@ export class JinaAITaskSettings {
    * For an `embedding` or `text_embedding` task, controls when text is split into chunks.
    * When set to `true`, a request from Elasticsearch contains only chunks related to a single document. Instead of batching chunks across documents, Elasticsearch sends them in separate requests. This ensures that chunk embeddings retain context from the entire document, improving semantic quality.
    *
-   * If a document exceeds the model's context limits, or if the document contains non-text inputs (relevant when using the multimodal `embedding` task), late chunking is automatically disabled for that document only and standard chunking is used instead.
+   * Supported only for models whose Jina API schema supports late chunking (for example, `jina-embeddings-v3`, not `jina-embeddings-v5` models).
+   *
+   * If a document exceeds the model's context limits (5,500 words), or if the document contains non-text inputs (relevant when using the multimodal `embedding` task), late chunking is automatically disabled for that document only and standard chunking is used instead.
    *
    * If not specified, defaults to `false`.
+   * @ext_doc_id jina-late-chunking
    */
   late_chunking?: boolean
   /**
