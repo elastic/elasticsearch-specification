@@ -115613,7 +115613,6 @@
         },
         {
           "aliases": [
-            "mfcc",
             "modelFrequentCategoryCount"
           ],
           "description": "The number of categories that match more than 1% of categorized documents.",
