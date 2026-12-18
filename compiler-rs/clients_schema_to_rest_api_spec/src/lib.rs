@@ -214,7 +214,7 @@ fn convert_parameter(property: &Property, types: &IndexMap<TypeName, TypeDefinit
 
     let mut default = property.server_default.as_ref().map(|default| match default {
         clients_schema::ServerDefault::String(s) => serde_json::Value::String(s.clone()),
-        clients_schema::ServerDefault::Number(n) => serde_json::Value::from(*n as i64),
+        clients_schema::ServerDefault::Number(n) => serde_json::Value::from(n.as_f64().unwrap_or_default() as i64),
         clients_schema::ServerDefault::Boolean(b) => serde_json::Value::Bool(*b),
         clients_schema::ServerDefault::StringArray(arr) => {
             serde_json::Value::Array(arr.iter().map(|s| serde_json::Value::String(s.clone())).collect())
