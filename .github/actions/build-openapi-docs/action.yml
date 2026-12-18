@@ -1,14 +1,7 @@
 name: Build OpenAPI docs specs
 description: >
-  Install dependencies and build the overlayed docs-ready OpenAPI spec. The default `overlay-docs` target writes
-  the Bump.sh spec to output/openapi/elasticsearch-openapi-docs-final.json; `overlay-api-explorer` writes the API
-  Explorer spec to output/openapi/elasticsearch-openapi-docs-api-explorer.json.
-
-inputs:
-  overlay-target:
-    description: 'The make target that applies the overlays: overlay-docs (Bump.sh) or overlay-api-explorer'
-    required: false
-    default: 'overlay-docs'
+  Install dependencies and build the overlayed docs-ready OpenAPI spec. The overlay step writes the
+  API Explorer spec to output/openapi/elasticsearch-openapi-docs-api-explorer.json.
 
 runs:
   using: composite
@@ -28,8 +21,9 @@ runs:
       shell: bash
       run: make transform-to-openapi-for-docs
 
-    - name: Apply OpenAPI overlays
-      shell: bash
-      env:
-        OVERLAY_TARGET: ${{ inputs.overlay-target }}
-      run: make "$OVERLAY_TARGET"
+    - name: Apply stack overlays
+      uses: elastic/docs-actions/openapi/overlay@v1
+      with:
+        spec-path: output/openapi/elasticsearch-openapi-docs.json
+        output-path: output/openapi/elasticsearch-openapi-docs-api-explorer.json
+        overlays: docs/overlays/elasticsearch-openapi-overlays.yaml docs/overlays/elasticsearch-shared-overlays.yaml
