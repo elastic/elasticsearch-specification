@@ -61,15 +61,7 @@ transform-to-openapi-for-docs: ## Generate the OpenAPI definition tailored for A
 dump-routes: ## Create a new schema with all generics expanded
 	@npm run dump-routes --prefix compiler
 
-overlay-docs: ## Apply overlays to OpenAPI documents for Bump.sh
-	@npx bump overlay "output/openapi/elasticsearch-openapi-docs.json" "docs/overlays/elasticsearch-openapi-overlays.yaml" > "output/openapi/elasticsearch-openapi-docs.tmp1.json"
-	@npx bump overlay "output/openapi/elasticsearch-openapi-docs.tmp1.json" "docs/overlays/elasticsearch-shared-overlays.yaml" > "output/openapi/elasticsearch-openapi-docs.tmp2.json"
-	@npx bump overlay "output/openapi/elasticsearch-openapi-docs.tmp2.json" "docs/overlays/elasticsearch-openapi-bump-overlays.yaml" > "output/openapi/elasticsearch-openapi-docs.tmp3.json"
-	@npx bump overlay "output/openapi/elasticsearch-openapi-docs.tmp3.json" "docs/overlays/elasticsearch-shared-bump-overlays.yaml" > "output/openapi/elasticsearch-openapi-docs.tmp4.json"
-	@npx @redocly/cli bundle output/openapi/elasticsearch-openapi-docs.tmp4.json --ext json -o output/openapi/elasticsearch-openapi-docs-final.json
-	rm output/openapi/elasticsearch-openapi-docs.tmp*.json
-
-overlay-api-explorer: ## Apply overlays to OpenAPI documents for API Explorer, keeping the schema detail the Bump.sh-only overlays remove
+overlay-api-explorer: ## Apply overlays to OpenAPI documents for API Explorer
 	@npx bump overlay "output/openapi/elasticsearch-openapi-docs.json" "docs/overlays/elasticsearch-openapi-overlays.yaml" > "output/openapi/elasticsearch-openapi-docs.ae-tmp1.json"
 	@npx bump overlay "output/openapi/elasticsearch-openapi-docs.ae-tmp1.json" "docs/overlays/elasticsearch-shared-overlays.yaml" > "output/openapi/elasticsearch-openapi-docs.ae-tmp2.json"
 	@npx @redocly/cli bundle output/openapi/elasticsearch-openapi-docs.ae-tmp2.json --ext json -o output/openapi/elasticsearch-openapi-docs-api-explorer.json
@@ -87,8 +79,8 @@ generate-language-examples-with-java:
 lint-docs: ## Lint the OpenAPI documents after overlays
 	@npx @redocly/cli lint "output/openapi/elasticsearch-*.json" --config "docs/linters/redocly.yaml" --format stylish --max-problems 500
 
-lint-docs-stateful: ## Lint only the elasticsearch-openapi-docs-final.json file
-	@npx @redocly/cli lint "output/openapi/elasticsearch-openapi-docs-final.json" --config "docs/linters/redocly.yaml" --format stylish --max-problems 500
+lint-docs-stateful: ## Lint only the elasticsearch-openapi-docs-api-explorer.json file
+	@npx @redocly/cli lint "output/openapi/elasticsearch-openapi-docs-api-explorer.json" --config "docs/linters/redocly.yaml" --format stylish --max-problems 500
 
 contrib: | generate license-check spec-format-fix transform-to-openapi lint-docs ## Pre contribution target
 

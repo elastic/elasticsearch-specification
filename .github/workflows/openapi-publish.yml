@@ -33,11 +33,8 @@ jobs:
         with:
           persist-credentials: false
 
-      # The bucket feeds API Explorer, which renders the schema detail the Bump.sh-only overlays remove.
       - name: Build OpenAPI docs specs
         uses: ./.github/actions/build-openapi-docs
-        with:
-          overlay-target: overlay-api-explorer
 
       - name: Lint stateful spec
         uses: elastic/docs-actions/openapi/lint@v1

@@ -29,4 +29,4 @@ jobs:
       - name: Lint stateful spec
         uses: elastic/docs-actions/openapi/lint@v1
         with:
-          spec-path: output/openapi/elasticsearch-openapi-docs-final.json
+          spec-path: output/openapi/elasticsearch-openapi-docs-api-explorer.json
