@@ -113,8 +113,9 @@ accepts one string. The form on the wire is the same, but the clients give `Indi
 client writes `*` as `_all`. `Fields`, `Ids`, `Names` and the other plural aliases are unions of one value and an array,
 so use them only where the parser accepts the one value.
 
-**Null.** Add `| null` only when the parser accepts an explicit null with a meaning, such as a reset to the default,
-or when `toXContent` writes a null value. An absent field is an optional property.
+**Null.** Use `WithNullValue<T>` when the parser accepts an explicit null whose meaning differs from an absent field,
+such as a reset to the default or the removal of a value. Add `| null` only when the parser accepts a null that means
+the same as an absent field, or when `toXContent` writes a null value. An absent field is an optional property.
 
 **Stringified values.** Use `Stringified<T>` only for a response field that Elasticsearch can write as a string, as
 the cat APIs and some settings do. Check the `toXContent` call. Do not use it because an example in the documentation
