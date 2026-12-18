@@ -34,6 +34,9 @@ one method. A route that the handler marks as deprecated gets a `deprecation` en
 checks this against the `urls` block, so the `urls` block must be correct first. Use a list alias such as `Indices` or
 `Names` when the handler splits the value on commas.
 
+**Name.** `@rest_spec_name` is the name of the API in the REST API specification of Elasticsearch, the file name in
+`rest-api-spec/src/main/resources/rest-api-spec/api/` without `.json`, when that file exists.
+
 **Query parameters.** List each parameter that the handler reads with `request.param` or one of the `paramAs`
 methods, and no others. Parameters that all endpoints share, such as `error_trace`, `filter_path`, `human` and
 `pretty`, belong to `CommonQueryParameters`. Look at helper methods too: the handler can read `allow_no_indices`,
@@ -111,7 +114,8 @@ example with `IndexNameExpressionResolver`. For a list of names or patterns wher
 the index privileges of the security APIs, use `IndexName[]`, or `IndexName | IndexName[]` in full when the parser also
 accepts one string. The form on the wire is the same, but the clients give `Indices` a behavior of its own: the .NET
 client writes `*` as `_all`. `Fields`, `Ids`, `Names` and the other plural aliases are unions of one value and an array,
-so use them only where the parser accepts the one value.
+so use them only where the parser accepts the one value. A version number of Elasticsearch, or of another product, is
+a `VersionString`, not a `string`.
 
 **Null.** Add `| null` only when the parser accepts an explicit null with a meaning, such as a reset to the default,
 or when `toXContent` writes a null value. An absent field is an optional property.
@@ -121,7 +125,15 @@ the cat APIs and some settings do. Check the `toXContent` call. Do not use it be
 has quotes around a number.
 
 **Property availability.** A property that a later version added gets `@availability` with that version in `since`.
-The version check in the serialization code of the class shows when the field was added.
+Find the commit that added the field, check that it is on the release branch and not on the branch before, and take
+the first release tag that contains it. A field behind a later transport version can first appear in a patch release.
+A property is in Serverless when its endpoint is, unless the source puts it behind a feature flag or limits it to
+stateful clusters. Then do not add `@availability serverless` to it.
+
+**Where a type is used.** A property that you add to a type reaches each use of that type, and each class that
+`implements OverloadOf` it, because an overload inherits each property that it does not define again. Search
+`specification/` for the type before you add a property. Do not add a property that Elasticsearch only returns to a
+type that is also a request body. Add it to the response type or to an `OverloadOf` class.
 
 ### Shapes
 
