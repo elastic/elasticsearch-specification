@@ -4040,7 +4040,7 @@
                   },
                   "max_outstanding_read_requests": {
                     "description": "The maximum number of outstanding reads requests from the remote cluster.",
-                    "default": 12.0,
+                    "default": 12,
                     "type": "number"
                   },
                   "settings": {
@@ -4052,7 +4052,7 @@
                   },
                   "max_outstanding_write_requests": {
                     "description": "The maximum number of outstanding reads requests from the remote cluster.",
-                    "default": 9.0,
+                    "default": 9,
                     "type": "number"
                   },
                   "read_poll_timeout": {
@@ -4066,7 +4066,7 @@
                   },
                   "max_read_request_operation_count": {
                     "description": "The maximum number of operations to pull per read from the remote cluster.",
-                    "default": 5120.0,
+                    "default": 5120,
                     "type": "number"
                   },
                   "max_read_request_size": {
@@ -4089,7 +4089,7 @@
                   },
                   "max_write_buffer_count": {
                     "description": "The maximum number of operations that can be queued for writing. When this limit is reached, reads from the remote cluster will be deferred until the number of queued operations goes below the limit.",
-                    "default": 2147483647.0,
+                    "default": 2147483647,
                     "type": "number"
                   },
                   "max_write_buffer_size": {
@@ -4103,7 +4103,7 @@
                   },
                   "max_write_request_operation_count": {
                     "description": "The maximum number of operations per bulk write request executed on the follower.",
-                    "default": 5120.0,
+                    "default": 5120,
                     "type": "number"
                   },
                   "max_write_request_size": {
@@ -7231,7 +7231,7 @@
             "description": "Starting offset",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -7242,7 +7242,7 @@
             "description": "Specifies a max number of results to get",
             "deprecated": false,
             "schema": {
-              "default": 100.0,
+              "default": 100,
               "type": "number"
             },
             "style": "form"
@@ -7771,7 +7771,7 @@
             "description": "Starting offset",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -7782,7 +7782,7 @@
             "description": "Specifies a max number of results to get",
             "deprecated": false,
             "schema": {
-              "default": 100.0,
+              "default": 100,
               "type": "number"
             },
             "style": "form"
@@ -10625,7 +10625,7 @@
             "description": "Skips the specified number of documents.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -10699,7 +10699,7 @@
             "description": "The maximum number of documents to delete per second, across the entire delete-by-query operation (including slices).\nIt can be either `-1` to turn off throttling or any decimal number like `1.7` or `12` to throttle to that level.",
             "deprecated": false,
             "schema": {
-              "default": -1.0,
+              "default": -1,
               "type": "number"
             },
             "style": "form"
@@ -10741,7 +10741,7 @@
             "description": "The size of the scroll request that powers the operation.",
             "deprecated": false,
             "schema": {
-              "default": 1000.0,
+              "default": 1000,
               "type": "number"
             },
             "style": "form"
@@ -30609,7 +30609,7 @@
             "description": "The maximum number of documents to index per second, across the entire reindex operation (including slices).\nIt can be either `-1` to turn off throttling or any decimal number like `1.7` or `12` to throttle to that level.",
             "deprecated": false,
             "schema": {
-              "default": -1.0,
+              "default": -1,
               "type": "number"
             },
             "style": "form"
@@ -32162,7 +32162,7 @@
                   },
                   "max_num_threads": {
                     "description": "The maximum number of threads to be used by the analysis. Using more\nthreads may decrease the time necessary to complete the analysis at the\ncost of using more CPU. Note that the process may use additional threads\nfor operational functionality other than the analysis itself.",
-                    "default": 1.0,
+                    "default": 1,
                     "type": "number"
                   },
                   "_meta": {
@@ -32602,7 +32602,7 @@
                   },
                   "scroll_size": {
                     "description": "The size parameter that is used in Elasticsearch searches when the datafeed does not use aggregations.\nThe maximum value is the value of `index.max_result_window`, which is 10,000 by default.",
-                    "default": 1000.0,
+                    "default": 1000,
                     "type": "number"
                   },
                   "headers": {
@@ -33401,7 +33401,7 @@
                   },
                   "daily_model_snapshot_retention_after_days": {
                     "description": "Advanced configuration option, which affects the automatic removal of old model snapshots for this job. It specifies a period of time (in days) after which only the first snapshot per day is retained. This period is relative to the timestamp of the most recent snapshot for this job. Valid values range from 0 to `model_snapshot_retention_days`.",
-                    "default": 1.0,
+                    "default": 1,
                     "type": "number"
                   },
                   "data_description": {
@@ -33449,7 +33449,7 @@
                   },
                   "model_snapshot_retention_days": {
                     "description": "Advanced configuration option, which affects the automatic removal of old model snapshots for this job. It specifies the maximum period of time (in days) that snapshots are retained. This period is relative to the timestamp of the most recent snapshot for this job. By default, snapshots ten days older than the newest snapshot are deleted.",
-                    "default": 10.0,
+                    "default": 10,
                     "type": "number"
                   },
                   "renormalization_window_days": {
@@ -35009,7 +35009,7 @@
             "description": "Skips the specified number of events.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -35030,7 +35030,7 @@
             "description": "Specifies the maximum number of events to obtain.",
             "deprecated": false,
             "schema": {
-              "default": 100.0,
+              "default": 100,
               "type": "number"
             },
             "style": "form"
@@ -37726,7 +37726,7 @@
             "description": "The number of model allocations on each node where the model is deployed.\nAll allocations on a node share the same copy of the model in memory but use\na separate set of threads to evaluate the model.\nIncreasing this value generally increases the throughput.\nIf this setting is greater than the number of hardware threads\nit will automatically be changed to a value less than the number of hardware threads.\nIf adaptive_allocations is enabled, do not set this value, because it’s automatically set.",
             "deprecated": false,
             "schema": {
-              "default": 1.0,
+              "default": 1,
               "type": "number"
             },
             "style": "form"
@@ -37747,7 +37747,7 @@
             "description": "Specifies the number of inference requests that are allowed in the queue. After the number of requests exceeds\nthis value, new requests are rejected with a 429 error.",
             "deprecated": false,
             "schema": {
-              "default": 1024.0,
+              "default": 1024,
               "type": "number"
             },
             "style": "form"
@@ -37758,7 +37758,7 @@
             "description": "Sets the number of threads used by each model allocation during inference. This generally increases\nthe inference speed. The inference process is a compute-bound process; any number\ngreater than the number of available hardware threads on the machine does not increase the\ninference speed. If this setting is greater than the number of hardware threads\nit will automatically be changed to a value less than the number of hardware threads.",
             "deprecated": false,
             "schema": {
-              "default": 1.0,
+              "default": 1,
               "type": "number"
             },
             "style": "form"
@@ -38249,7 +38249,7 @@
                   },
                   "max_num_threads": {
                     "description": "The maximum number of threads to be used by the analysis. Using more\nthreads may decrease the time necessary to complete the analysis at the\ncost of using more CPU. Note that the process may use additional threads\nfor operational functionality other than the analysis itself.",
-                    "default": 1.0,
+                    "default": 1,
                     "type": "number"
                   },
                   "allow_lazy_start": {
@@ -38537,7 +38537,7 @@
                   },
                   "scroll_size": {
                     "description": "The size parameter that is used in Elasticsearch searches when the datafeed does not use aggregations.\nThe maximum value is the value of `index.max_result_window`.",
-                    "default": 1000.0,
+                    "default": 1000,
                     "type": "number"
                   }
                 }
@@ -38863,12 +38863,12 @@
                   },
                   "daily_model_snapshot_retention_after_days": {
                     "description": "Advanced configuration option, which affects the automatic removal of old\nmodel snapshots for this job. It specifies a period of time (in days)\nafter which only the first snapshot per day is retained. This period is\nrelative to the timestamp of the most recent snapshot for this job. Valid\nvalues range from 0 to `model_snapshot_retention_days`. For jobs created\nbefore version 7.8.0, the default value matches\n`model_snapshot_retention_days`.",
-                    "default": 1.0,
+                    "default": 1,
                     "type": "number"
                   },
                   "model_snapshot_retention_days": {
                     "description": "Advanced configuration option, which affects the automatic removal of old\nmodel snapshots for this job. It specifies the maximum period of time (in\ndays) that snapshots are retained. This period is relative to the\ntimestamp of the most recent snapshot for this job.",
-                    "default": 10.0,
+                    "default": 10,
                     "type": "number"
                   },
                   "renormalization_window_days": {
@@ -39195,7 +39195,7 @@
             "description": "The number of model allocations on each node where the model is deployed.\nAll allocations on a node share the same copy of the model in memory but use\na separate set of threads to evaluate the model.\nIncreasing this value generally increases the throughput.\nIf this setting is greater than the number of hardware threads\nit will automatically be changed to a value less than the number of hardware threads.",
             "deprecated": false,
             "schema": {
-              "default": 1.0,
+              "default": 1,
               "type": "number"
             },
             "style": "form"
@@ -39209,7 +39209,7 @@
                 "properties": {
                   "number_of_allocations": {
                     "description": "The number of model allocations on each node where the model is deployed.\nAll allocations on a node share the same copy of the model in memory but use\na separate set of threads to evaluate the model.\nIncreasing this value generally increases the throughput.\nIf this setting is greater than the number of hardware threads\nit will automatically be changed to a value less than the number of hardware threads.\nIf adaptive_allocations is enabled, do not set this value, because it’s automatically set.",
-                    "default": 1.0,
+                    "default": 1,
                     "type": "number"
                   },
                   "adaptive_allocations": {
@@ -41013,7 +41013,7 @@
             "description": "Maximum number of concurrent shard requests that each sub-search request executes per node.",
             "deprecated": false,
             "schema": {
-              "default": 5.0,
+              "default": 5,
               "type": "number"
             },
             "style": "form"
@@ -42994,7 +42994,7 @@
             "description": "The offset from the first result to fetch.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -43005,7 +43005,7 @@
             "description": "The maximum number of results to retrieve.",
             "deprecated": false,
             "schema": {
-              "default": 100.0,
+              "default": 100,
               "type": "number"
             },
             "style": "form"
@@ -45126,7 +45126,7 @@
             "description": "Starting offset.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -53569,7 +53569,7 @@
             "description": "Numeric offset to start pagination from based on the snapshots matching this request. Using a non-zero value for this parameter is mutually exclusive with using the after parameter. Defaults to 0.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "x-state": "Generally available; Added in 7.15.0",
@@ -53581,7 +53581,7 @@
             "description": "The maximum number of snapshots to return.\nThe default is -1, which means to return all that match the request without limit.",
             "deprecated": false,
             "schema": {
-              "default": -1.0,
+              "default": -1,
               "type": "number"
             },
             "x-state": "Generally available; Added in 7.14.0",
@@ -54116,7 +54116,7 @@
             "description": "The total number of blobs to write to the repository during the test.\nFor realistic experiments, set this parameter to at least `2000`.",
             "deprecated": false,
             "schema": {
-              "default": 100.0,
+              "default": 100,
               "type": "number"
             },
             "style": "form"
@@ -54139,7 +54139,7 @@
             "description": "The number of operations to run concurrently during the test.\nFor realistic experiments, leave this parameter unset.",
             "deprecated": false,
             "schema": {
-              "default": 10.0,
+              "default": 10,
               "type": "number"
             },
             "style": "form"
@@ -54161,7 +54161,7 @@
             "description": "The number of nodes on which to perform an early read operation while writing each blob.\nEarly read operations are only rarely performed.\nFor realistic experiments, leave this parameter unset.",
             "deprecated": false,
             "schema": {
-              "default": 2.0,
+              "default": 2,
               "type": "number"
             },
             "style": "form"
@@ -54224,7 +54224,7 @@
             "description": "The number of nodes on which to read a blob after writing.\nFor realistic experiments, leave this parameter unset.",
             "deprecated": false,
             "schema": {
-              "default": 10.0,
+              "default": 10,
               "type": "number"
             },
             "style": "form"
@@ -54235,7 +54235,7 @@
             "description": "The minimum number of linearizable register operations to perform in total.\nFor realistic experiments, set this parameter to at least `100`.",
             "deprecated": false,
             "schema": {
-              "default": 10.0,
+              "default": 10,
               "type": "number"
             },
             "style": "form"
@@ -54456,7 +54456,7 @@
             "description": "If `verify_blob_contents` is `true`, this parameter specifies how many blobs to verify at once.",
             "deprecated": false,
             "schema": {
-              "default": 1.0,
+              "default": 1,
               "type": "number"
             },
             "style": "form"
@@ -54467,7 +54467,7 @@
             "description": "The maximum number of index snapshots to verify concurrently within each index verification.",
             "deprecated": false,
             "schema": {
-              "default": 1.0,
+              "default": 1,
               "type": "number"
             },
             "style": "form"
@@ -54478,7 +54478,7 @@
             "description": "The number of indices to verify concurrently.\nThe default behavior is to use the entire `snapshot_meta` thread pool.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -54500,7 +54500,7 @@
             "description": "The number of shard snapshot failures to track during integrity verification, in order to avoid excessive resource usage.\nIf your repository contains more than this number of shard snapshot failures, the verification will fail.",
             "deprecated": false,
             "schema": {
-              "default": 10000.0,
+              "default": 10000,
               "type": "number"
             },
             "style": "form"
@@ -54511,7 +54511,7 @@
             "description": "The maximum number of snapshot metadata operations to run concurrently.\nThe default behavior is to use at most half of the `snapshot_meta` thread pool at once.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -54522,7 +54522,7 @@
             "description": "The number of snapshots to verify concurrently.\nThe default behavior is to use at most half of the `snapshot_meta` thread pool at once.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -55687,7 +55687,7 @@
             "description": "The starting offset for synonym rules to retrieve.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -55698,7 +55698,7 @@
             "description": "The max number of synonym rules to retrieve.",
             "deprecated": false,
             "schema": {
-              "default": 10.0,
+              "default": 10,
               "type": "number"
             },
             "style": "form"
@@ -56185,7 +56185,7 @@
             "description": "The starting offset for synonyms sets to retrieve.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -56196,7 +56196,7 @@
             "description": "The maximum number of synonyms sets to retrieve.",
             "deprecated": false,
             "schema": {
-              "default": 10.0,
+              "default": 10,
               "type": "number"
             },
             "style": "form"
@@ -56933,7 +56933,7 @@
             "description": "The number of documents to include in the structural analysis.\nThe minimum value is 2.",
             "deprecated": false,
             "schema": {
-              "default": 1000.0,
+              "default": 1000,
               "allOf": [
                 {
                   "$ref": "#/components/schemas/_types.uint"
@@ -57431,7 +57431,7 @@
             "description": "The maximum number of characters in a message when lines are merged to form messages while analyzing semi-structured text.\nIf you have extremely long messages you may need to increase this, but be aware that this may lead to very long processing times if the way to group lines into messages is misdetected.",
             "deprecated": false,
             "schema": {
-              "default": 10000.0,
+              "default": 10000,
               "allOf": [
                 {
                   "$ref": "#/components/schemas/_types.uint"
@@ -57446,7 +57446,7 @@
             "description": "The number of lines to include in the structural analysis, starting from the beginning of the text.\nThe minimum is 2.\nIf the value of this parameter is greater than the number of lines in the text, the analysis proceeds (as long as there are at least two lines in the text) for all of the lines.\n\nNOTE: The number of lines and the variation of the lines affects the speed of the analysis.\nFor example, if you upload text where the first 1000 lines are all variations on the same message, the analysis will find more commonality than would be seen with a bigger sample.\nIf possible, however, it is more efficient to upload sample text with more variety in the first 1000 lines than to request analysis of 100000 lines to achieve some variety.",
             "deprecated": false,
             "schema": {
-              "default": 1000.0,
+              "default": 1000,
               "allOf": [
                 {
                   "$ref": "#/components/schemas/_types.uint"
@@ -58178,7 +58178,7 @@
             "description": "Skips the specified number of transforms.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -58189,7 +58189,7 @@
             "description": "Specifies the maximum number of transforms to obtain.",
             "deprecated": false,
             "schema": {
-              "default": 100.0,
+              "default": 100,
               "type": "number"
             },
             "style": "form"
@@ -59219,7 +59219,7 @@
             "description": "The number of times the operation should be retried when a conflict occurs.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -59556,7 +59556,7 @@
             "description": "Skips the specified number of documents.",
             "deprecated": false,
             "schema": {
-              "default": 0.0,
+              "default": 0,
               "type": "number"
             },
             "style": "form"
@@ -59650,7 +59650,7 @@
             "description": "The maximum number of documents to update per second, across the entire update_by_query operation (including slices).\nIt can be either `-1` to turn off throttling or any decimal number like `1.7` or `12` to throttle to that level.",
             "deprecated": false,
             "schema": {
-              "default": -1.0,
+              "default": -1,
               "type": "number"
             },
             "style": "form"
@@ -59687,7 +59687,7 @@
             "description": "The size of the scroll request that powers the operation.",
             "deprecated": false,
             "schema": {
-              "default": 1000.0,
+              "default": 1000,
               "type": "number"
             },
             "style": "form"
@@ -67376,7 +67376,7 @@
           },
           "from": {
             "description": "The starting document offset, which must be non-negative.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` parameter.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "highlight": {
@@ -67534,7 +67534,7 @@
           },
           "size": {
             "description": "The number of hits to return, which must not be negative.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` property.",
-            "default": 10.0,
+            "default": 10,
             "type": "number"
           },
           "slice": {
@@ -67590,7 +67590,7 @@
           },
           "terminate_after": {
             "description": "The maximum number of documents to collect for each shard.\nIf a query reaches this limit, Elasticsearch terminates the query early.\nElasticsearch collects documents before sorting.\n\nIMPORTANT: Use with caution.\nElasticsearch applies this property to each shard handling the request.\nWhen possible, let Elasticsearch perform early termination automatically.\nAvoid specifying this property for requests that target data streams with backing indices across multiple data tiers.\n\nIf set to `0` (default), the query does not terminate early.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "timeout": {
@@ -69359,7 +69359,7 @@
         "properties": {
           "boost": {
             "description": "Floating point number used to decrease or increase the relevance scores of the query.\nBoost values are relative to the default value of 1.0.\nA boost value between 0 and 1.0 decreases the relevance score.\nA value greater than 1.0 increases the relevance score.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "_name": {
@@ -69908,7 +69908,7 @@
               },
               "tie_breaker": {
                 "description": "Floating point number between 0 and 1.0 used to increase the relevance scores of documents matching multiple query clauses.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               }
             },
@@ -70385,7 +70385,7 @@
           },
           "factor": {
             "description": "Optional factor to multiply the field value with.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "missing": {
@@ -70548,12 +70548,12 @@
             "properties": {
               "max_expansions": {
                 "description": "Maximum number of variations created.",
-                "default": 50.0,
+                "default": 50,
                 "type": "number"
               },
               "prefix_length": {
                 "description": "Number of beginning characters left unchanged when creating expansions.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "rewrite": {
@@ -70867,12 +70867,12 @@
           },
           "size": {
             "description": "The maximum number of hits to return per `inner_hits`.",
-            "default": 3.0,
+            "default": 3,
             "type": "number"
           },
           "from": {
             "description": "Inner hit starting document offset.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "collapse": {
@@ -71124,7 +71124,7 @@
           },
           "boundary_max_scan": {
             "description": "How far to scan for boundary characters.",
-            "default": 20.0,
+            "default": 20,
             "type": "number"
           },
           "boundary_scanner": {
@@ -71155,7 +71155,7 @@
           },
           "fragment_size": {
             "description": "The size of the highlighted fragment in characters.",
-            "default": 100.0,
+            "default": 100,
             "type": "number"
           },
           "highlight_filter": {
@@ -71178,12 +71178,12 @@
           },
           "no_match_size": {
             "description": "The amount of text you want to return from the beginning of the field if there are no matching fragments to highlight.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "number_of_fragments": {
             "description": "The maximum number of fragments to return.\nIf the number of fragments is set to `0`, no fragments are returned.\nInstead, the entire field contents are highlighted and returned.\nThis can be handy when you need to highlight short texts such as a title or address, but fragmentation is not required.\nIf `number_of_fragments` is `0`, `fragment_size` is ignored.",
-            "default": 5.0,
+            "default": 5,
             "type": "number"
           },
           "options": {
@@ -71203,7 +71203,7 @@
           },
           "phrase_limit": {
             "description": "Controls the number of matching phrases in a document that are considered.\nPrevents the `fvh` highlighter from analyzing too many phrases and consuming too much memory.\nWhen using `matched_fields`, `phrase_limit` phrases per matched field are considered. Raising the limit increases query time and consumes more memory.\nOnly supported by the `fvh` highlighter.",
-            "default": 256.0,
+            "default": 256,
             "type": "number"
           },
           "post_tags": {
@@ -71749,7 +71749,7 @@
           },
           "max_gaps": {
             "description": "Maximum number of positions between the matching terms.\nIntervals produced by the rules further apart than this are not considered matches.",
-            "default": -1.0,
+            "default": -1,
             "type": "number"
           },
           "ordered": {
@@ -71959,7 +71959,7 @@
           },
           "prefix_length": {
             "description": "Number of beginning characters left unchanged when creating expansions.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "term": {
@@ -71993,7 +71993,7 @@
           },
           "max_gaps": {
             "description": "Maximum number of positions between the matching terms.\nTerms further apart than this are not considered matches.",
-            "default": -1.0,
+            "default": -1,
             "type": "number"
           },
           "ordered": {
@@ -72315,7 +72315,7 @@
               },
               "max_expansions": {
                 "description": "Maximum number of terms to which the query will expand.",
-                "default": 50.0,
+                "default": 50,
                 "type": "number"
               },
               "minimum_should_match": {
@@ -72337,7 +72337,7 @@
               },
               "prefix_length": {
                 "description": "Number of beginning characters left unchanged for fuzzy matching.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "query": {
@@ -72422,7 +72422,7 @@
               },
               "max_expansions": {
                 "description": "Maximum number of terms to which the query will expand.\nCan be applied to the term subqueries constructed for all terms but the final term.",
-                "default": 50.0,
+                "default": 50,
                 "type": "number"
               },
               "minimum_should_match": {
@@ -72444,7 +72444,7 @@
               },
               "prefix_length": {
                 "description": "Number of beginning characters left unchanged for fuzzy matching.\nCan be applied to the term subqueries constructed for all terms but the final term.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "query": {
@@ -72486,7 +72486,7 @@
               },
               "slop": {
                 "description": "Maximum number of positions allowed between matching tokens.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "zero_terms_query": {
@@ -72519,7 +72519,7 @@
               },
               "max_expansions": {
                 "description": "Maximum number of terms to which the last provided term of the query value will expand.",
-                "default": 50.0,
+                "default": 50,
                 "type": "number"
               },
               "query": {
@@ -72528,7 +72528,7 @@
               },
               "slop": {
                 "description": "Maximum number of positions allowed between matching tokens.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "zero_terms_query": {
@@ -72564,7 +72564,7 @@
               },
               "boost_terms": {
                 "description": "Each term in the formed query could be further boosted by their tf-idf score.\nThis sets the boost factor to use when using this feature.\nDefaults to deactivated (0).",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "fail_on_unsupported_field": {
@@ -72604,17 +72604,17 @@
               },
               "max_query_terms": {
                 "description": "The maximum number of query terms that can be selected.",
-                "default": 25.0,
+                "default": 25,
                 "type": "number"
               },
               "max_word_length": {
                 "description": "The maximum word length above which the terms are ignored.\nDefaults to unbounded (`0`).",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "min_doc_freq": {
                 "description": "The minimum document frequency below which the terms are ignored from the input document.",
-                "default": 5.0,
+                "default": 5,
                 "type": "number"
               },
               "minimum_should_match": {
@@ -72627,12 +72627,12 @@
               },
               "min_term_freq": {
                 "description": "The minimum term frequency below which the terms are ignored from the input document.",
-                "default": 2.0,
+                "default": 2,
                 "type": "number"
               },
               "min_word_length": {
                 "description": "The minimum word length below which the terms are ignored.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "stop_words": {
@@ -72795,7 +72795,7 @@
               },
               "max_expansions": {
                 "description": "Maximum number of terms to which the query will expand.",
-                "default": 50.0,
+                "default": 50,
                 "type": "number"
               },
               "minimum_should_match": {
@@ -72817,7 +72817,7 @@
               },
               "prefix_length": {
                 "description": "Number of beginning characters left unchanged for fuzzy matching.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "query": {
@@ -72826,12 +72826,12 @@
               },
               "slop": {
                 "description": "Maximum number of positions allowed between matching tokens.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "tie_breaker": {
                 "description": "Determines how scores for each per-term blended query and scores across groups are combined.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "type": {
@@ -73208,12 +73208,12 @@
               },
               "fuzzy_max_expansions": {
                 "description": "Maximum number of terms to which the query expands for fuzzy matching.",
-                "default": 50.0,
+                "default": 50,
                 "type": "number"
               },
               "fuzzy_prefix_length": {
                 "description": "Number of beginning characters left unchanged for fuzzy matching.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "fuzzy_rewrite": {
@@ -73236,7 +73236,7 @@
               },
               "max_determinized_states": {
                 "description": "Maximum number of automaton states required for the query.",
-                "default": 10000.0,
+                "default": 10000,
                 "type": "number"
               },
               "minimum_should_match": {
@@ -73249,7 +73249,7 @@
               },
               "phrase_slop": {
                 "description": "Maximum number of positions allowed between matching tokens for phrases.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "query": {
@@ -73767,7 +73767,7 @@
               },
               "max_determinized_states": {
                 "description": "Maximum number of automaton states required for the query.",
-                "default": 10000.0,
+                "default": 10000,
                 "type": "number"
               },
               "rewrite": {
@@ -73979,12 +73979,12 @@
               },
               "fuzzy_max_expansions": {
                 "description": "Maximum number of terms to which the query expands for fuzzy matching.",
-                "default": 50.0,
+                "default": 50,
                 "type": "number"
               },
               "fuzzy_prefix_length": {
                 "description": "Number of beginning characters left unchanged for fuzzy matching.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "fuzzy_transpositions": {
@@ -74325,12 +74325,12 @@
               },
               "post": {
                 "description": "The number of tokens after the include span that can’t have overlap with the exclude span.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "pre": {
                 "description": "The number of tokens before the include span that can’t have overlap with the exclude span.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               }
             },
@@ -74492,7 +74492,7 @@
         "properties": {
           "tokens_freq_ratio_threshold": {
             "description": "Tokens whose frequency is more than this threshold times the average frequency of all tokens in the specified field are considered outliers and pruned.",
-            "default": 5.0,
+            "default": 5,
             "type": "number"
           },
           "tokens_weight_threshold": {
@@ -74763,7 +74763,7 @@
             "properties": {
               "buckets": {
                 "description": "The target number of buckets.",
-                "default": 10.0,
+                "default": 10,
                 "type": "number"
               },
               "field": {
@@ -75234,7 +75234,7 @@
             "properties": {
               "precision_threshold": {
                 "description": "A unique count below which counts are expected to be close to accurate.\nThis allows to trade memory for accuracy.",
-                "default": 3000.0,
+                "default": 3000,
                 "type": "number"
               },
               "rehash": {
@@ -75301,17 +75301,17 @@
               },
               "max_unique_tokens": {
                 "description": "The maximum number of unique tokens at any position up to max_matched_tokens. Must be larger than 1.\nSmaller values use less memory and create fewer categories. Larger values will use more memory and\ncreate narrower categories. Max allowed value is 100.",
-                "default": 50.0,
+                "default": 50,
                 "type": "number"
               },
               "max_matched_tokens": {
                 "description": "The maximum number of token positions to match on before attempting to merge categories. Larger\nvalues will use more memory and create narrower categories. Max allowed value is 100.",
-                "default": 5.0,
+                "default": 5,
                 "type": "number"
               },
               "similarity_threshold": {
                 "description": "The minimum percentage of tokens that must match for text to be added to the category bucket. Must\nbe between 1 and 100. The larger the value the narrower the categories. Larger values will increase memory\nusage and create narrower categories.",
-                "default": 50.0,
+                "default": 50,
                 "type": "number"
               },
               "categorization_filters": {
@@ -75338,7 +75338,7 @@
               },
               "size": {
                 "description": "The number of buckets to return.",
-                "default": 10.0,
+                "default": 10,
                 "type": "number"
               },
               "min_doc_count": {
@@ -75849,7 +75849,7 @@
                 ]
               },
               "buffer_size": {
-                "default": 256.0,
+                "default": 256,
                 "type": "number"
               }
             },
@@ -79414,7 +79414,7 @@
               },
               "size": {
                 "description": "The number of composite buckets that should be returned.",
-                "default": 10.0,
+                "default": 10,
                 "type": "number"
               },
               "sources": {
@@ -79953,7 +79953,7 @@
               },
               "max_docs_per_value": {
                 "description": "Limits how many documents are permitted per choice of de-duplicating value.",
-                "default": 1.0,
+                "default": 1,
                 "type": "number"
               },
               "script": {
@@ -79965,7 +79965,7 @@
               },
               "shard_size": {
                 "description": "Limits how many top-scoring documents are collected in the sample processed on each shard.",
-                "default": 100.0,
+                "default": 100,
                 "type": "number"
               },
               "field": {
@@ -80032,7 +80032,7 @@
           },
           "minimum_set_size": {
             "description": "The minimum size of one item set.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "minimum_support": {
@@ -80042,7 +80042,7 @@
           },
           "size": {
             "description": "The number of top item sets to return.",
-            "default": 10.0,
+            "default": 10,
             "type": "number"
           },
           "filter": {
@@ -80350,7 +80350,7 @@
               },
               "size": {
                 "description": "The maximum number of geohash buckets to return.",
-                "default": 10000.0,
+                "default": 10000,
                 "type": "number"
               }
             }
@@ -80402,7 +80402,7 @@
           },
           "size": {
             "description": "The maximum length of the line represented in the aggregation.\nValid sizes are between 1 and 10000.",
-            "default": 10000.0,
+            "default": 10000,
             "type": "number"
           }
         },
@@ -80473,7 +80473,7 @@
               },
               "size": {
                 "description": "The maximum number of buckets to return.",
-                "default": 10000.0,
+                "default": 10000,
                 "type": "number"
               },
               "bounds": {
@@ -80509,7 +80509,7 @@
               },
               "precision": {
                 "description": "Integer zoom of the key used to defined cells or buckets\nin the results. Value should be between 0-15.",
-                "default": 6.0,
+                "default": 6,
                 "type": "number"
               },
               "bounds": {
@@ -80522,7 +80522,7 @@
               },
               "size": {
                 "description": "Maximum number of buckets to return.",
-                "default": 10000.0,
+                "default": 10000,
                 "type": "number"
               },
               "shard_size": {
@@ -80730,7 +80730,7 @@
               },
               "min_doc_count": {
                 "description": "Minimum number of documents in a bucket for it to be included in the response.",
-                "default": 1.0,
+                "default": 1,
                 "type": "number"
               }
             },
@@ -80808,7 +80808,7 @@
           },
           "num_top_feature_importance_values": {
             "description": "Specifies the maximum number of feature importance values per document.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           }
         }
@@ -80822,7 +80822,7 @@
           },
           "num_top_feature_importance_values": {
             "description": "Specifies the maximum number of feature importance values per document.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "prediction_field_type": {
@@ -80917,7 +80917,7 @@
             "properties": {
               "compression": {
                 "description": "Limits the maximum number of nodes used by the underlying TDigest algorithm to `20 * compression`, enabling control of memory usage and approximation error.",
-                "default": 1000.0,
+                "default": 1000,
                 "type": "number"
               },
               "execution_hint": {
@@ -81242,7 +81242,7 @@
               },
               "shift": {
                 "description": "By default, the window consists of the last n values excluding the current bucket.\nIncreasing `shift` by 1, moves the starting window position by 1 to the right.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "keyed": {
@@ -81266,7 +81266,7 @@
               },
               "shift": {
                 "description": "By default, the window consists of the last n values excluding the current bucket.\nIncreasing `shift` by 1, moves the starting window position by 1 to the right.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "window": {
@@ -81304,12 +81304,12 @@
               },
               "min_doc_count": {
                 "description": "The minimum number of documents in a bucket for it to be returned.",
-                "default": 1.0,
+                "default": 1,
                 "type": "number"
               },
               "shard_min_doc_count": {
                 "description": "The minimum number of documents in a bucket on each shard for it to be returned.",
-                "default": 1.0,
+                "default": 1,
                 "type": "number"
               },
               "shard_size": {
@@ -81323,7 +81323,7 @@
               },
               "size": {
                 "description": "The number of term buckets should be returned out of the overall terms list.",
-                "default": 10.0,
+                "default": 10,
                 "type": "number"
               },
               "terms": {
@@ -81678,7 +81678,7 @@
               },
               "max_doc_count": {
                 "description": "The maximum number of documents a term should appear in.",
-                "default": 1.0,
+                "default": 1,
                 "type": "number"
               },
               "missing": {
@@ -81815,7 +81815,7 @@
             "properties": {
               "shard_size": {
                 "description": "Limits how many top-scoring documents are collected in the sample processed on each shard.",
-                "default": 100.0,
+                "default": 100,
                 "type": "number"
               }
             }
@@ -81963,7 +81963,7 @@
               },
               "min_doc_count": {
                 "description": "Only return terms that are found in more than `min_doc_count` hits.",
-                "default": 3.0,
+                "default": 3,
                 "type": "number"
               },
               "mutual_information": {
@@ -82088,7 +82088,7 @@
           },
           "normalize_above": {
             "description": "Should the results be normalized when above the given value.\nAllows for consistent significance results at various scales.\nNote: `0` is a special value which means no normalization",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           }
         }
@@ -82171,7 +82171,7 @@
               },
               "min_doc_count": {
                 "description": "Only return values that are found in more than `min_doc_count` hits.",
-                "default": 3.0,
+                "default": 3,
                 "type": "number"
               },
               "mutual_information": {
@@ -82329,7 +82329,7 @@
               },
               "min_doc_count": {
                 "description": "Only return values that are found in more than `min_doc_count` hits.",
-                "default": 1.0,
+                "default": 1,
                 "type": "number"
               },
               "missing": {
@@ -82383,7 +82383,7 @@
               },
               "size": {
                 "description": "The number of buckets returned out of the overall terms list.",
-                "default": 10.0,
+                "default": 10,
                 "type": "number"
               },
               "format": {
@@ -82403,7 +82403,7 @@
             "properties": {
               "size": {
                 "description": "The maximum number of results to return.",
-                "default": 10000.0,
+                "default": 10000,
                 "type": "number"
               },
               "keyed": {
@@ -82443,7 +82443,7 @@
               },
               "from": {
                 "description": "Starting document offset.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "highlight": {
@@ -82463,7 +82463,7 @@
               },
               "size": {
                 "description": "The maximum number of top matching hits to return per bucket.",
-                "default": 3.0,
+                "default": 3,
                 "type": "number"
               },
               "sort": {
@@ -82608,7 +82608,7 @@
               },
               "size": {
                 "description": "The number of top documents from which to return metrics.",
-                "default": 1.0,
+                "default": 1,
                 "type": "number"
               },
               "sort": {
@@ -82748,7 +82748,7 @@
           },
           "buckets": {
             "description": "The target number of buckets.",
-            "default": 10.0,
+            "default": 10,
             "type": "number"
           },
           "shard_size": {
@@ -82963,12 +82963,12 @@
           },
           "query_weight": {
             "description": "Relative importance of the original query versus the rescore query.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "rescore_query_weight": {
             "description": "Relative importance of the rescore query versus the original query.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "score_mode": {
@@ -83309,7 +83309,7 @@
           },
           "weight": {
             "description": "Weight multiplier for this retriever's contribution to the RRF score. Higher values increase influence. Defaults to 1.0 if not specified. Must be non-negative.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           }
         },
@@ -83395,17 +83395,17 @@
         "properties": {
           "max_chunk_size": {
             "description": "The maximum size of a chunk in words.\nIt is required for the `sentence`, `word` and `recursive` strategies, and not allowed for the `none` strategy.\nIf it is the only setting, the documents are chunked by sentence, without overlap.\nIf no chunking settings are given, the documents are chunked by sentence, without overlap, and the maximum size of a chunk is the window size of the reranking model.",
-            "default": 250.0,
+            "default": 250,
             "type": "number"
           },
           "overlap": {
             "description": "The number of overlapping words for chunks.\nIt is applicable only to a `word` chunking strategy.\nThis value cannot be higher than half the `max_chunk_size` value.",
-            "default": 100.0,
+            "default": 100,
             "type": "number"
           },
           "sentence_overlap": {
             "description": "The number of overlapping sentences for chunks.\nIt is applicable only for a `sentence` chunking strategy.\nIt can be either `1` or `0`.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "separator_group": {
@@ -83564,7 +83564,7 @@
           },
           "weight": {
             "description": "Weight multiplier for this retriever's contribution to the linear combination.\nMust be non-negative.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "normalizer": {
@@ -90661,7 +90661,7 @@
             ]
           },
           "number_of_shards": {
-            "default": 1.0,
+            "default": 1,
             "oneOf": [
               {
                 "type": "number"
@@ -90672,7 +90672,7 @@
             ]
           },
           "number_of_replicas": {
-            "default": 0.0,
+            "default": 0,
             "oneOf": [
               {
                 "type": "number"
@@ -90698,7 +90698,7 @@
             "type": "string"
           },
           "routing_partition_size": {
-            "default": 1.0,
+            "default": 1,
             "allOf": [
               {
                 "$ref": "#/components/schemas/_spec_utils.Stringifiedinteger"
@@ -90754,7 +90754,7 @@
             ]
           },
           "max_result_window": {
-            "default": 10000.0,
+            "default": 10000,
             "allOf": [
               {
                 "$ref": "#/components/schemas/_spec_utils.Stringifiedinteger"
@@ -90762,27 +90762,27 @@
             ]
           },
           "max_inner_result_window": {
-            "default": 100.0,
+            "default": 100,
             "type": "number"
           },
           "max_rescore_window": {
-            "default": 10000.0,
+            "default": 10000,
             "type": "number"
           },
           "max_docvalue_fields_search": {
-            "default": 100.0,
+            "default": 100,
             "type": "number"
           },
           "max_script_fields": {
-            "default": 32.0,
+            "default": 32,
             "type": "number"
           },
           "max_ngram_diff": {
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "max_shingle_diff": {
-            "default": 3.0,
+            "default": 3,
             "type": "number"
           },
           "blocks": {
@@ -90814,11 +90814,11 @@
             ]
           },
           "max_terms_count": {
-            "default": 65536.0,
+            "default": 65536,
             "type": "number"
           },
           "max_regex_length": {
-            "default": 1000.0,
+            "default": 1000,
             "type": "number"
           },
           "routing": {
@@ -91328,7 +91328,7 @@
         "type": "object",
         "properties": {
           "max_token_count": {
-            "default": 10000.0,
+            "default": 10000,
             "allOf": [
               {
                 "$ref": "#/components/schemas/_spec_utils.Stringifiedinteger"
@@ -91341,7 +91341,7 @@
         "type": "object",
         "properties": {
           "max_analyzed_offset": {
-            "default": 1000000.0,
+            "default": 1000000,
             "type": "number"
           }
         }
@@ -91548,7 +91548,7 @@
           },
           "origination_date": {
             "description": "If specified, this is the timestamp used to calculate the index age for its phase transitions. Use this setting\nif you create a new index that contains old data and want to use the original creation date to calculate the index\nage. Specified as a Unix epoch value in milliseconds.",
-            "default": -1.0,
+            "default": -1,
             "type": "number"
           },
           "parse_origination_date": {
@@ -92029,7 +92029,7 @@
           },
           "max_output_size": {
             "description": "The maximum token size to emit. Tokens larger than this size will be discarded.\nDefaults to `255`",
-            "default": 255.0,
+            "default": 255,
             "type": "number"
           },
           "separator": {
@@ -92206,7 +92206,7 @@
           },
           "max_token_length": {
             "description": "The maximum token length. If a token is seen that exceeds this length then it is split at `max_token_length` intervals.\nDefaults to `255`.",
-            "default": 255.0,
+            "default": 255,
             "type": "number"
           },
           "stopwords": {
@@ -94231,7 +94231,7 @@
         "properties": {
           "limit": {
             "description": "The maximum number of fields in an index. Field and object mappings, as well as field aliases count towards this limit.\nThe limit is in place to prevent mappings and searches from becoming too large. Higher values can lead to performance\ndegradations and memory issues, especially in clusters with a high load or few resources.",
-            "default": 1000.0,
+            "default": 1000,
             "oneOf": [
               {
                 "type": "number"
@@ -94260,7 +94260,7 @@
         "properties": {
           "limit": {
             "description": "The maximum depth for a field, which is measured as the number of inner objects. For instance, if all fields are defined\nat the root object level, then the depth is 1. If there is one object mapping, then the depth is 2, etc.",
-            "default": 20.0,
+            "default": 20,
             "type": "number"
           }
         }
@@ -94270,7 +94270,7 @@
         "properties": {
           "limit": {
             "description": "The maximum number of distinct nested mappings in an index. The nested type should only be used in special cases, when\narrays of objects need to be queried independently of each other. To safeguard against poorly designed mappings, this\nsetting limits the number of unique nested types per index.",
-            "default": 50.0,
+            "default": 50,
             "type": "number"
           }
         }
@@ -94280,7 +94280,7 @@
         "properties": {
           "limit": {
             "description": "The maximum number of nested JSON objects that a single document can contain across all nested types. This limit helps\nto prevent out of memory errors when a document contains too many nested objects.",
-            "default": 10000.0,
+            "default": 10000,
             "type": "number"
           }
         }
@@ -97364,12 +97364,12 @@
           },
           "ef_construction": {
             "description": "The number of candidates to track while assembling the list of nearest neighbors for each new node.\n\nOnly applicable to `hnsw`, `int8_hnsw`, `bbq_hnsw`, and `int4_hnsw` index types.",
-            "default": 100.0,
+            "default": 100,
             "type": "number"
           },
           "m": {
             "description": "The number of neighbors each node will be connected to in the HNSW graph.\n\nOnly applicable to `hnsw`, `int8_hnsw`, `bbq_hnsw`, and `int4_hnsw` index types.",
-            "default": 16.0,
+            "default": 16,
             "type": "number"
           },
           "type": {
@@ -97402,25 +97402,25 @@
           },
           "flat_index_threshold": {
             "description": "The segment document count threshold below which HNSW graph construction is skipped in favor of brute-force flat\nsearch. `-1` (default) defers to format defaults: `300` for `bbq_hnsw`, `150` for `hnsw`, `int8_hnsw`, and\n`int4_hnsw`. `0` always builds the graph. A positive value overrides the format default.\n\nOnly applicable to `hnsw`, `int8_hnsw`, `int4_hnsw`, `bbq_hnsw`, and `bbq_disk` index types.",
-            "default": -1.0,
+            "default": -1,
             "x-state": "Generally available; Added in 9.4.0",
             "type": "number"
           },
           "cluster_size": {
             "description": "Only applicable to `bbq_disk`. The number of vectors per cluster. Must be between 64 and 65536.",
-            "default": 384.0,
+            "default": 384,
             "x-state": "Generally available; Added in 9.2.0",
             "type": "number"
           },
           "default_visit_percentage": {
             "description": "Only applicable to `bbq_disk`. The percentage of clusters to visit during search. Must be between 0 and 100.\nA value of 0 defaults to using `num_candidates` for calculating the visit percentage.",
-            "default": 0.0,
+            "default": 0,
             "x-state": "Generally available; Added in 9.2.0",
             "type": "number"
           },
           "bits": {
             "description": "Only applicable to `bbq_disk`. The number of bits per dimension for quantization encoding.\nValid values are `1`, `2`, `4`, or `7`. When no `rescore_vector` is explicitly set,\nthe default oversampling is automatically adjusted based on the bits value.\nThis setting can be changed without reindexing.",
-            "default": 1.0,
+            "default": 1,
             "x-state": "Generally available; Added in 9.4.0",
             "type": "number"
           },
@@ -97785,17 +97785,17 @@
           },
           "max_chunk_size": {
             "description": "The maximum size of a chunk in words.\nThis value cannot be lower than `20` (for `sentence` strategy) or `10` (for `word` strategy).\nThis value should not exceed the window size for the associated model.",
-            "default": 250.0,
+            "default": 250,
             "type": "number"
           },
           "overlap": {
             "description": "The number of overlapping words for chunks.\nIt is applicable only to a `word` chunking strategy.\nThis value cannot be higher than half the `max_chunk_size` value.",
-            "default": 100.0,
+            "default": 100,
             "type": "number"
           },
           "sentence_overlap": {
             "description": "The number of overlapping sentences for chunks.\nIt is applicable only for a `sentence` chunking strategy.\nIt can be either `1` or `0`.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "separator_group": {
@@ -100842,12 +100842,12 @@
         "properties": {
           "analyzer_count": {
             "description": "Number of analyzers across the cluster whose filter chain contains more than one synonym_graph filter.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "index_count": {
             "description": "Number of indices that contain at least one analyzer with more than one synonym_graph filter.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           }
         }
@@ -106550,17 +106550,17 @@
           },
           "min_doc_count": {
             "description": "Specifies how many documents must contain a pair of terms before it is considered to be a useful connection.\nThis setting acts as a certainty threshold.",
-            "default": 3.0,
+            "default": 3,
             "type": "number"
           },
           "shard_min_doc_count": {
             "description": "Controls how many documents on a particular shard have to contain a pair of terms before the connection is returned for global consideration.",
-            "default": 2.0,
+            "default": 2,
             "type": "number"
           },
           "size": {
             "description": "Specifies the maximum number of vertex terms returned for each field.",
-            "default": 5.0,
+            "default": 5,
             "type": "number"
           }
         },
@@ -106595,7 +106595,7 @@
           },
           "sample_size": {
             "description": "Each hop considers a sample of the best-matching documents on each shard.\nUsing samples improves the speed of execution and keeps exploration focused on meaningfully-connected terms.\nVery small values (less than 50) might not provide sufficient weight-of-evidence to identify significant connections between terms.\nVery large sample sizes can dilute the quality of the results and increase execution times.",
-            "default": 100.0,
+            "default": 100,
             "type": "number"
           },
           "timeout": {
@@ -114983,17 +114983,17 @@
         "properties": {
           "max_chunk_size": {
             "description": "The maximum size of a chunk in words.\nThis value cannot be lower than `20` (for `sentence` strategy) or `10` (for `word` strategy).\nThis value should not exceed the window size for the associated model.",
-            "default": 250.0,
+            "default": 250,
             "type": "number"
           },
           "overlap": {
             "description": "The number of overlapping words for chunks.\nIt is applicable only to a `word` chunking strategy.\nThis value cannot be higher than half the `max_chunk_size` value.",
-            "default": 100.0,
+            "default": 100,
             "type": "number"
           },
           "sentence_overlap": {
             "description": "The number of overlapping sentences for chunks.\nIt is applicable only for a `sentence` chunking strategy.\nIt can be either `1` or `0`.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "separator_group": {
@@ -115467,7 +115467,7 @@
         "properties": {
           "max_new_tokens": {
             "description": "For `chat_completion` and `completion` tasks, it sets the maximum number for the output tokens to be generated.",
-            "default": 64.0,
+            "default": 64,
             "type": "number"
           },
           "temperature": {
@@ -115611,7 +115611,7 @@
           },
           "batch_size": {
             "description": "The maximum number of inputs in each batch. This value is used by inference ingestion pipelines\nwhen processing semantic values. It correlates to the number of times the SageMaker endpoint is\ninvoked (one per batch of input).",
-            "default": 256.0,
+            "default": 256,
             "type": "number"
           },
           "dimensions": {
@@ -117059,7 +117059,7 @@
           },
           "max_batch_size": {
             "description": "Only applicable for the `text_embedding` task type.\nControls the batch size of chunked inference requests sent to Google Vertex AI.\n\nSetting this parameter lower reduces the risk of exceeding token limits but may result in more API calls. Setting it higher increases throughput but may risk hitting token limits.\n\nTo estimate a safe `max_batch_size` value, you can use it together with the `max_chunk_size` parameter using the following formula:\n`max_batch_size ≈ max_chunk_size × 1.3 × 512 ÷ 20000`\n\nWhere:\n- `1.3` is an approximate tokens-per-word ratio\n- `512` is the maximum number of chunks that can be generated per document\n- `20000` is the Google Vertex AI token limit per request\n\nThis estimate assumes the worst-case scenario with a document generating the maximum 512 chunks.",
-            "default": 250.0,
+            "default": 250,
             "type": "number"
           }
         },
@@ -119377,7 +119377,7 @@
               },
               "indexed_chars": {
                 "description": "The number of chars being used for extraction to prevent huge fields.\nUse `-1` for no limit.",
-                "default": 100000.0,
+                "default": 100000,
                 "type": "number"
               },
               "indexed_chars_field": {
@@ -119663,7 +119663,7 @@
               },
               "seed": {
                 "description": "Seed for the community ID hash. Must be between 0 and 65535 (inclusive). The\nseed can prevent hash collisions between network domains, such as a staging\nand production network that use the same addressing scheme.",
-                "default": 0.0,
+                "default": 0,
                 "type": "number"
               },
               "ignore_missing": {
@@ -120000,7 +120000,7 @@
               },
               "max_matches": {
                 "description": "The maximum number of matched documents to include under the configured target field.\nThe `target_field` will be turned into a json array if `max_matches` is higher than 1, otherwise `target_field` will become a json object.\nIn order to avoid documents getting too large, the maximum allowed value is 128.",
-                "default": 1.0,
+                "default": 1,
                 "type": "number"
               },
               "override": {
@@ -120625,7 +120625,7 @@
           },
           "num_top_feature_importance_values": {
             "description": "Specifies the maximum number of feature importance values per document.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           }
         }
@@ -120635,12 +120635,12 @@
         "properties": {
           "num_top_classes": {
             "description": "Specifies the number of top class predictions to return.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "num_top_feature_importance_values": {
             "description": "Specifies the maximum number of feature importance values per document.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "results_field": {
@@ -123830,7 +123830,7 @@
               },
               "num_top_classes": {
                 "description": "Defines the number of categories for which the predicted probabilities are reported. It must be non-negative or -1. If it is -1 or greater than the total number of categories, probabilities are reported for all categories; if you have a large number of categories, there could be a significant effect on the size of your destination index. NOTE: To use the AUC ROC evaluation method, `num_top_classes` must be set to -1 or a value greater than or equal to the total number of categories.",
-                "default": 2.0,
+                "default": 2,
                 "type": "number"
               }
             }
@@ -123894,7 +123894,7 @@
           },
           "num_top_feature_importance_values": {
             "description": "Advanced configuration option. Specifies the maximum number of feature importance values per document to return. By default, no feature importance calculation occurs.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "prediction_field_name": {
@@ -123919,7 +123919,7 @@
           },
           "training_percent": {
             "description": "Defines what percentage of the eligible documents that will be used for training. Documents that are ignored by the analysis (for example those that contain arrays with more than one value) won’t be included in the calculation for used percentage.",
-            "default": 100.0,
+            "default": 100,
             "allOf": [
               {
                 "$ref": "#/components/schemas/_types.Percentage"
@@ -124241,12 +124241,12 @@
         "properties": {
           "from": {
             "description": "Skips the specified number of items.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "size": {
             "description": "Specifies the maximum number of items to obtain.",
-            "default": 10000.0,
+            "default": 10000,
             "type": "number"
           }
         }
@@ -126240,7 +126240,7 @@
           },
           "daily_model_snapshot_retention_after_days": {
             "description": "Advanced configuration option, which affects the automatic removal of old model snapshots for this job.\nIt specifies a period of time (in days) after which only the first snapshot per day is retained.\nThis period is relative to the timestamp of the most recent snapshot for this job.\nValid values range from 0 to `model_snapshot_retention_days`.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "data_description": {
@@ -126352,7 +126352,7 @@
         "properties": {
           "categorization_examples_limit": {
             "description": "The maximum number of examples stored per category in memory and in the results data store. If you increase this value, more examples are available, however it requires that you have more storage available. If you set this value to 0, no examples are stored. NOTE: The `categorization_examples_limit` applies only to analysis that uses categorization.",
-            "default": 4.0,
+            "default": 4,
             "type": "number"
           },
           "model_memory_limit": {
@@ -127608,12 +127608,12 @@
           },
           "max_sequence_length": {
             "description": "Maximum input sequence length for the model",
-            "default": 512.0,
+            "default": 512,
             "type": "number"
           },
           "span": {
             "description": "Tokenization spanning options. Special value of -1 indicates no spanning takes place",
-            "default": -1.0,
+            "default": -1,
             "type": "number"
           },
           "truncate": {
@@ -129413,7 +129413,7 @@
           },
           "scroll_size": {
             "description": "The size parameter that is used in Elasticsearch searches when the datafeed does not use aggregations. The maximum value is the value of `index.max_result_window`, which is 10,000 by default.",
-            "default": 1000.0,
+            "default": 1000,
             "type": "number"
           }
         }
@@ -129460,7 +129460,7 @@
           },
           "daily_model_snapshot_retention_after_days": {
             "description": "Advanced configuration option, which affects the automatic removal of old model snapshots for this job.\nIt specifies a period of time (in days) after which only the first snapshot per day is retained.\nThis period is relative to the timestamp of the most recent snapshot for this job.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "data_description": {
@@ -129508,7 +129508,7 @@
           },
           "model_snapshot_retention_days": {
             "description": "Advanced configuration option, which affects the automatic removal of old model snapshots for this job.\nIt specifies the maximum period of time (in days) that snapshots are retained.\nThis period is relative to the timestamp of the most recent snapshot for this job.\nThe default value is `10`, which means snapshots ten days older than the newest snapshot are deleted.",
-            "default": 10.0,
+            "default": 10,
             "type": "number"
           },
           "renormalization_window_days": {
@@ -130387,7 +130387,7 @@
           },
           "max_num_terms": {
             "description": "The maximum number of terms that must be returned per field.",
-            "default": 25.0,
+            "default": 25,
             "type": "number"
           },
           "max_term_freq": {
@@ -130396,22 +130396,22 @@
           },
           "max_word_length": {
             "description": "The maximum word length above which words will be ignored.\nDefaults to unbounded.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           },
           "min_doc_freq": {
             "description": "Ignore terms which do not occur in at least this many docs.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "min_term_freq": {
             "description": "Ignore words with less than this frequency in the source doc.",
-            "default": 1.0,
+            "default": 1,
             "type": "number"
           },
           "min_word_length": {
             "description": "The minimum word length below which words will be ignored.",
-            "default": 0.0,
+            "default": 0,
             "type": "number"
           }
         }
@@ -134896,7 +134896,7 @@
             "properties": {
               "relevant_rating_threshold": {
                 "description": "Sets the rating threshold above which documents are considered to be \"relevant\".",
-                "default": 1.0,
+                "default": 1,
                 "type": "number"
               }
             }
@@ -134908,7 +134908,7 @@
         "properties": {
           "k": {
             "description": "Sets the maximum number of documents retrieved per query. This value will act in place of the usual size parameter in the query.",
-            "default": 10.0,
+            "default": 10,
             "type": "number"
           }
         }
@@ -135190,7 +135190,7 @@
           },
           "size": {
             "description": "The number of documents to index per batch.\nUse it when you are indexing from remote to ensure that the batches fit within the on-heap buffer, which defaults to a maximum size of 100 MB.",
-            "default": 1000.0,
+            "default": 1000,
             "type": "number"
           },
           "slice": {
@@ -140621,7 +140621,7 @@
               },
               "delete_objects_max_size": {
                 "description": "The maxmimum batch size, between 1 and 256, used for `BlobBatch` requests.\nDefaults to 256 which is the maximum number supported by the Azure blob batch API.",
-                "default": 256.0,
+                "default": 256,
                 "type": "number"
               },
               "location_mode": {
@@ -140631,7 +140631,7 @@
               },
               "max_concurrent_batch_deletes": {
                 "description": "The maximum number of concurrent batch delete requests that will be submitted for any individual bulk delete with `BlobBatch`.\nNote that the effective number of concurrent deletes is further limited by the Azure client connection and event loop thread limits.\nDefaults to 10, minimum is 1, maximum is 100.",
-                "default": 10.0,
+                "default": 10,
                 "type": "number"
               },
               "metadata_access_tier": {
@@ -140845,7 +140845,7 @@
                   "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html"
                 },
                 "description": "The maxmimum batch size, between 1 and 1000, used for `DeleteObjects` requests.\nDefaults to 1000 which is the maximum number supported by the  AWS DeleteObjects API.",
-                "default": 1000.0,
+                "default": 1000,
                 "type": "number"
               },
               "get_register_retry_delay": {
@@ -140859,7 +140859,7 @@
               },
               "max_multipart_parts": {
                 "description": "The maximum number of parts that Elasticsearch will write during a multipart upload of a single object.\nFiles which are larger than `buffer_size × max_multipart_parts` will be chunked into several smaller objects.\nElasticsearch may also split a file across multiple objects to satisfy other constraints such as the `chunk_size` limit.\nDefaults to `10000` which is the maximum number of parts in a multipart upload in AWS S3.",
-                "default": 10000.0,
+                "default": 10000,
                 "type": "number"
               },
               "max_multipart_upload_cleanup_size": {
@@ -140867,7 +140867,7 @@
                   "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html"
                 },
                 "description": "The maximum number of possibly-dangling multipart uploads to clean up in each batch of snapshot deletions.\nDefaults to 1000 which is the maximum number supported by the AWS ListMultipartUploads API.\nIf set to `0`, Elasticsearch will not attempt to clean up dangling multipart uploads.",
-                "default": 1000.0,
+                "default": 1000,
                 "type": "number"
               },
               "readonly": {
@@ -140965,7 +140965,7 @@
               },
               "max_number_of_snapshots": {
                 "description": "The maximum number of snapshots the repository can contain.\nThe default is `Integer.MAX_VALUE`, which is 2^31-1 or `2147483647`.",
-                "default": 2147483647.0,
+                "default": 2147483647,
                 "type": "number"
               },
               "readonly": {
@@ -141024,7 +141024,7 @@
             "properties": {
               "http_max_retries": {
                 "description": "The maximum number of retries for HTTP and HTTPS URLs.",
-                "default": 5.0,
+                "default": 5,
                 "type": "number"
               },
               "http_socket_timeout": {
@@ -141038,7 +141038,7 @@
               },
               "max_number_of_snapshots": {
                 "description": "The maximum number of snapshots the repository can contain.\nThe default is `Integer.MAX_VALUE`, which is 2^31-1 or `2147483647`.",
-                "default": 2147483647.0,
+                "default": 2147483647,
                 "type": "number"
               },
               "url": {
@@ -141131,7 +141131,7 @@
           },
           "max_number_of_snapshots": {
             "description": "The maximum number of snapshots the repository can contain.\nThe default is `Integer.MAX_VALUE`, which is 2^31-1 or `2147483647`.",
-            "default": 2147483647.0,
+            "default": 2147483647,
             "type": "number"
           },
           "readonly": {
@@ -141156,7 +141156,7 @@
           },
           "http_max_retries": {
             "description": "The maximum number of retries for HTTP and HTTPS URLs.",
-            "default": 5.0,
+            "default": 5,
             "type": "number"
           },
           "http_socket_timeout": {
@@ -141170,7 +141170,7 @@
           },
           "max_number_of_snapshots": {
             "description": "The maximum number of snapshots the repository can contain.\nThe default is `Integer.MAX_VALUE`, which is 2^31-1 or `2147483647`.",
-            "default": 2147483647.0,
+            "default": 2147483647,
             "type": "number"
           },
           "url": {
@@ -141213,7 +141213,7 @@
           },
           "delete_objects_max_size": {
             "description": "The maxmimum batch size, between 1 and 256, used for `BlobBatch` requests.\nDefaults to 256 which is the maximum number supported by the Azure blob batch API.",
-            "default": 256.0,
+            "default": 256,
             "type": "number"
           },
           "location_mode": {
@@ -141223,7 +141223,7 @@
           },
           "max_concurrent_batch_deletes": {
             "description": "The maximum number of concurrent batch delete requests that will be submitted for any individual bulk delete with `BlobBatch`.\nNote that the effective number of concurrent deletes is further limited by the Azure client connection and event loop thread limits.\nDefaults to 10, minimum is 1, maximum is 100.",
-            "default": 10.0,
+            "default": 10,
             "type": "number"
           },
           "metadata_access_tier": {
@@ -141325,7 +141325,7 @@
               "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html"
             },
             "description": "The maxmimum batch size, between 1 and 1000, used for `DeleteObjects` requests.\nDefaults to 1000 which is the maximum number supported by the  AWS DeleteObjects API.",
-            "default": 1000.0,
+            "default": 1000,
             "type": "number"
           },
           "get_register_retry_delay": {
@@ -141339,7 +141339,7 @@
           },
           "max_multipart_parts": {
             "description": "The maximum number of parts that Elasticsearch will write during a multipart upload of a single object.\nFiles which are larger than `buffer_size × max_multipart_parts` will be chunked into several smaller objects.\nElasticsearch may also split a file across multiple objects to satisfy other constraints such as the `chunk_size` limit.\nDefaults to `10000` which is the maximum number of parts in a multipart upload in AWS S3.",
-            "default": 10000.0,
+            "default": 10000,
             "type": "number"
           },
           "max_multipart_upload_cleanup_size": {
@@ -141347,7 +141347,7 @@
               "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html"
             },
             "description": "The maximum number of possibly-dangling multipart uploads to clean up in each batch of snapshot deletions.\nDefaults to 1000 which is the maximum number supported by the AWS ListMultipartUploads API.\nIf set to `0`, Elasticsearch will not attempt to clean up dangling multipart uploads.",
-            "default": 1000.0,
+            "default": 1000,
             "type": "number"
           },
           "readonly": {
@@ -144512,7 +144512,7 @@
             "type": "boolean"
           },
           "retries": {
-            "default": 40.0,
+            "default": 40,
             "type": "number"
           },
           "interval": {
@@ -154902,7 +154902,7 @@
         "description": "Affects how often partial results become available, which happens whenever shard results are reduced.\nA partial reduction is performed every time the coordinating node has received a certain number of new shard responses (5 by default).",
         "deprecated": false,
         "schema": {
-          "default": 5.0,
+          "default": 5,
           "type": "number"
         },
         "style": "form"
@@ -155014,7 +155014,7 @@
         "description": "The number of concurrent shard requests per node this search executes concurrently.\nThis value should be used to limit the impact of the search on the cluster in order to limit the number of concurrent shard requests",
         "deprecated": false,
         "schema": {
-          "default": 5.0,
+          "default": 5,
           "type": "number"
         },
         "style": "form"
@@ -155256,7 +155256,7 @@
         "description": "Number of hits to return",
         "deprecated": false,
         "schema": {
-          "default": 10.0,
+          "default": 10,
           "type": "number"
         },
         "style": "form"
@@ -155267,7 +155267,7 @@
         "description": "Starting offset",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -156092,7 +156092,7 @@
         "description": "Skips the specified number of transforms.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -156103,7 +156103,7 @@
         "description": "The maximum number of transforms to display.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -156542,7 +156542,7 @@
         "description": "Skips the specified number of transforms.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -156578,7 +156578,7 @@
         "description": "The maximum number of transforms to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -158017,7 +158017,7 @@
         "description": "Maximum number of concurrent shard requests that each sub-search request executes per node.",
         "deprecated": false,
         "schema": {
-          "default": 5.0,
+          "default": 5,
           "type": "number"
         },
         "style": "form"
@@ -158610,7 +158610,7 @@
         "description": "Limit the number of affected resources the health report API returns.",
         "deprecated": false,
         "schema": {
-          "default": 1000.0,
+          "default": 1000,
           "type": "number"
         },
         "style": "form"
@@ -161844,7 +161844,7 @@
         "description": "Returns buckets with anomaly scores greater or equal than this value.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -161903,7 +161903,7 @@
         "description": "Skips the specified number of buckets.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -161914,7 +161914,7 @@
         "description": "Specifies the maximum number of buckets to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -161966,7 +161966,7 @@
         "description": "Skips the specified number of calendars. This parameter is supported only when you omit the calendar identifier.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -161977,7 +161977,7 @@
         "description": "Specifies the maximum number of calendars to obtain. This parameter is supported only when you omit the calendar identifier.",
         "deprecated": false,
         "schema": {
-          "default": 10000.0,
+          "default": 10000,
           "type": "number"
         },
         "style": "form"
@@ -162010,7 +162010,7 @@
         "description": "Skips the specified number of categories.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -162031,7 +162031,7 @@
         "description": "Specifies the maximum number of categories to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -162064,7 +162064,7 @@
         "description": "Skips the specified number of data frame analytics jobs.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -162075,7 +162075,7 @@
         "description": "Specifies the maximum number of data frame analytics jobs to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -162119,7 +162119,7 @@
         "description": "Skips the specified number of data frame analytics jobs.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -162130,7 +162130,7 @@
         "description": "Specifies the maximum number of data frame analytics jobs to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -162216,7 +162216,7 @@
         "description": "Skips the specified number of filters.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -162227,7 +162227,7 @@
         "description": "Specifies the maximum number of filters to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -162286,7 +162286,7 @@
         "description": "Returns influencers with anomaly scores greater than or equal to this\nvalue.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -162297,7 +162297,7 @@
         "description": "Skips the specified number of influencers.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -162308,7 +162308,7 @@
         "description": "Specifies the maximum number of influencers to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -162483,7 +162483,7 @@
         "description": "Skips the specified number of snapshots.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -162494,7 +162494,7 @@
         "description": "Specifies the maximum number of snapshots to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -162598,7 +162598,7 @@
         "description": "The number of top anomaly detection job bucket scores to be used in the\n`overall_score` calculation.",
         "deprecated": false,
         "schema": {
-          "default": 1.0,
+          "default": 1,
           "type": "number"
         },
         "style": "form"
@@ -162657,7 +162657,7 @@
         "description": "Skips the specified number of records.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -162668,7 +162668,7 @@
         "description": "Returns records with anomaly scores greater or equal than this value.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -162679,7 +162679,7 @@
         "description": "Specifies the maximum number of records to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -162764,7 +162764,7 @@
         "description": "Skips the specified number of models.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -162785,7 +162785,7 @@
         "description": "Specifies the maximum number of models to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -162838,7 +162838,7 @@
         "description": "Skips the specified number of models.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -162849,7 +162849,7 @@
         "description": "Specifies the maximum number of models to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -163002,7 +163002,7 @@
         "description": "Maximum number of concurrent shard requests that each sub-search request executes per node.",
         "deprecated": false,
         "schema": {
-          "default": 5.0,
+          "default": 5,
           "type": "number"
         },
         "style": "form"
@@ -163305,7 +163305,7 @@
         "description": "Number of samples of thread stacktrace.",
         "deprecated": false,
         "schema": {
-          "default": 10.0,
+          "default": 10,
           "type": "number"
         },
         "style": "form"
@@ -163316,7 +163316,7 @@
         "description": "Specifies the number of hot threads to provide information for.",
         "deprecated": false,
         "schema": {
-          "default": 3.0,
+          "default": 3,
           "type": "number"
         },
         "style": "form"
@@ -163676,7 +163676,7 @@
         "description": "The maximum number of label values to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -163731,7 +163731,7 @@
         "description": "The maximum number of label names to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -163763,7 +163763,7 @@
         "description": "The maximum number of distinct metrics to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -163774,7 +163774,7 @@
         "description": "The maximum number of metadata entries to return for each metric.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -163817,7 +163817,7 @@
         "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -163949,7 +163949,7 @@
         "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -164040,7 +164040,7 @@
         "description": "The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -164349,7 +164349,7 @@
         "description": "The number of shard results that should be reduced at once on the coordinating node.\nIf the potential number of shards in the request can be large, this value should be used as a protection mechanism to reduce the memory overhead per search request.",
         "deprecated": false,
         "schema": {
-          "default": 512.0,
+          "default": 512,
           "type": "number"
         },
         "style": "form"
@@ -164476,7 +164476,7 @@
         "description": "The number of concurrent shard requests per node that the search runs concurrently.\nThis value should be used to limit the impact of the search on the cluster in order to limit the number of concurrent shard requests.",
         "deprecated": false,
         "schema": {
-          "default": 5.0,
+          "default": 5,
           "type": "number"
         },
         "style": "form"
@@ -164622,7 +164622,7 @@
         "description": "The maximum number of documents to collect for each shard.\nIf a query reaches this limit, Elasticsearch terminates the query early.\nElasticsearch collects documents before sorting.\n\nIMPORTANT: Use with caution.\nElasticsearch applies this parameter to each shard handling the request.\nWhen possible, let Elasticsearch perform early termination automatically.\nAvoid specifying this parameter for requests that target data streams with backing indices across multiple data tiers.\nIf set to `0` (default), the query does not terminate early.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -164769,7 +164769,7 @@
         "description": "The number of hits to return.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` parameter.",
         "deprecated": false,
         "schema": {
-          "default": 10.0,
+          "default": 10,
           "type": "number"
         },
         "style": "form"
@@ -164780,7 +164780,7 @@
         "description": "The starting document offset, which must be non-negative.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` parameter.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -164914,7 +164914,7 @@
         "description": "The size, in pixels, of a side of the tile. Vector tiles are square with equal sides.",
         "deprecated": false,
         "schema": {
-          "default": 4096.0,
+          "default": 4096,
           "type": "number"
         },
         "style": "form"
@@ -164940,7 +164940,7 @@
         "description": "Additional zoom levels available through the aggs layer. For example, if <zoom> is 7\nand grid_precision is 8, you can zoom in up to level 15. Accepts 0-8. If 0, results\ndon't include the aggs layer.",
         "deprecated": false,
         "schema": {
-          "default": 8.0,
+          "default": 8,
           "type": "number"
         },
         "style": "form"
@@ -164966,7 +164966,7 @@
         "description": "Maximum number of features to return in the hits layer. Accepts 0-10000.\nIf 0, results don't include the hits layer.",
         "deprecated": false,
         "schema": {
-          "default": 10000.0,
+          "default": 10000,
           "type": "number"
         },
         "style": "form"
@@ -166520,7 +166520,7 @@
         "description": "Skips the specified number of transforms.",
         "deprecated": false,
         "schema": {
-          "default": 0.0,
+          "default": 0,
           "type": "number"
         },
         "style": "form"
@@ -166531,7 +166531,7 @@
         "description": "Specifies the maximum number of transforms to obtain.",
         "deprecated": false,
         "schema": {
-          "default": 100.0,
+          "default": 100,
           "type": "number"
         },
         "style": "form"
@@ -166778,7 +166778,7 @@
                 },
                 "from": {
                   "description": "Starting document offset. By default, you cannot page through more than 10,000\nhits using the from and size parameters. To page through more hits, use the\nsearch_after parameter.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "highlight": {
@@ -166881,7 +166881,7 @@
                 },
                 "size": {
                   "description": "The number of hits to return. By default, you cannot page through more\nthan 10,000 hits using the from and size parameters. To page through more\nhits, use the search_after parameter.",
-                  "default": 10.0,
+                  "default": 10,
                   "type": "number"
                 },
                 "slice": {
@@ -166922,7 +166922,7 @@
                 },
                 "terminate_after": {
                   "description": "Maximum number of documents to collect for each shard. If a query reaches this\nlimit, Elasticsearch terminates the query early. Elasticsearch collects documents\nbefore sorting. Defaults to 0, which does not terminate query execution early.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "timeout": {
@@ -167288,7 +167288,7 @@
                 },
                 "fetch_size": {
                   "description": "Maximum number of events to search at a time for sequence queries.",
-                  "default": 1000.0,
+                  "default": 1000,
                   "allOf": [
                     {
                       "$ref": "#/components/schemas/_types.uint"
@@ -167376,7 +167376,7 @@
                 },
                 "max_samples_per_key": {
                   "description": "By default, the response of a sample query contains up to `10` samples, with one sample per unique set of join keys. Use the `size`\nparameter to get a smaller or larger set of samples. To retrieve more than one sample per set of join keys, use the\n`max_samples_per_key` parameter. Pipes are not supported for sample queries.",
-                  "default": 1.0,
+                  "default": 1,
                   "type": "number"
                 }
               },
@@ -167514,7 +167514,7 @@
                 },
                 "from": {
                   "description": "Starting document offset. By default, you cannot page through more than 10,000\nhits using the from and size parameters. To page through more hits, use the\nsearch_after parameter.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "highlight": {
@@ -167602,7 +167602,7 @@
                 },
                 "size": {
                   "description": "The number of hits to return. By default, you cannot page through more\nthan 10,000 hits using the from and size parameters. To page through more\nhits, use the search_after parameter.",
-                  "default": 10.0,
+                  "default": 10,
                   "type": "number"
                 },
                 "slice": {
@@ -167643,7 +167643,7 @@
                 },
                 "terminate_after": {
                   "description": "Maximum number of documents to collect for each shard. If a query reaches this\nlimit, Elasticsearch terminates the query early. Elasticsearch collects documents\nbefore sorting. Defaults to 0, which does not terminate query execution early.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "timeout": {
@@ -168807,7 +168807,7 @@
                 },
                 "max_num_threads": {
                   "description": "The maximum number of threads to be used by the analysis. Using more\nthreads may decrease the time necessary to complete the analysis at the\ncost of using more CPU. Note that the process may use additional threads\nfor operational functionality other than the analysis itself.",
-                  "default": 1.0,
+                  "default": 1,
                   "type": "number"
                 },
                 "analyzed_fields": {
@@ -168842,7 +168842,7 @@
               "properties": {
                 "anomaly_score": {
                   "description": "Refer to the description for the `anomaly_score` query parameter.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "desc": {
@@ -169067,7 +169067,7 @@
                 },
                 "top_n": {
                   "description": "Refer to the description for the `top_n` query parameter.",
-                  "default": 1.0,
+                  "default": 1,
                   "type": "number"
                 }
               }
@@ -169115,7 +169115,7 @@
                 },
                 "record_score": {
                   "description": "Refer to the description for the `record_score` query parameter.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "sort": {
@@ -169607,7 +169607,7 @@
                 },
                 "from": {
                   "description": "The starting document offset, which must be non-negative.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` parameter.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "highlight": {
@@ -169765,7 +169765,7 @@
                 },
                 "size": {
                   "description": "The number of hits to return, which must not be negative.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` property.",
-                  "default": 10.0,
+                  "default": 10,
                   "type": "number"
                 },
                 "slice": {
@@ -169821,7 +169821,7 @@
                 },
                 "terminate_after": {
                   "description": "The maximum number of documents to collect for each shard.\nIf a query reaches this limit, Elasticsearch terminates the query early.\nElasticsearch collects documents before sorting.\n\nIMPORTANT: Use with caution.\nElasticsearch applies this property to each shard handling the request.\nWhen possible, let Elasticsearch perform early termination automatically.\nAvoid specifying this property for requests that target data streams with backing indices across multiple data tiers.\n\nIf set to `0` (default), the query does not terminate early.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "timeout": {
@@ -169943,7 +169943,7 @@
                 },
                 "buffer": {
                   "description": "The size, in pixels, of a clipping buffer outside the tile. This allows renderers\nto avoid outline artifacts from geometries that extend past the extent of the tile.",
-                  "default": 5.0,
+                  "default": 5,
                   "type": "number"
                 },
                 "exact_bounds": {
@@ -169953,7 +169953,7 @@
                 },
                 "extent": {
                   "description": "The size, in pixels, of a side of the tile. Vector tiles are square with equal sides.",
-                  "default": 4096.0,
+                  "default": 4096,
                   "type": "number"
                 },
                 "fields": {
@@ -169974,7 +169974,7 @@
                 },
                 "grid_precision": {
                   "description": "Additional zoom levels available through the aggs layer. For example, if `<zoom>` is `7`\nand `grid_precision` is `8`, you can zoom in up to level 15. Accepts 0-8. If 0, results\ndon't include the aggs layer.",
-                  "default": 8.0,
+                  "default": 8,
                   "type": "number"
                 },
                 "grid_type": {
@@ -170004,7 +170004,7 @@
                 },
                 "size": {
                   "description": "The maximum number of features to return in the hits layer. Accepts 0-10000.\nIf 0, results don't include the hits layer.",
-                  "default": 10000.0,
+                  "default": 10000,
                   "type": "number"
                 },
                 "sort": {
@@ -170629,7 +170629,7 @@
                 },
                 "from": {
                   "description": "The starting document offset.\nIt must not be negative.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` parameter.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "sort": {
@@ -170645,7 +170645,7 @@
                 },
                 "size": {
                   "description": "The number of hits to return.\nIt must not be negative.\nThe `size` parameter can be set to `0`, in which case no API key matches are returned, only the aggregation results.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` parameter.",
-                  "default": 10.0,
+                  "default": 10,
                   "type": "number"
                 },
                 "search_after": {
@@ -170697,7 +170697,7 @@
                 },
                 "from": {
                   "description": "The starting document offset.\nIt must not be negative.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` parameter.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "sort": {
@@ -170710,7 +170710,7 @@
                 },
                 "size": {
                   "description": "The number of hits to return.\nIt must not be negative.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` parameter.",
-                  "default": 10.0,
+                  "default": 10,
                   "type": "number"
                 },
                 "search_after": {
@@ -170757,7 +170757,7 @@
                 },
                 "from": {
                   "description": "The starting document offset.\nIt must not be negative.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` parameter.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "sort": {
@@ -170773,7 +170773,7 @@
                 },
                 "size": {
                   "description": "The number of hits to return.\nIt must not be negative.\nBy default, you cannot page through more than 10,000 hits using the `from` and `size` parameters.\nTo page through more hits, use the `search_after` parameter.",
-                  "default": 10.0,
+                  "default": 10,
                   "type": "number"
                 },
                 "search_after": {
@@ -170816,7 +170816,7 @@
                 },
                 "size": {
                   "description": "The number of profiles to return.",
-                  "default": 10.0,
+                  "default": 10,
                   "type": "number"
                 },
                 "data": {
@@ -171094,7 +171094,7 @@
                 },
                 "fetch_size": {
                   "description": "The maximum number of rows (or entries) to return in one response.",
-                  "default": 1000.0,
+                  "default": 1000,
                   "type": "number"
                 },
                 "field_multi_value_leniency": {
@@ -171213,7 +171213,7 @@
               "properties": {
                 "fetch_size": {
                   "description": "The maximum number of rows (or entries) to return in one response.",
-                  "default": 1000.0,
+                  "default": 1000,
                   "type": "number"
                 },
                 "filter": {
@@ -171276,7 +171276,7 @@
                 },
                 "size": {
                   "description": "The number of matching terms to return.",
-                  "default": 10.0,
+                  "default": 10,
                   "type": "number"
                 },
                 "timeout": {
@@ -171755,12 +171755,12 @@
               "properties": {
                 "from": {
                   "description": "The offset from the first result to fetch.\nIt must be non-negative.",
-                  "default": 0.0,
+                  "default": 0,
                   "type": "number"
                 },
                 "size": {
                   "description": "The number of hits to return.\nIt must be non-negative.",
-                  "default": 10.0,
+                  "default": 10,
                   "type": "number"
                 },
                 "query": {
