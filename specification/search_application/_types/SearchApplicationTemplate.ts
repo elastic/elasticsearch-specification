@@ -18,10 +18,20 @@
  */
 
 import { Script } from '@_types/Scripting'
+import { Dictionary } from '@spec_utils/Dictionary'
+import { UserDefinedValue } from '@spec_utils/UserDefinedValue'
 
 export class SearchApplicationTemplate {
   /**
    * The associated mustache template.
    */
   script: Script
+  /**
+   * The JSON schema that validates the parameters of search application search and render query requests.
+   * It must be a valid JSON Schema of draft 07.
+   * If it is not specified, Elasticsearch does not validate the parameters before it applies them to the template.
+   * @availability stack since=8.9.0
+   * @availability serverless
+   */
+  dictionary?: Dictionary<string, UserDefinedValue>
 }
