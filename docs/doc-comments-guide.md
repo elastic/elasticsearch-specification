@@ -64,6 +64,8 @@ export interface Request extends RequestBase {
 For more information about the tags in this example (and other common tags such
 as `@deprecated` and `@ext_doc_id`), refer to the [Modeling Guide](https://github.com/elastic/elasticsearch-specification/blob/main/docs/modeling-guide.md#additional-information).
 
+The `@index_privileges` and `@cluster_privileges` tags are comma-separated AND lists: every listed privilege is required. Refer to the [Modeling Guide](https://github.com/elastic/elasticsearch-specification/blob/main/docs/modeling-guide.md#index_privileges) for the rules.
+
 ## Markup language
 
 The specification is the starting point for a number of generators that produce a large range of artifacts, starting with source code in 10 different programming languages. It's essential for the API documentation to be part of these generated artifacts, e.g. to provide autocompletion help in IDEs when using a client library.
