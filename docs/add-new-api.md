@@ -7,6 +7,26 @@ This document explains how to add a new endpoint and how to add a new endpoint d
 > [!TIP]
 > To learn more about how to write docs specifically for our [API references](https://www.elastic.co/docs/api/), refer to the [Contribute to Elastic API docs](https://www.elastic.co/docs/extend/contribute/api-docs/).
 
+## Documentation checklist for new APIs
+
+The API reference is generated from this repository. A new endpoint is complete only when its definition carries the
+documentation the API reference needs. Check each item before you open the pull request:
+
+- [ ] **Operation summary and description.** The first phrase of the request's doc comment is a one-line summary that
+  ends with a period. Leave a blank line, then write a longer description of what the API does.
+- [ ] **Privileges.** Add `@index_privileges` and/or `@cluster_privileges` to the request. The value is a comma-separated
+  AND list of the minimum privileges the operation needs; see the [`@index_privileges`](modeling-guide.md#index_privileges)
+  section of the Modeling Guide. Omit the tags only when any authenticated user can call the API.
+- [ ] **Documentation link.** Give the endpoint a `@doc_id` and add its row to
+  [`specification/_doc_ids/table.csv`](https://github.com/elastic/elasticsearch-specification/blob/main/specification/_doc_ids/table.csv).
+  Use `@ext_doc_id` for the conceptual documentation page.
+- [ ] **Property descriptions.** Every request and response property has a description. State the constraints the parser
+  enforces (ranges, maximum lengths, mutually exclusive fields) and add `@server_default` when the server has a default.
+- [ ] **Examples.** Add one valid request example and one success response example in the endpoint's `examples` folder.
+  Add an example under `examples/{status}_response` for each status in the response's `exceptions`.
+- [ ] **Availability.** Declare `@availability` for every flavor where the API exists (`stack` and/or `serverless`), with
+  the release that introduced it and its stability and visibility.
+
 ## rest-api-spec
 
 Note that you currently need to define endpoints twice:
@@ -77,9 +97,16 @@ NOTE: The `@rest_spec_name` affects the CLI command name. Refer to the [Modeling
 Following, you can find a template valid for any request definition.
 
 ```ts
- /*
+ /**
+ * <operation summary>. Must end with a period.
+ *
+ * <Optional longer description of the operation.>
+ *
  * @rest_spec_name endpoint.name
  * @availability stack since=1.2.3 stability=stable|beta|experimental|tech_preview
+ * @index_privileges <index privileges>
+ * @cluster_privileges <cluster privileges>
+ * @doc_id <doc id from specification/_doc_ids/table.csv>
  */
 interface Request extends RequestBase {
   urls: [
@@ -102,9 +129,16 @@ interface Request extends RequestBase {
 
 In some cases, the request could take one or more generics, in such case the definition will be:
 ```ts
- /*
+ /**
+ * <operation summary>. Must end with a period.
+ *
+ * <Optional longer description of the operation.>
+ *
  * @rest_spec_name endpoint.name
  * @availability stack since=1.2.3 stability=stable|beta|experimental|tech_preview
+ * @index_privileges <index privileges>
+ * @cluster_privileges <cluster privileges>
+ * @doc_id <doc id from specification/_doc_ids/table.csv>
  */
 interface Request<Generic> extends RequestBase {
   urls: [
