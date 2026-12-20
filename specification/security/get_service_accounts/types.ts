@@ -107,6 +107,16 @@ export class UserManagedServiceAccount {
    * @availability stack since=9.6.0
    */
   updated_by_profile_uid?: string
+  /**
+   * The full name of the account.
+   * @availability stack since=9.7.0
+   */
+  full_name?: string
+  /**
+   * The initials of the account.
+   * @availability stack since=9.7.0
+   */
+  initials?: string
 }
 
 /**
