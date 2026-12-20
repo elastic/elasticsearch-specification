@@ -83,5 +83,17 @@ export interface Request extends RequestBase {
      * It has no meaning to Elasticsearch. Absent when the account has no description.
      */
     description?: string
+    /**
+     * The full name of the account, up to a maximum of 50 characters. An empty or whitespace-only value is accepted.
+     * A write without `full_name` clears it, because every PUT replaces the account.
+     * @availability stack since=9.7.0
+     */
+    full_name?: string
+    /**
+     * The initials of the account, at most 2 extended grapheme clusters and 32 UTF-16 code units.
+     * A write without `initials` clears it, because every PUT replaces the account.
+     * @availability stack since=9.7.0
+     */
+    initials?: string
   }
 }
