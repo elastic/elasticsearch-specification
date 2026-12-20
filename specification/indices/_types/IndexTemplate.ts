@@ -22,7 +22,7 @@ import { TypeMapping } from '@_types/mapping/TypeMapping'
 import { long } from '@_types/Numeric'
 import { DateTime, EpochTime, UnitMillis } from '@_types/Time'
 import {
-  DataStreamLifecycle,
+  DataStreamLifecycleTemplate,
   DataStreamLifecycleWithRollover
 } from '@indices/_types/DataStreamLifecycle'
 import { DataStreamOptions } from '@indices/_types/DataStreamOptions'
@@ -144,7 +144,7 @@ export class IndexTemplateSummary {
    * @availability stack since=8.11.0 stability=stable
    * @availability serverless stability=stable
    */
-  lifecycle?: DataStreamLifecycle
+  lifecycle?: DataStreamLifecycleTemplate
   /**
    * @availability stack since=8.19.0 stability=stable
    * @availability serverless stability=stable
