@@ -1,5 +1,5 @@
 doc_id,doc_url,doc_url_serverless,previous_version_doc_url,description
-ack-watch,https://www.elastic.co/docs/explore-analyze/alerts-cases/watcher/actions#example,[use-doc-url],,Learn more about actions
+ack-watch,https://www.elastic.co/docs/explore-analyze/alerting/watcher/actions#example,[use-doc-url],,Learn more about actions
 apis,https://www.elastic.co/docs/api/elasticsearch,[use-doc-url],,More about the Elasticsearch API
 add-nodes,https://www.elastic.co/docs/deploy-manage/maintenance/add-and-remove-elasticsearch-nodes,[use-doc-url],,More about node management
 ai21-api-models,https://docs.ai21.com/docs/jamba-foundation-models,[use-doc-url],,Learn more about Jamba
@@ -27,15 +27,15 @@ anthropic-messages,https://docs.anthropic.com/en/api/messages,[use-doc-url],,Abo
 anthropic-models,https://docs.anthropic.com/en/docs/about-claude/models/all-models#model-names,[use-doc-url],,About models overview - Claude
 api-date-math-index-names,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/api-conventions#api-date-math-index-names,[use-doc-url],,About date math in index names
 api-root,https://www.elastic.co/docs/api/elasticsearch/group/endpoint-info,[use-doc-url],https://www.elastic.co/guide/en/elasticsearch/reference/8.19/rest-api-root.html,Learn more about the info API
-append-processor,https://www.elastic.co/docs/reference/enrich-processor/append-processor,[use-doc-url],,More about append processors
+append-processor,https://www.elastic.co/docs/reference/ingest-processor/append-processor,[use-doc-url],,More about append processors
 async-search,https://www.elastic.co/docs/api/elasticsearch/operation/operation-async-search-submit,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-async-search-submit,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/async-search.html,About running an async search
-attachment,https://www.elastic.co/docs/reference/enrich-processor/attachment,[use-doc-url],,More about attachment processors
+attachment,https://www.elastic.co/docs/reference/ingest-processor/attachment,[use-doc-url],,More about attachment processors
 autoscaling,https://www.elastic.co/docs/deploy-manage/autoscaling,[use-doc-url],,Learn more about autoscaling
 autoscaling-deciders,https://www.elastic.co/docs/deploy-manage/autoscaling/autoscaling-deciders,[use-doc-url],,More about autoscaling deciders
-autoscaling-delete-autoscaling-policy,https://www.elastic.co/docs/api/elasticsearch/operation/operation-autoscaling-delete-autoscaling-policy,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/autoscaling-delete-autoscaling-policy.html,Learn more about autoscaling
-autoscaling-get-autoscaling-capacity,https://www.elastic.co/docs/api/elasticsearch/operation/operation-autoscaling-get-autoscaling-capacity,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/autoscaling-get-autoscaling-capacity.html,Learn more about autoscaling
-autoscaling-get-autoscaling-policy,https://www.elastic.co/docs/api/elasticsearch/operation/operation-autoscaling-get-autoscaling-policy,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/autoscaling-get-autoscaling-policy.html,Learn more about autoscaling
-autoscaling-put-autoscaling-policy,https://www.elastic.co/docs/api/elasticsearch/operation/operation-autoscaling-put-autoscaling-policy,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/autoscaling-put-autoscaling-policy.html,Learn more about autoscaling
+autoscaling-delete-autoscaling-policy,https://www.elastic.co/docs/deploy-manage/autoscaling,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/autoscaling-delete-autoscaling-policy.html,Learn more about autoscaling
+autoscaling-get-autoscaling-capacity,https://www.elastic.co/docs/deploy-manage/autoscaling,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/autoscaling-get-autoscaling-capacity.html,Learn more about autoscaling
+autoscaling-get-autoscaling-policy,https://www.elastic.co/docs/deploy-manage/autoscaling,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/autoscaling-get-autoscaling-policy.html,Learn more about autoscaling
+autoscaling-put-autoscaling-policy,https://www.elastic.co/docs/deploy-manage/autoscaling,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/autoscaling-put-autoscaling-policy.html,Learn more about autoscaling
 avoid-index-pattern-collisions,https://www.elastic.co/docs/manage-data/data-store/templates#avoid-index-pattern-collisions,[use-doc-url],,Learn more about templates
 azureaistudio-api-keys,https://ai.azure.com/,[use-doc-url],,More about Microsoft foundry
 azureaistudio-endpoint-types,https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/deployments-overview#billing-for-deploying-and-inferencing-llms-in-azure-ai-studio,[use-doc-url],,About Azure AI deployment types
@@ -48,7 +48,7 @@ azureopenai-quota-limits,https://learn.microsoft.com/en-us/azure/ai-services/ope
 behavioral-analytics-collection-event,https://www.elastic.co/docs/api/elasticsearch/operation/operation-search-application-post-behavioral-analytics-event,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/post-analytics-collection-event.html,About posting an analytics event
 behavioral-analytics-event-reference,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/behavioral-analytics-event-reference.html,[use-doc-url],,About behavioral analytics events
 byte-units,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/api-conventions#byte-units,[use-doc-url],,About API byte size units
-bytes-processor,https://www.elastic.co/docs/reference/enrich-processor/bytes-processor,[use-doc-url],,More about bytes processors
+bytes-processor,https://www.elastic.co/docs/reference/ingest-processor/bytes-processor,[use-doc-url],,More about bytes processors
 calendar-and-fixed-intervals,https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-datehistogram-aggregation#calendar_and_fixed_intervals,[use-doc-url],,About date histogram aggregation
 capabilities,https://github.com/elastic/elasticsearch/blob/main/rest-api-spec/src/yamlRestTest/resources/rest-api-spec/test/README.asciidoc#require-or-skip-api-capabilities,[use-doc-url],,About skipping API capabilities
 cat-alias,https://www.elastic.co/docs/api/elasticsearch/operation/operation-cat-aliases,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-cat-aliases,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/cat-alias.html,Learn more about aliases
@@ -93,9 +93,9 @@ ccr-post-unfollow,https://www.elastic.co/docs/api/elasticsearch/operation/operat
 ccr-put-auto-follow-pattern,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ccr-put-auto-follow-pattern,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/ccr-put-auto-follow-pattern.html,More about auto-follow patterns
 ccr-put-follow,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ccr-follow,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/ccr-put-follow.html,More about creating a follower
 ccr-resume-auto-follow-pattern,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ccr-resume-auto-follow-pattern,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/ccr-resume-auto-follow-pattern.html,Resuming auto-follow patterns
-ccs-network-delays,https://www.elastic.co/docs/solutions/search/cross-cluster-search#ccs-network-delays,[use-doc-url],,More about cross-cluster search
+ccs-network-delays,https://www.elastic.co/docs/explore-analyze/cross-cluster-search#ccs-network-delays,[use-doc-url],,More about cross-cluster search
 ccs-privileges,https://www.elastic.co/docs/deploy-manage/remote-clusters/remote-clusters-cert#remote-clusters-privileges-ccs,[use-doc-url],,About adding remote clusters
-cef-processor,https://www.elastic.co/docs/reference/enrich-processor/cef-processor,[use-doc-url],,Learn more about CEF processor
+cef-processor,https://www.elastic.co/docs/reference/ingest-processor/cef-processor,[use-doc-url],,Learn more about CEF processor
 chunking-strategies,https://www.elastic.co/docs/explore-analyze/elastic-inference/inference-api#chunking-strategies,[use-doc-url],,More about inference integrations
 clean-up-snapshot-repo,https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/self-managed#snapshots-repository-cleanup,[use-doc-url],,About managing snapshot
 clear-repositories-metering-archive-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-nodes-clear-repositories-metering-archive,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/clear-repositories-metering-archive-api.html,About clearing metering archives
@@ -124,7 +124,7 @@ cluster,https://www.elastic.co/docs/api/elasticsearch/group/endpoint-cluster,[us
 cohere-api-keys,https://dashboard.cohere.com/api-keys,[use-doc-url],,More about Cohere API keys
 cohere-models,https://docs.cohere.com/docs/models#command,[use-doc-url],,Learn more about Cohere models
 common-options,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/common-options,[use-doc-url],,About API common options
-community-id-processor,https://www.elastic.co/docs/reference/enrich-processor/community-id-processor,[use-doc-url],,More about community id processor
+community-id-processor,https://www.elastic.co/docs/reference/ingest-processor/community-id-processor,[use-doc-url],,More about community id processor
 connector-sync-job-cancel,https://www.elastic.co/docs/api/elasticsearch/operation/operation-connector-sync-job-cancel,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-connector-sync-job-cancel,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/cancel-connector-sync-job-api.html,About canceling a connector sync
 connector-sync-job-checkin,https://www.elastic.co/docs/api/elasticsearch/operation/operation-connector-sync-job-check-in,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/check-in-connector-sync-job-api.html,About checking in a connector
 connector-sync-job-claim,https://www.elastic.co/docs/api/elasticsearch/operation/operation-connector-sync-job-claim,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/claim-connector-sync-job-api.html,About claiming a sync job
@@ -139,7 +139,7 @@ connector-checkin,https://www.elastic.co/docs/api/elasticsearch/operation/operat
 connector-delete,https://www.elastic.co/docs/api/elasticsearch/operation/operation-connector-delete,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-connector-delete,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-connector-api.html,More about deleting a connector
 connector-features,https://www.elastic.co/docs/api/elasticsearch/operation/operation-connector-update-features,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/update-connector-features-api.html,Updating connector features
 connector-get,https://www.elastic.co/docs/api/elasticsearch/operation/operation-connector-get,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-connector-get,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-connector-api.html,More about getting a connector
-connector-last-sync,https://www.elastic.co/docs/api/elasticsearch/operation/operation-connector-last-sync,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/update-connector-last-sync-api.html,Learn more about last sync
+connector-last-sync,,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/update-connector-last-sync-api.html,Learn more about last sync
 connector-list,https://www.elastic.co/docs/api/elasticsearch/operation/operation-connector-list,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-connector-list,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/list-connector-api.html,More about getting all connectors
 connector-post,https://www.elastic.co/docs/api/elasticsearch/operation/operation-connector-put,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-connector-put,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/create-connector-api.html,More about managing a connector
 connector-put,https://www.elastic.co/docs/api/elasticsearch/operation/operation-connector-put,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-connector-put,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/create-connector-api.html,More about managing a connector
@@ -157,20 +157,20 @@ connector-update-service-type,https://www.elastic.co/docs/api/elasticsearch/oper
 connector-update-status,https://www.elastic.co/docs/api/elasticsearch/operation/operation-connector-update-status,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-connector-update-status,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/update-connector-status-api.html,Updating connector status
 contextualai-api-keys,https://docs.contextual.ai/quickstarts/platform-api#api-authentication-setup,[use-doc-url],,Learn more about Contextual AI API keys
 contextualai-rerank,https://docs.contextual.ai/api-reference/rerank/rerank#body-model,[use-doc-url],,Learn more about Contextual AI rerank models
-convert-processor,https://www.elastic.co/docs/reference/enrich-processor/convert-processor,[use-doc-url],,More about the convert processor
+convert-processor,https://www.elastic.co/docs/reference/ingest-processor/convert-processor,[use-doc-url],,More about the convert processor
 create_index_from_source_index,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/create-index-from-source,[use-doc-url],,Creating an index from source
 cron-expressions,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/api-conventions#api-cron-expressions,[use-doc-url],,About API cron expressions
-csv-processor,https://www.elastic.co/docs/reference/enrich-processor/csv-processor,[use-doc-url],,More about the CSV processor
+csv-processor,https://www.elastic.co/docs/reference/ingest-processor/csv-processor,[use-doc-url],,More about the CSV processor
 dangling-index-delete,https://www.elastic.co/docs/api/elasticsearch/operation/operation-dangling-indices-delete-dangling-index,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/dangling-index-delete.html,About deleting a dangling index
 dangling-index-import,https://www.elastic.co/docs/api/elasticsearch/operation/operation-dangling-indices-import-dangling-index,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/dangling-index-import.html,About importing a dangling index
 dangling-indices-list,https://www.elastic.co/docs/api/elasticsearch/operation/operation-dangling-indices-list-dangling-indices,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/dangling-indices-list.html,More about the dangling indices
-data-recovery-get-backups,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-data-recovery-get-backups,,About backups
+data-recovery-get-backups,,,,About backups
 data-recovery-get-recovery,,,,About getting a recovery
-data-recovery-get-recovery-sources,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-data-recovery-get-recovery-sources,,About recovery sources
-data-recovery-get-rpo-series,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-data-recovery-get-rpo-series,,About the recovery point objective series
+data-recovery-get-recovery-sources,,,,About recovery sources
+data-recovery-get-rpo-series,,,,About the recovery point objective series
 data-recovery-list-recoveries,,,,About listing recoveries
 data-recovery-start-recovery,,,,About starting a recovery
-data-processor,https://www.elastic.co/docs/reference/enrich-processor/date-processor,[use-doc-url],,More about the date processor
+data-processor,https://www.elastic.co/docs/reference/ingest-processor/date-processor,[use-doc-url],,More about the date processor
 data-stream-delete,https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-delete-data-stream,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-indices-delete-data-stream,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/indices-delete-data-stream.html,More about deleting data streams
 data-stream-delete-lifecycle,https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-delete-data-lifecycle,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/data-streams-delete-lifecycle.html,Deleting data stream lifecycle
 data-stream-delete-options,https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-delete-data-stream-options,,,Deleting data stream options
@@ -187,7 +187,7 @@ data-stream-stats-api,https://www.elastic.co/docs/api/elasticsearch/operation/op
 data-stream-update,https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-modify-data-stream,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-indices-modify-data-stream,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/modify-data-streams-api.html,More about updating data streams
 data-stream-update-options,https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-put-data-stream-options,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-indices-put-data-stream-options,,Updating data stream options
 data-streams,https://www.elastic.co/docs/manage-data/data-store/data-streams,[use-doc-url],,Learn more about data streams
-date-index-name-processor,https://www.elastic.co/docs/reference/enrich-processor/date-index-name-processor,[use-doc-url],,About date index name processor
+date-index-name-processor,https://www.elastic.co/docs/reference/ingest-processor/date-index-name-processor,[use-doc-url],,About date index name processor
 dcg,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval#_discounted_cumulative_gain_dcg,[use-doc-url],,More about ranking evaluation
 deepseek-api-keys,https://api-docs.deepseek.com/,[use-doc-url],,Learn more about DeepSeek API
 defining-roles,https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/defining-roles,[use-doc-url],,More about defining roles
@@ -201,7 +201,7 @@ delete-synonyms-set,https://www.elastic.co/docs/api/elasticsearch/operation/oper
 delete-trained-models-aliases,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-delete-trained-model-alias,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-ml-delete-trained-model-alias,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-trained-models-aliases.html,About deleting a trained model
 delete-trained-models,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-delete-trained-model,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-ml-delete-trained-model,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-trained-models.html,About deleting a trained model
 delete-transform,https://www.elastic.co/docs/api/elasticsearch/operation/operation-transform-delete-transform,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-transform-delete-transform,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-transform.html,More about deleting a transform
-dissect-processor,https://www.elastic.co/docs/reference/enrich-processor/dissect-processor,[use-doc-url],,More about the dissect processor
+dissect-processor,https://www.elastic.co/docs/reference/ingest-processor/dissect-processor,[use-doc-url],,More about the dissect processor
 distance-units,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/api-conventions#distance-units,[use-doc-url],,About API distance units
 dlm-searchable-snapshots,https://www.elastic.co/docs/manage-data/lifecycle/data-stream/dlm-searchable-snapshots,[use-doc-url],,Searchable snapshots for data streams
 docs-bulk,https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-bulk,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/docs-bulk.html,About bulk index or delete
@@ -212,9 +212,9 @@ docs-get,https://www.elastic.co/docs/api/elasticsearch/operation/operation-get,h
 docs-index,https://www.elastic.co/docs/api/elasticsearch/operation/operation-create,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-create,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/docs-index_.html,About indexing a new document
 docs-multi-get,https://www.elastic.co/docs/api/elasticsearch/operation/operation-mget,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-mget,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/docs-multi-get.html,More about multiple documents
 docs-multi-termvectors,https://www.elastic.co/docs/api/elasticsearch/operation/operation-mtermvectors,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-mtermvectors,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/docs-multi-termvectors.html,More about multiple term vectors
-docs-cancel-reindex,https://www.elastic.co/docs/api/elasticsearch#TODO,[use-doc-url],,Cancel a reindex task
-docs-get-reindex,https://www.elastic.co/docs/api/elasticsearch#TODO,[use-doc-url],,Get a reindex task
-docs-list-reindex,https://www.elastic.co/docs/api/elasticsearch#TODO,[use-doc-url],,List active reindex tasks
+docs-cancel-reindex,https://www.elastic.co/docs/api/elasticsearch/operation/operation-cancel-reindex,[use-doc-url],,Cancel a reindex task
+docs-get-reindex,https://www.elastic.co/docs/api/elasticsearch/operation/operation-get-reindex,[use-doc-url],,Get a reindex task
+docs-list-reindex,https://www.elastic.co/docs/api/elasticsearch/operation/operation-list-reindex,[use-doc-url],,List active reindex tasks
 docs-reindex,https://www.elastic.co/docs/api/elasticsearch/operation/operation-reindex,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-reindex,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/docs-reindex.html,More about reindexing documents
 docs-termvectors,https://www.elastic.co/docs/api/elasticsearch/operation/operation-termvectors,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-termvectors,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/docs-termvectors.html,About term vector information
 docs-update-by-query,https://www.elastic.co/docs/api/elasticsearch/operation/operation-update-by-query,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-update-by-query,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/docs-update-by-query.html,More about updating documents
@@ -222,11 +222,11 @@ docs-update-by-query-rethrottle,https://www.elastic.co/docs/api/elasticsearch/op
 docs-update,https://www.elastic.co/docs/api/elasticsearch/operation/operation-update,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-update,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/docs-update.html,More about updating a document
 document-input-parameters,https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-mlt-query#_document_input_parameters,[use-doc-url],,More about more_like_this query
 docvalue-fields,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-selected-fields#docvalue-fields,[use-doc-url],,About retrieving selected fields
-dot-expand-processor,https://www.elastic.co/docs/reference/enrich-processor/dot-expand-processor,[use-doc-url],,About the dot expander processor
-drop-processor,https://www.elastic.co/docs/reference/enrich-processor/drop-processor,[use-doc-url],,More about the drop processor
+dot-expand-processor,https://www.elastic.co/docs/reference/ingest-processor/dot-expand-processor,[use-doc-url],,About the dot expander processor
+drop-processor,https://www.elastic.co/docs/reference/ingest-processor/drop-processor,[use-doc-url],,More about the drop processor
 eland-import,https://www.elastic.co/docs/explore-analyze/machine-learning/nlp/ml-nlp-import-model#ml-nlp-import-script,[use-doc-url],,About importing a trained model
-encryption-reset,https://www.elastic.co/docs/api/elasticsearch#TODO,[use-doc-url],,About Elasticsearch API
-enrich-processor,https://www.elastic.co/docs/reference/enrich-processor/enrich-processor,[use-doc-url],,More about the enrich processor
+encryption-reset,https://www.elastic.co/docs/api/elasticsearch/operation/operation-encryption-reset,[use-doc-url],,About Elasticsearch API
+enrich-processor,https://www.elastic.co/docs/reference/ingest-processor/enrich-processor,[use-doc-url],,More about the enrich processor
 enrich-stats-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-enrich-stats,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/enrich-stats-api.html,Learn more about enrich stats
 eql-async-search-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-eql-get,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-eql-get,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-async-eql-search-api.html,About async EQL search results
 eql-async-search-delete,https://www.elastic.co/docs/api/elasticsearch/operation/operation-eql-delete,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-eql-delete,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-async-eql-search-api.html,About deleting an async EQL
@@ -237,16 +237,16 @@ eql-sequences,https://www.elastic.co/docs/reference/query-languages/eql/eql-synt
 eql-missing-events,https://www.elastic.co/docs/reference/query-languages/eql/eql-syntax#eql-missing-events,[use-doc-url],,More about EQL syntax reference
 eql-syntax,https://www.elastic.co/docs/reference/query-languages/eql/eql-syntax,[use-doc-url],,More about EQL syntax reference
 eql,https://www.elastic.co/docs/explore-analyze/query-filter/languages/eql,[use-doc-url],,Learn more about EQL
-esql,https://www.elastic.co/docs/explore-analyze/query-filter/languages/esql,[use-doc-url],,More about ES|QL reference
+esql,https://www.elastic.co/docs/reference/query-languages/esql,[use-doc-url],,More about ES|QL reference
 esql-data-federation,https://www.elastic.co/docs/reference/query-languages/esql/esql-data-federation,[use-doc-url],,ES|QL Data Federation
 esql-async-query,https://www.elastic.co/docs/api/elasticsearch/operation/operation-esql-async-query,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/esql-async-query-api.html,About running an async ES|QL
 esql-async-query-delete,https://www.elastic.co/docs/api/elasticsearch/operation/operation-esql-async-query-delete,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/esql-async-query-delete-api.html,About deleting an async ES|QL
 esql-async-query-get,https://www.elastic.co/docs/api/elasticsearch/operation/operation-esql-async-query-get,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/esql-async-query-get-api.html,About async ES|QL query results
 esql-async-query-stop,https://www.elastic.co/docs/api/elasticsearch/operation/operation-esql-async-query-stop,,,About stopping async ES|QL query
-esql-query,https://www.elastic.co/docs/explore-analyze/query-filter/languages/esql-rest,[use-doc-url],,About using the ES|QL rest API
-esql-query-params,https://www.elastic.co/docs/explore-analyze/query-filter/languages/esql-rest#esql-rest-params,[use-doc-url],,About using the ES|QL rest API
-esql-returning-localized-results,https://www.elastic.co/docs/explore-analyze/query-filter/languages/esql-rest#esql-locale-param,[use-doc-url],,About using the ES|QL rest API
-esql-timezones,https://www.elastic.co/docs/explore-analyze/query-filter/languages/esql-rest#esql-timezones,[use-doc-url],,About using the ES|QL rest API
+esql-query,https://www.elastic.co/docs/reference/query-languages/esql/esql-rest,[use-doc-url],,About using the ES|QL rest API
+esql-query-params,https://www.elastic.co/docs/reference/query-languages/esql/esql-rest#esql-rest-params,[use-doc-url],,About using the ES|QL rest API
+esql-returning-localized-results,https://www.elastic.co/docs/reference/query-languages/esql/esql-rest#esql-locale-param,[use-doc-url],,About using the ES|QL rest API
+esql-timezones,https://www.elastic.co/docs/reference/query-languages/esql/esql-rest#esql-timezones,[use-doc-url],,About using the ES|QL rest API
 esql-query-settings,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-set-sources,[use-doc-url],,About setting ES|QL query settings
 esql-setting-time-zone,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-time_zone,[use-doc-url],,About the ES|QL time_zone query setting
 esql-setting-approximation,https://www.elastic.co/docs/reference/query-languages/esql/directives/set#esql-approximation,[use-doc-url],,About the ES|QL approximation query setting
@@ -266,18 +266,18 @@ esql-views,https://www.elastic.co/docs/reference/query-languages/esql/esql-views
 esql-put-data-source,https://www.elastic.co/docs/api/elasticsearch/operation/operation-esql-put-data-source,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-esql-put-data-source,,About Elasticsearch API
 esql-get-data-source,https://www.elastic.co/docs/api/elasticsearch/operation/operation-esql-get-data-source,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-esql-get-data-source,,About Elasticsearch API
 esql-delete-data-source,https://www.elastic.co/docs/api/elasticsearch/operation/operation-esql-delete-data-source,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-esql-delete-data-source,,About Elasticsearch API
-esql-test-data-source-connection,https://www.elastic.co/docs/api/elasticsearch/operation/operation-esql-data-source-test-connection,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-esql-data-source-test-connection,,About Elasticsearch API
+esql-test-data-source-connection,https://www.elastic.co/docs/reference/query-languages/esql/esql-data-federation-manage-data-sources,[use-doc-url],,About Elasticsearch API
 esql-put-dataset,https://www.elastic.co/docs/api/elasticsearch/operation/operation-esql-put-dataset,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-esql-put-dataset,,About Elasticsearch API
 esql-get-dataset,https://www.elastic.co/docs/api/elasticsearch/operation/operation-esql-get-dataset,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-esql-get-dataset,,About Elasticsearch API
 esql-delete-dataset,https://www.elastic.co/docs/api/elasticsearch/operation/operation-esql-delete-dataset,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-esql-delete-dataset,,About Elasticsearch API
 evaluate-dfanalytics,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-evaluate-data-frame,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-ml-evaluate-data-frame,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/evaluate-dfanalytics.html,About evaluating data frame
 execute-enrich-policy-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-enrich-execute-policy,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-enrich-execute-policy,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/execute-enrich-policy-api.html,About running an enrich policy
-execute-watch,https://www.elastic.co/docs/explore-analyze/alerts-cases/watcher/execute-watch,[use-doc-url],https://www.elastic.co/guide/en/elasticsearch/reference/8.19/watcher-api-execute-watch.html,More about executing a watch
+execute-watch,https://www.elastic.co/docs/explore-analyze/alerting/watcher/execute-watch,[use-doc-url],https://www.elastic.co/guide/en/elasticsearch/reference/8.19/watcher-api-execute-watch.html,More about executing a watch
 expected-reciprocal,https://www.elastic.co/docs/api/elasticsearch/operation/operation-rank-eval#_expected_reciprocal_rank_err,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-rank-eval#_expected_reciprocal_rank_err,,About evaluating ranked search
 explain-dfanalytics,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-explain-data-frame-analytics,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/explain-dfanalytics.html,Explaining data frame analytics
 explain-lifecycle-state,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/explain-lifecycle,[use-doc-url],,About explaining lifecycle state
 evaluate-ranked-search-results,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval,[use-doc-url],,More about ranking evaluation
-fail-processor,https://www.elastic.co/docs/reference/enrich-processor/fail-processor,[use-doc-url],,More about the fail processor
+fail-processor,https://www.elastic.co/docs/reference/ingest-processor/fail-processor,[use-doc-url],,More about the fail processor
 features-reset,https://www.elastic.co/docs/api/elasticsearch/operation/operation-features-reset-features,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/reset-features-api.html,More about resetting the features
 field-and-document-access-control,https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level,[use-doc-url],,More about controlling access
 field-usage-stats,https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-field-usage-stats,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/field-usage-stats.html,More about field usage stats
@@ -286,22 +286,22 @@ find-field-structure,https://www.elastic.co/docs/api/elasticsearch/group/endpoin
 find-message-structure,https://www.elastic.co/docs/api/elasticsearch/operation/operation-text-structure-find-message-structure,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/find-message-structure.html,About finding message structure
 find-structure,https://www.elastic.co/docs/api/elasticsearch/operation/operation-text-structure-find-structure,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/find-structure.html,About finding text structure
 find-text-structure-examples,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/find-text-structure-examples,[use-doc-url],,About finding text structure API
-fingerprint-processor,https://www.elastic.co/docs/reference/enrich-processor/fingerprint-processor,[use-doc-url],,About the fingerprint processor
+fingerprint-processor,https://www.elastic.co/docs/reference/ingest-processor/fingerprint-processor,[use-doc-url],,About the fingerprint processor
 fireworksai-api-keys,https://docs.fireworks.ai/,[use-doc-url],,More about Fireworks AI
 fireworksai-embeddings,https://docs.fireworks.ai/guides/querying-embeddings-models,[use-doc-url],,About Fireworks AI embeddings
 fireworksai-recommended-models,https://docs.fireworks.ai/guides/recommended-models,[use-doc-url],,About Fireworks AI models
 fireworksai-rate-limits,https://docs.fireworks.ai/guides/quotas_usage/rate-limits,[use-doc-url],,Learn more about rate limits
 fleet-multi-search,https://www.elastic.co/docs/api/elasticsearch/operation/operation-fleet-msearch,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/fleet-multi-search.html,About running multiple Fleet
 fleet-search,https://www.elastic.co/docs/api/elasticsearch/operation/operation-fleet-search,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/fleet-search.html,More about running a Fleet search
-foreach-processor,https://www.elastic.co/docs/reference/enrich-processor/foreach-processor,[use-doc-url],,More about the foreach processor
+foreach-processor,https://www.elastic.co/docs/reference/ingest-processor/foreach-processor,[use-doc-url],,More about the foreach processor
 fuzziness,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/common-options#fuzziness,[use-doc-url],,About the fuzziness parameter
 gap-policy,https://www.elastic.co/docs/reference/aggregations/pipeline#gap-policy,[use-doc-url],,More about pipelines gap policy
 geo-shape,https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/geo-shape,[use-doc-url],,About the geo-shape field type
-geo-grid-processor,https://www.elastic.co/docs/reference/enrich-processor/ingest-geo-grid-processor,[use-doc-url],,More about the geo-grid processor
+geo-grid-processor,https://www.elastic.co/docs/reference/ingest-processor/ingest-geo-grid-processor,[use-doc-url],,More about the geo-grid processor
 geoip-delete-database,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ingest-delete-geoip-database,,,About deleting GeoIP database
 geoip-get-database,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ingest-get-geoip-database,,,About GeoIP database
 geoip-put-database,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ingest-put-geoip-database,,,Creating or updating GeoIP
-geoip-processor,https://www.elastic.co/docs/reference/enrich-processor/geoip-processor,[use-doc-url],,More about the GeoIP processor
+geoip-processor,https://www.elastic.co/docs/reference/ingest-processor/geoip-processor,[use-doc-url],,More about the GeoIP processor
 geoip-stats-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ingest-geo-ip-stats,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/geoip-stats-api.html,More about GeoIP statistics
 get-basic-status,https://www.elastic.co/docs/api/elasticsearch/operation/operation-license-get-basic-status,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-basic-status.html,About the basic license status
 get-dfanalytics-stats,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-get-data-frame-analytics-stats,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-ml-get-data-frame-analytics-stats,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-dfanalytics-stats.html,About data frame analytics stats
@@ -329,10 +329,10 @@ googleaistudio-models,https://ai.google.dev/gemini-api/docs/models,[use-doc-url]
 graph,https://www.elastic.co/docs/explore-analyze/visualize/graph,[use-doc-url],,Learn more about graphs
 graph-explore-api,https://www.elastic.co/docs/api/elasticsearch/group/endpoint-graph,[use-doc-url],https://www.elastic.co/guide/en/elasticsearch/reference/8.19/graph-explore-api.html,More about the graph explore API
 grok,https://www.elastic.co/docs/explore-analyze/scripting/grok,[use-doc-url],,Learn more about Grok patterns
-grok-processor,https://www.elastic.co/docs/reference/enrich-processor/grok-processor,[use-doc-url],,More about the Grok processor
+grok-processor,https://www.elastic.co/docs/reference/ingest-processor/grok-processor,[use-doc-url],,More about the Grok processor
 groq-api-models,https://console.groq.com/docs/models,[use-doc-url],,Learn more about Groq models
 groq-rate-limit,https://console.groq.com/docs/rate-limits,[use-doc-url],,More about Groq rate limit
-gsub-processor,https://www.elastic.co/docs/reference/enrich-processor/gsub-processor,[use-doc-url],,More about the gsub processor
+gsub-processor,https://www.elastic.co/docs/reference/ingest-processor/gsub-processor,[use-doc-url],,More about the gsub processor
 health-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-health-report,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/health-api.html,More about the cluster health
 htmlstrip-processor,https://www.elastic.co/docs/reference/ingest-processor/htmlstrip-processor,[use-doc-url],,More about HTML strip processor
 huggingface-chat-completion-interface,https://huggingface.co/docs/inference-providers/en/tasks/chat-completion#conversational-large-language-models-llms,[use-doc-url],,More about chat completion
@@ -359,7 +359,7 @@ index-modules,https://www.elastic.co/docs/reference/elasticsearch/index-settings
 index,https://www.elastic.co/docs/get-started,[use-doc-url],,More about elastic fundamentals
 indexing-buffer,https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/indexing-buffer-settings,[use-doc-url],,About indexing buffer settings
 index-modules-merge,https://www.elastic.co/docs/reference/elasticsearch/index-settings/merge,[use-doc-url],,More about merge settings
-index-settings,https://www.elastic.co/docs/reference/elasticsearch/index-settings/,[use-doc-url],,More about index settings
+index-settings,https://www.elastic.co/docs/reference/elasticsearch/index-settings,[use-doc-url],,More about index settings
 index-templates,https://www.elastic.co/docs/manage-data/data-store/templates,[use-doc-url],,Learn more about templates
 index-templates-exist,https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-exists-index-template,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-indices-exists-index-template,,About checking index templates
 index-templates-put,https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-put-index-template,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-indices-put-index-template,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/indices-put-template.html,Creating or updating index
@@ -425,7 +425,6 @@ inference-api-delete-region-policy,https://www.elastic.co/docs/api/elasticsearch
 inference-api-get,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-get,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-get,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-inference-api.html,More about an inference endpoint
 inference-api-get-region-policy,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-get-region-policy,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-get-region-policy,,Get the inference region policy
 inference-api-post,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-inference,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-inference,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/post-inference-api.html,About running an inference task
-inference-api-post-eis-chat-completion,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-post-eis-chat-completion,,,About chat completion
 inference-api-put,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-put,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/put-inference-api.html,Creating an inference endpoint
 inference-api-put-alibabacloud,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-alibabacloud,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-put-alibabacloud,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/infer-service-alibabacloud-ai-search.html,AlibabaCloud inference endpoint
 inference-api-put-ai21,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-ai21,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-put-ai21,,About AI21 inference endpoint
@@ -438,7 +437,6 @@ inference-api-put-cohere,https://www.elastic.co/docs/api/elasticsearch/operation
 inference-api-put-contextualai,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-contextualai,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-put-contextualai,,About creating a contextual ai
 inference-api-put-custom,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-custom,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-put-custom,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/infer-service-custom.html,Create custom inference endpoint
 inference-api-put-deepseek,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-deepseek,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-put-deepseek,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/infer-service-deepseek.html,About creating a DeepSeek
-inference-api-put-eis,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-eis,,,Learn more about inference eis
 inference-api-put-elasticsearch,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-elasticsearch,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-put-elasticsearch,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/infer-service-elasticsearch.html,About creating an Elasticsearch
 inference-api-put-elser,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-elser,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-put-elser,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/infer-service-elser.html,Create ELSER inference endpoint
 inference-api-put-fireworksai,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-fireworksai,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-put-fireworksai,,Create Fireworks AI inference
@@ -456,27 +454,27 @@ inference-api-put-region-policy,https://www.elastic.co/docs/api/elasticsearch/op
 inference-api-put-voyageai,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-voyageai,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-put-voyageai,,About creating a VoyageAI
 inference-api-put-watsonx,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-put-watsonx,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-put-watsonx,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/infer-service-watsonx-ai.html,About creating a Watsonx
 inference-api-stream,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-stream-completion,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-inference-stream-completion,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/stream-inference-api.html,Perform streaming completion inference on the service
-inference-api-chat-completion,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-unified-inference,,,About inference chat completion
+inference-api-chat-completion,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-chat-completion-streaming,,,About inference chat completion
 inference-api-chat-completion-streaming,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-chat-completion-streaming,,,About streaming inference chat completion
 inference-api-non-streaming-chat-completion,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-chat-completion,,,About non-streaming inference chat completion
 inference-api-update,https://www.elastic.co/docs/api/elasticsearch/operation/operation-inference-update,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/update-inference-api.html,Updating an inference endpoint
 inference-chunking,https://www.elastic.co/docs/explore-analyze/elastic-inference/inference-api#infer-chunking-config,[use-doc-url],,More about inference integrations
-inference-processor,https://www.elastic.co/docs/reference/enrich-processor/inference-processor,[use-doc-url],,More about inference processor
+inference-processor,https://www.elastic.co/docs/reference/ingest-processor/inference-processor,[use-doc-url],,More about inference processor
 info-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-info,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-info,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/info-api.html,Learn more about cluster info
 ingest,https://www.elastic.co/docs/manage-data/ingest/transform-enrich/ingest-pipelines,[use-doc-url],,About ingest pipelines
-ingest-circle-processor,https://www.elastic.co/docs/reference/enrich-processor/ingest-circle-processor,[use-doc-url],,More about circle processor
-ingest-node-set-security-user-processor,https://www.elastic.co/docs/reference/enrich-processor/ingest-node-set-security-user-processor,[use-doc-url],,About setting security user
+ingest-circle-processor,https://www.elastic.co/docs/reference/ingest-processor/ingest-circle-processor,[use-doc-url],,More about circle processor
+ingest-node-set-security-user-processor,https://www.elastic.co/docs/reference/ingest-processor/ingest-node-set-security-user-processor,[use-doc-url],,About setting security user
 inner-hits,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-inner-hits,[use-doc-url],,More about retrieving inner hits
 ip-location-delete-database,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ingest-delete-ip-location-database,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-ip-location-database-api.html,About deleting ip geolocation
 ip-location-get-database,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ingest-get-ip-location-database,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-ip-location-database-api.html,About ip geolocation database
 ip-location-put-database,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ingest-put-ip-location-database,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/put-ip-location-database-api.html,Creating or updating ip
 jinaAi-embeddings,https://jina.ai/embeddings/,[use-doc-url],,Learn more about embedding API
 jinaAi-rate-limit,https://jina.ai/contact-sales/#rate-limit,[use-doc-url],,Learn more about contact sales
-join-processor,https://www.elastic.co/docs/reference/enrich-processor/join-processor,[use-doc-url],,More about join processor
-json-processor,https://www.elastic.co/docs/reference/enrich-processor/json-processor,[use-doc-url],,More about JSON processor
+join-processor,https://www.elastic.co/docs/reference/ingest-processor/join-processor,[use-doc-url],,More about join processor
+json-processor,https://www.elastic.co/docs/reference/ingest-processor/json-processor,[use-doc-url],,More about JSON processor
 k-precision,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval#k-precision,[use-doc-url],,More about ranking evaluation
 k-recall,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval#k-recall,[use-doc-url],,More about ranking evaluation
-kv-processor,https://www.elastic.co/docs/reference/enrich-processor/kv-processor,[use-doc-url],,Learn more about kv processor
+kv-processor,https://www.elastic.co/docs/reference/ingest-processor/kv-processor,[use-doc-url],,Learn more about kv processor
 knn-approximate,https://www.elastic.co/docs/solutions/search/vector/knn#approximate-knn,[use-doc-url],,About kNN search in Elasticsearch
 knn-eval,https://www.elastic.co/docs/api/elasticsearch/operation/operation-knn-eval,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-knn-eval,,Evaluate kNN search settings
 knn-inner-hits,https://www.elastic.co/docs/solutions/search/vector/knn#nested-knn-search-inner-hits,[use-doc-url],,About kNN search in Elasticsearch
@@ -490,7 +488,7 @@ logstash-api-put-pipeline,https://www.elastic.co/docs/api/elasticsearch/operatio
 logstash-centralized-pipeline-management,https://www.elastic.co/docs/reference/logstash/logstash-centralized-pipeline-management,[use-doc-url],,Centralized pipeline management
 logstash-configuration-file-structure,https://www.elastic.co/docs/reference/logstash/configuration-file-structure,[use-doc-url],,About structure of a pipeline
 logstash-logstash-settings-file,https://www.elastic.co/docs/reference/logstash/logstash-settings-file,[use-doc-url],,Learn more about Logstash.yml
-lowercase-processor,https://www.elastic.co/docs/reference/enrich-processor/lowercase-processor,[use-doc-url],,More about lowercase processor
+lowercase-processor,https://www.elastic.co/docs/reference/ingest-processor/lowercase-processor,[use-doc-url],,More about lowercase processor
 mapbox-vector-tile,https://github.com/mapbox/vector-tile-spec/blob/master/README.md,[use-doc-url],,More about mapbox vector tiles
 mapping-date-format,https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-date-format,[use-doc-url],,Learn more about format
 mapping-meta-field,https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-meta-field,[use-doc-url],,Learn more about _meta field
@@ -570,7 +568,7 @@ ml-upgrade-job-model-snapshot,https://www.elastic.co/docs/api/elasticsearch/oper
 ml.customUrls,https://www.elastic.co/docs/explore-analyze/machine-learning/anomaly-detection/ml-configuring-url,[use-doc-url],,Adding custom URLs to machine learning results
 modules-cluster,https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/cluster-level-shard-allocation-routing-settings,[use-doc-url],,About cluster-level shard
 modules-cross-cluster-optional,https://www.elastic.co/docs/explore-analyze/cross-cluster-search#skip-unavailable-clusters,[use-doc-url],,More about cross-cluster search
-modules-cross-cluster-search,https://www.elastic.co/docs/solutions/search/cross-cluster-search,[use-doc-url],,More about cross-cluster search
+modules-cross-cluster-search,https://www.elastic.co/docs/explore-analyze/cross-cluster-search,[use-doc-url],,More about cross-cluster search
 modules-discovery-hosts-providers,https://www.elastic.co/docs/deploy-manage/distributed-architecture/discovery-cluster-formation/discovery-hosts-providers,[use-doc-url],,Learn more about discovery
 modules-fielddata,https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/field-data-cache-settings,[use-doc-url],,About field data cache settings
 modules-gateway-dangling-indices,https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/local-gateway,[use-doc-url],,Learn more about local gateway
@@ -580,35 +578,35 @@ modules-scripting,https://www.elastic.co/docs/explore-analyze/scripting,[use-doc
 modules-snapshots,https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore,[use-doc-url],,More about snapshot and restore
 monitor-elasticsearch-cluster,https://www.elastic.co/docs/deploy-manage/monitor/cloud-health-perf,[use-doc-url],,About cloud deployment health
 multi-fields,https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/multi-fields,[use-doc-url],,Learn more about fields
-network-direction-processor,https://www.elastic.co/docs/reference/enrich-processor/network-direction-processor,[use-doc-url],,About network direction processor
+network-direction-processor,https://www.elastic.co/docs/reference/ingest-processor/network-direction-processor,[use-doc-url],,About network direction processor
 node-roles,https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/node-settings#node-roles,[use-doc-url],,Learn more about node settings
-nodes-api-shutdown-delete,https://www.elastic.co/docs/api/elasticsearch/operation/operation-shutdown-delete-node,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-shutdown.html,About distributed architecture
-nodes-api-shutdown-status,https://www.elastic.co/docs/api/elasticsearch/operation/operation-shutdown-get-node,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-shutdown.html,About distributed architecture
-nodes-api-shutdown,https://www.elastic.co/docs/api/elasticsearch/operation/operation-shutdown-put-node,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/put-shutdown.html,About distributed architecture
-normalize-for-stream-processor,https://www.elastic.co/docs/reference/enrich-processor/normalize-for-stream,[use-doc-url],,More about the normalize-for-stream processor
+nodes-api-shutdown-delete,,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-shutdown.html,About distributed architecture
+nodes-api-shutdown-status,,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-shutdown.html,About distributed architecture
+nodes-api-shutdown,,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/put-shutdown.html,About distributed architecture
+normalize-for-stream-processor,https://www.elastic.co/docs/reference/ingest-processor/normalize-for-stream,[use-doc-url],,More about the normalize-for-stream processor
 openai-api-keys,https://platform.openai.com/api-keys,[use-doc-url],,More about OpenAI platform
 openai-models,https://platform.openai.com/docs/guides/embeddings/what-are-embeddings,[use-doc-url],,Learn more about OpenAI models
 optimistic-concurrency,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/optimistic-concurrency-control,[use-doc-url],,About optimistic concurrency
 paginate-search-results,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results,[use-doc-url],,About paginating search results
 painless-contexts,https://www.elastic.co/docs/reference/scripting-languages/painless/painless-contexts,[use-doc-url],,More about painless contexts
 painless-execute-api,https://www.elastic.co/docs/reference/scripting-languages/painless/painless-api-examples,[use-doc-url],,More about painless execute API
-pipeline-processor,https://www.elastic.co/docs/reference/enrich-processor/pipeline-processor,[use-doc-url],,More about pipeline processor
+pipeline-processor,https://www.elastic.co/docs/reference/ingest-processor/pipeline-processor,[use-doc-url],,More about pipeline processor
 pki-realm,https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/pki,[use-doc-url],,Learn more about pki
 point-in-time-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-open-point-in-time,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-open-point-in-time,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/point-in-time-api.html,About opening a point in time API
 prevalidate-node-removal,https://www.elastic.co/docs/api/elasticsearch/group/endpoint-cluster,[use-doc-url],https://www.elastic.co/guide/en/elasticsearch/reference/8.19/cluster.html,About prevalidating node removal
 preview-dfanalytics,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-preview-data-frame-analytics,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-ml-preview-data-frame-analytics,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/preview-dfanalytics.html,Previewing data frame analytics
 preview-transform,https://www.elastic.co/docs/api/elasticsearch/operation/operation-transform-preview-transform,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-transform-preview-transform,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/preview-transform.html,More about previewing a transform
 project-tags,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-project-tags,[use-doc-url],,Learn more about tags
-project-create-many-routing,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-project-routing-create-many,,About managing project routing
-project-create-routing,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-project-routing-create,,About managing a project routing
-project-delete-routing,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-project-routing-delete,,About deleting project routing
-project-get-many-routing,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-project-routing-get-many,,About retrieving project routing
-project-get-routing,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-project-routing-get,,About retrieving project routing
+project-create-many-routing,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-project-create-many-routing,,About managing project routing
+project-create-routing,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-project-create-routing,,About managing a project routing
+project-delete-routing,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-project-delete-routing,,About deleting project routing
+project-get-many-routing,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-project-get-many-routing,,About retrieving project routing
+project-get-routing,,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-project-get-routing,,About retrieving project routing
 prometheus-label-values,https://www.elastic.co/docs/api/elasticsearch/operation/operation-prometheus-label-values,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-prometheus-label-values,,Get Prometheus label values
 prometheus-labels,https://www.elastic.co/docs/api/elasticsearch/operation/operation-prometheus-labels,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-prometheus-labels,,Get Prometheus label names
 prometheus-metadata,https://www.elastic.co/docs/api/elasticsearch/operation/operation-prometheus-metadata,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-prometheus-metadata,,Get Prometheus metric metadata
 prometheus-query,https://www.elastic.co/docs/api/elasticsearch/operation/operation-prometheus-query,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-prometheus-query,,Run a PromQL instant query
-prometheus-query-exemplars,https://www.elastic.co/docs/api/elasticsearch#TODO,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-prometheus-query-exemplars,,Query Prometheus exemplars
+prometheus-query-exemplars,https://www.elastic.co/docs/api/elasticsearch/operation/operation-prometheus-query-exemplars,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-prometheus-query-exemplars,,Query Prometheus exemplars
 prometheus-query-range,https://www.elastic.co/docs/api/elasticsearch/operation/operation-prometheus-query-range,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-prometheus-query-range,,Run a PromQL range query
 prometheus-remote-write,https://www.elastic.co/docs/api/elasticsearch/operation/operation-prometheus-remote-write,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-prometheus-remote-write,,Ingest Prometheus remote write data
 prometheus-series,https://www.elastic.co/docs/api/elasticsearch/operation/operation-prometheus-series,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-prometheus-series,,Find Prometheus series
@@ -698,25 +696,24 @@ query-ruleset-get,https://www.elastic.co/docs/api/elasticsearch/operation/operat
 query-ruleset-list,https://www.elastic.co/docs/api/elasticsearch/operation/operation-query-rules-list-rulesets,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-query-rules-list-rulesets,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/list-query-rulesets.html,More about all query rulesets
 query-ruleset-put,https://www.elastic.co/docs/api/elasticsearch/operation/operation-query-rules-put-ruleset,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-query-rules-put-ruleset,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/put-query-ruleset.html,Creating or updating query
 query-ruleset-test,https://www.elastic.co/docs/api/elasticsearch/operation/operation-query-rules-test,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-query-rules-test,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/test-query-ruleset.html,About testing a query ruleset
-create-query-rule-from-ui,https://www.elastic.co/docs/solutions/search/query-rules-ui#create-a-query-rule,[use-doc-url],,About creating rules and rulesets
-edit-query-rule-from-ui,https://www.elastic.co/docs/solutions/search/query-rules-ui#edit-a-rule,[use-doc-url],,About editing rules and rulesets
-delete-query-rule-from-ui,https://www.elastic.co/docs/solutions/search/query-rules-ui#delete-a-rule,[use-doc-url],,About deleting a query rule
-list-query-rules-in-ui,https://www.elastic.co/docs/solutions/search/query-rules-ui#accessing-the-query-rules-ui,[use-doc-url],,About seeing rules and rulesets
-delete-query-ruleset-from-ui,https://www.elastic.co/docs/solutions/search/query-rules-ui#delete-a-ruleset,[use-doc-url],,About deleting a query ruleset
-random_sample,https://www.elastic.co/docs/api/elasticsearch/group/ingest-random-sampling,[use-doc-url],,Learn more about random_sample
+create-query-rule-from-ui,https://www.elastic.co/docs/solutions/elasticsearch-solution-project/query-rules-ui#create-a-query-rule,[use-doc-url],,About creating rules and rulesets
+edit-query-rule-from-ui,https://www.elastic.co/docs/solutions/elasticsearch-solution-project/query-rules-ui#edit-a-rule,[use-doc-url],,About editing rules and rulesets
+delete-query-rule-from-ui,https://www.elastic.co/docs/solutions/elasticsearch-solution-project/query-rules-ui#delete-a-rule,[use-doc-url],,About deleting a query rule
+list-query-rules-in-ui,https://www.elastic.co/docs/solutions/elasticsearch-solution-project/query-rules-ui#accessing-the-query-rules-ui,[use-doc-url],,About seeing rules and rulesets
+delete-query-ruleset-from-ui,https://www.elastic.co/docs/solutions/elasticsearch-solution-project/query-rules-ui#delete-a-ruleset,[use-doc-url],,About deleting a query ruleset
 realtime,https://www.elastic.co/docs/api/elasticsearch/operation/operation-get,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-get,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/docs-get.html,More about a document by its id
-recover-failure-document-processor,https://www.elastic.co/docs/reference/enrich-processor/recover-failure-document-processor,[use-doc-url],,More about the recover failure document processor
-redact-processor,https://www.elastic.co/docs/reference/enrich-processor/redact-processor,[use-doc-url],,More about redact processor
+recover-failure-document-processor,https://www.elastic.co/docs/reference/ingest-processor/recover-failure-document-processor,[use-doc-url],,More about the recover failure document processor
+redact-processor,https://www.elastic.co/docs/reference/ingest-processor/redact-processor,[use-doc-url],,More about redact processor
 refresh_an_index,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter,[use-doc-url],,More about the refresh parameter
 regexp-syntax,https://www.elastic.co/docs/reference/query-languages/query-dsl/regexp-syntax,[use-doc-url],,About the regular expression
 register-repository,https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/self-managed,[use-doc-url],,About managing snapshot
-registered-domain-processor,https://www.elastic.co/docs/reference/enrich-processor/registered-domain-processor,[use-doc-url],,About registered domain processor
+registered-domain-processor,https://www.elastic.co/docs/reference/ingest-processor/registered-domain-processor,[use-doc-url],,About registered domain processor
 reindex-indices,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reindex-indices,[use-doc-url],,About reindexing indices examples
 reindex_legacy_backing_indices,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reindex-data-stream,[use-doc-url],,About reindexing data streams
 relevance-scores,https://www.elastic.co/docs/explore-analyze/query-filter/languages/querydsl#relevance-scores,[use-doc-url],,Learn more about query dsl
-remove-processor,https://www.elastic.co/docs/reference/enrich-processor/remove-processor,[use-doc-url],,More about the remove processor
+remove-processor,https://www.elastic.co/docs/reference/ingest-processor/remove-processor,[use-doc-url],,More about the remove processor
 remote-clusters-api-key,https://www.elastic.co/docs/deploy-manage/remote-clusters/remote-clusters-api-key,[use-doc-url],,About adding remote clusters
-rename-processor,https://www.elastic.co/docs/reference/enrich-processor/rename-processor,[use-doc-url],,More about the rename processor
+rename-processor,https://www.elastic.co/docs/reference/ingest-processor/rename-processor,[use-doc-url],,More about the rename processor
 repository-azure,https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/azure-repository,[use-doc-url],,More about Azure repository
 repository-gcs,https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/google-cloud-storage-repository,[use-doc-url],,About Google cloud storage
 repository-read-only,https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/read-only-url-repository,[use-doc-url],,About read-only url repository
@@ -728,7 +725,7 @@ repository-s3-naming,https://docs.aws.amazon.com/AmazonS3/latest/userguide/Bucke
 repository-s3-storage-classes,https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/s3-repository#repository-s3-storage-classes,[use-doc-url],,Learn more about s3 repository
 repository-shared-fs,https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/shared-file-system-repository,[use-doc-url],,About shared file system
 repository-source-only,https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/source-only-repository,[use-doc-url],,More about source-only repository
-reroute-processor,https://www.elastic.co/docs/reference/enrich-processor/reroute-processor,[use-doc-url],,More about the reroute processor
+reroute-processor,https://www.elastic.co/docs/reference/ingest-processor/reroute-processor,[use-doc-url],,More about the reroute processor
 render-search-template-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-render-search-template,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-render-search-template,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/render-search-template-api.html,About rendering a search template
 rescore-search-results,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/rescore-search-results,[use-doc-url],,About rescoring search results
 reset-transform,https://www.elastic.co/docs/api/elasticsearch/operation/operation-transform-reset-transform,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-transform-reset-transform,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/reset-transform.html,More about resetting a transform
@@ -755,7 +752,7 @@ script-contexts,https://www.elastic.co/docs/api/elasticsearch/operation/operatio
 script-delete,https://www.elastic.co/docs/api/elasticsearch/operation/operation-delete-script,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-delete-script,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-stored-script-api.html,About deleting a script or search
 script-get,https://www.elastic.co/docs/api/elasticsearch/operation/operation-get-script,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-get-script,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-stored-script-api.html,About a script or search template
 script-languages,https://www.elastic.co/docs/api/elasticsearch/operation/operation-get-script-languages,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-script-languages-api.html,More about script languages
-script-processor,https://www.elastic.co/docs/reference/enrich-processor/script-processor,[use-doc-url],,More about the script processor
+script-processor,https://www.elastic.co/docs/reference/ingest-processor/script-processor,[use-doc-url],,More about the script processor
 script-put,https://www.elastic.co/docs/api/elasticsearch/operation/operation-put-script,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-put-script,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/create-stored-script-api.html,Managing scripts or templates
 scroll-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-scroll,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-scroll,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/scroll-api.html,About running a scrolling search
 scroll-search-results,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results#scroll-search-results,[use-doc-url],,About paginating search results
@@ -856,7 +853,6 @@ search-count,https://www.elastic.co/docs/api/elasticsearch/operation/operation-c
 search-explain,https://www.elastic.co/docs/api/elasticsearch/operation/operation-explain,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-explain,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/search-explain.html,About explaining a document match
 search-field-caps,https://www.elastic.co/docs/api/elasticsearch/operation/operation-field-caps,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-field-caps,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/search-field-caps.html,More about the field capabilities
 search-highlight,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/highlighting,[use-doc-url],,Learn more about highlighting
-search-knn,https://www.elastic.co/docs/api/elasticsearch/operation/operation-knn-search,,,Learn more about kNN search
 search-multi-search,https://www.elastic.co/docs/api/elasticsearch/operation/operation-msearch,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-msearch,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/search-multi-search.html,About running multiple searches
 search-multi-search-template,https://www.elastic.co/docs/api/elasticsearch/operation/operation-msearch-template,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-msearch-template,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/multi-search-template.html,About running multiple templated
 search-multiple-indices,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-multiple-data-streams-indices,[use-doc-url],,About searching multiple targets
@@ -889,7 +885,7 @@ security-api-clear-cache,https://www.elastic.co/docs/api/elasticsearch/operation
 security-api-clear-privilege-cache,https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-clear-cached-privileges,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/security-api-clear-privilege-cache.html,About clearing privileges cache
 security-api-clear-role-cache,https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-clear-cached-roles,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/security-api-clear-role-cache.html,About clearing the roles cache
 security-api-clear-service-token-caches,https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-clear-cached-service-tokens,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/security-api-clear-service-token-caches.html,Clearing service token caches
-security-api-clone-api-key,https://www.elastic.co/docs/api/elasticsearch#TODO,[use-doc-url],,
+security-api-clone-api-key,https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-clone-api-key,[use-doc-url],,
 security-api-create-api-key,https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-create-api-key,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-security-create-api-key,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/security-api-create-api-key.html,More about creating an API key
 security-api-create-service-token,https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-create-service-token,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/security-api-create-service-token.html,Creating a service account token
 security-api-cross-cluster-key,https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-create-cross-cluster-api-key,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/security-api-create-cross-cluster-api-key.html,Creating a cross-cluster API key
@@ -959,7 +955,7 @@ security-user-cache,https://www.elastic.co/docs/deploy-manage/users-roles/cluste
 sematic-text-chunking,https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/semantic-text#auto-text-chunking,[use-doc-url],,About semantic text field type
 service-accounts,https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/service-accounts,[use-doc-url],,More about service accounts
 serverless-differences,https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud/differences-from-other-elasticsearch-offerings,[use-doc-url],,Learn about Serverless differences
-set-processor,https://www.elastic.co/docs/reference/enrich-processor/set-processor,[use-doc-url],,More about the setting processor
+set-processor,https://www.elastic.co/docs/reference/ingest-processor/set-processor,[use-doc-url],,More about the setting processor
 shape,https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/shape,[use-doc-url],,More about the shape field type
 shard-request-cache,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/shard-request-cache,[use-doc-url],,About the shard request cache
 simulate-ingest-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-simulate-ingest,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/simulate-ingest-api.html,More about simulating ingestion
@@ -989,18 +985,18 @@ snapshot-repo-verify,https://www.elastic.co/docs/api/elasticsearch/operation/ope
 snapshot-repo-verify-integrity,https://www.elastic.co/docs/api/elasticsearch/operation/operation-snapshot-repository-verify-integrity,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/verify-repo-integrity-api.html,About verifying repo integrity
 snapshot-restore-amend-replacement,https://docs.oracle.com/javase/8/docs/api/java/util/regex/Matcher.html#appendReplacement-java.lang.StringBuffer-java.lang.String-,[use-doc-url],,More about java matcher API
 snapshot-restore-feature-state,https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore#feature-state,[use-doc-url],,More about snapshot and restore
-sort-processor,https://www.elastic.co/docs/reference/enrich-processor/sort-processor,[use-doc-url],,More about the sort processor
+sort-processor,https://www.elastic.co/docs/reference/ingest-processor/sort-processor,[use-doc-url],,More about the sort processor
 sort-search-results,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/sort-search-results,[use-doc-url],,About the sort search results
 sort-tiebreaker,https://www.elastic.co/docs/explore-analyze/query-filter/languages/eql#eql-search-specify-a-sort-tiebreaker,[use-doc-url],,Learn more about EQL
 source-filtering,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-selected-fields#source-filtering,[use-doc-url],,About retrieving selected fields
-split-processor,https://www.elastic.co/docs/reference/enrich-processor/split-processor,[use-doc-url],,More about the split processor
+split-processor,https://www.elastic.co/docs/reference/ingest-processor/split-processor,[use-doc-url],,More about the split processor
 sql-async-search-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-sql-get-async,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-sql-get-async,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-async-sql-search-api.html,About async SQL search results
 sql-async-status-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-sql-get-async-status,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-sql-get-async-status,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/get-async-sql-search-status-api.html,About the async SQL search status
 sql-clear-cursor-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-sql-clear-cursor,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-sql-clear-cursor,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/clear-sql-cursor-api.html,About clearing an SQL search
 sql-delete-async-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-sql-delete-async,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-sql-delete-async,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-async-sql-search-api.html,About deleting an async SQL
-sql-rest-columnar,https://www.elastic.co/docs/explore-analyze/query-filter/languages/sql-rest-columnar,[use-doc-url],,More about columnar results
-sql-rest-filtering,https://www.elastic.co/docs/explore-analyze/query-filter/languages/sql-rest-filtering,[use-doc-url],,About filtering using
-sql-rest-format,https://www.elastic.co/docs/explore-analyze/query-filter/languages/sql-rest-format,[use-doc-url],,More about response data formats
+sql-rest-columnar,https://www.elastic.co/docs/reference/query-languages/sql/sql-rest-columnar,[use-doc-url],,More about columnar results
+sql-rest-filtering,https://www.elastic.co/docs/reference/query-languages/sql/sql-rest-filtering,[use-doc-url],,About filtering using
+sql-rest-format,https://www.elastic.co/docs/reference/query-languages/sql/sql-rest-format,[use-doc-url],,More about response data formats
 sql-search-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-sql-query,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-sql-query,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/sql-search-api.html,More about SQL search results
 sql-spec,https://www.elastic.co/docs/reference/query-languages/sql/sql-spec,[use-doc-url],,Learn more about SQL language
 sql-translate-api,https://www.elastic.co/docs/api/elasticsearch/operation/operation-sql-translate,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-sql-translate,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/sql-translate-api.html,About translating SQL into
@@ -1014,9 +1010,9 @@ stop-dfanalytics,https://www.elastic.co/docs/api/elasticsearch/operation/operati
 stop-trained-model-deployment,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-stop-trained-model-deployment,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-ml-stop-trained-model-deployment,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/stop-trained-model-deployment.html,Stopping trained model deployment
 stop-transform,https://www.elastic.co/docs/api/elasticsearch/operation/operation-transform-stop-transform,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-transform-stop-transform,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/stop-transform.html,More about stopping transforms
 stored-fields,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-selected-fields#stored-fields,[use-doc-url],,About retrieving selected fields
-streams-status,https://www.elastic.co/docs/api/elasticsearch#TODO,[use-doc-url],,About Elasticsearch API
-streams-logs-enable,https://www.elastic.co/docs/api/elasticsearch#TODO,[use-doc-url],,About Elasticsearch API
-streams-logs-disable,https://www.elastic.co/docs/api/elasticsearch#TODO,[use-doc-url],,About Elasticsearch API
+streams-status,https://www.elastic.co/docs/api/elasticsearch/operation/operation-streams-status,[use-doc-url],,About Elasticsearch API
+streams-logs-enable,https://www.elastic.co/docs/api/elasticsearch/operation/operation-streams-logs-enable,[use-doc-url],,About Elasticsearch API
+streams-logs-disable,https://www.elastic.co/docs/api/elasticsearch/operation/operation-streams-logs-disable,[use-doc-url],,About Elasticsearch API
 synonym-api-examples,https://www.elastic.co/docs/solutions/search/full-text/create-update-synonyms-api-example,[use-doc-url],https://www.elastic.co/guide/en/elasticsearch/reference/8.19/put-synonyms-set.html,About synonym API examples
 synonym-rule-create,https://www.elastic.co/docs/api/elasticsearch/operation/operation-synonyms-put-synonym-rule,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-synonyms-put-synonym-rule,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/put-synonym-rule.html,Creating or updating synonym rule
 synonym-rule-delete,https://www.elastic.co/docs/api/elasticsearch/operation/operation-synonyms-delete-synonym-rule,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-synonyms-delete-synonym-rule,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/delete-synonym-rule.html,About deleting a synonym rule
@@ -1032,13 +1028,13 @@ supported-flags,https://www.elastic.co/docs/reference/query-languages/query-dsl/
 tasks,https://www.elastic.co/docs/api/elasticsearch/group/endpoint-tasks,[use-doc-url],https://www.elastic.co/guide/en/elasticsearch/reference/8.19/tasks.html,More about task management
 templating-role-query,https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level#templating-role-query,[use-doc-url],,About templating role queries
 term-vectors-examples,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/term-vectors-examples,[use-doc-url],,About term vectors API examples
-terminate-processor,https://www.elastic.co/docs/reference/enrich-processor/terminate-processor,[use-doc-url],,More about terminate processor
+terminate-processor,https://www.elastic.co/docs/reference/ingest-processor/terminate-processor,[use-doc-url],,More about terminate processor
 test-grok-pattern,https://www.elastic.co/docs/api/elasticsearch/operation/operation-text-structure-test-grok-pattern,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/test-grok-pattern.html,More about testing a Grok pattern
 time-units,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/api-conventions#time-units,[use-doc-url],,Learn more about time units
 time-value,https://github.com/elastic/elasticsearch/blob/current/libs/core/src/main/java/org/elasticsearch/core/TimeValue.java,[use-doc-url],,Learn more about time value
 time-zone-id,https://docs.oracle.com/javase/8/docs/api/java/time/ZoneId.html,[use-doc-url],,More about java zoneid API
 transform-set-upgrade-mode,https://www.elastic.co/docs/api/elasticsearch/operation/operation-transform-set-upgrade-mode,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/transform-set-upgrade-mode.html,Setting transform upgrade mode
-trim-processor,https://www.elastic.co/docs/reference/enrich-processor/trim-processor,[use-doc-url],,More about the trim processor
+trim-processor,https://www.elastic.co/docs/reference/ingest-processor/trim-processor,[use-doc-url],,More about the trim processor
 universal-profiling,https://www.elastic.co/guide/en/observability/current/universal-profiling.html,[use-doc-url],,More about universal profiling
 update-by-query,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/update-by-query-api,[use-doc-url],,More about updating by query API
 update-dfanalytics,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-update-data-frame-analytics,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-ml-update-data-frame-analytics,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/update-dfanalytics.html,Updating data frame analytics
@@ -1048,17 +1044,17 @@ update-license,https://www.elastic.co/docs/api/elasticsearch/operation/operation
 update-trained-model-deployment,https://www.elastic.co/docs/api/elasticsearch/operation/operation-ml-update-trained-model-deployment,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-ml-update-trained-model-deployment,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/update-trained-model-deployment.html,Updating a model deployment
 update-transform,https://www.elastic.co/docs/api/elasticsearch/operation/operation-transform-update-transform,https://www.elastic.co/docs/api/elasticsearch-serverless/operation/operation-transform-update-transform,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/update-transform.html,More about updating a transform
 upgrade-transforms,https://www.elastic.co/docs/api/elasticsearch/operation/operation-transform-upgrade-transforms,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/upgrade-transforms.html,About upgrading all transforms
-uppercase-processor,https://www.elastic.co/docs/reference/enrich-processor/uppercase-processor,[use-doc-url],,More about uppercase processor
+uppercase-processor,https://www.elastic.co/docs/reference/ingest-processor/uppercase-processor,[use-doc-url],,More about uppercase processor
 uri-parts-processor,https://www.elastic.co/docs/reference/ingest-processor/uri-parts-processor,[use-doc-url],,More about URI parts processor
-urldecode-processor,https://www.elastic.co/docs/reference/enrich-processor/urldecode-processor,[use-doc-url],,More about url decode processor
+urldecode-processor,https://www.elastic.co/docs/reference/ingest-processor/urldecode-processor,[use-doc-url],,More about url decode processor
 usage-api,https://www.elastic.co/docs/api/elasticsearch/group/endpoint-xpack,[use-doc-url],https://www.elastic.co/guide/en/elasticsearch/reference/8.19/usage-api.html,Learn more about usage
-user-agent-processor,https://www.elastic.co/docs/reference/enrich-processor/user-agent-processor,[use-doc-url],,More about user agent processor
+user-agent-processor,https://www.elastic.co/docs/reference/ingest-processor/user-agent-processor,[use-doc-url],,More about user agent processor
 user-profile,https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/user-profiles,[use-doc-url],,Learn more about user profiles
 verify-repository,https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/self-managed#snapshots-repository-verification,[use-doc-url],,About managing snapshot
 voting-config-exclusions,https://www.elastic.co/docs/api/elasticsearch/operation/operation-cluster-post-voting-config-exclusions,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/voting-config-exclusions.html,About updating voting
 voyageai-embeddings,https://docs.voyageai.com/docs/embeddings,[use-doc-url],,More about text embeddings
 voyageai-rerank,https://docs.voyageai.com/docs/reranker,[use-doc-url],,Learn more about rerankers
-watcher-works,https://www.elastic.co/docs/explore-analyze/alerts-cases/watcher/how-watcher-works,[use-doc-url],,More about how Watcher works
+watcher-works,https://www.elastic.co/docs/explore-analyze/alerting/watcher/how-watcher-works,[use-doc-url],,More about how Watcher works
 watcher-api-ack-watch,https://www.elastic.co/docs/api/elasticsearch/operation/operation-watcher-ack-watch,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/watcher-api-ack-watch.html,More about acknowledging a watch
 watcher-api-activate-watch,https://www.elastic.co/docs/api/elasticsearch/operation/operation-watcher-activate-watch,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/watcher-api-activate-watch.html,More about activating a watch
 watcher-api-deactivate-watch,https://www.elastic.co/docs/api/elasticsearch/operation/operation-watcher-deactivate-watch,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/watcher-api-deactivate-watch.html,More about deactivating a watch
