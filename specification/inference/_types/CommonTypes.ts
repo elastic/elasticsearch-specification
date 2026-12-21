@@ -2025,6 +2025,17 @@ export class JinaAIServiceSettings {
    * @server_default true
    */
   multimodal_model?: boolean
+  /**
+   * The URL endpoint to use for the requests.
+   * You can use this setting to point the endpoint at a self-managed server that implements the JinaAI API, instead of the JinaAI service.
+   * Specify the full endpoint URL, including the path, for example `https://my-host/v1/embeddings` or `https://my-host/v1/rerank`.
+   * Default value is `https://api.jina.ai/v1/embeddings` for an `embedding` or `text_embedding` task,
+   * `https://api.jina.ai/v1/rerank` for a `rerank` task.
+   * You cannot change this setting after you create the inference endpoint.
+   * @availability stack since=9.7.0
+   * @availability serverless
+   */
+  url?: string
 }
 
 export class JinaAITaskSettings {
