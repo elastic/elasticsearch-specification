@@ -7910,8 +7910,8 @@
     "indices.resolve_index": {
       "namespace": "indices",
       "public": true,
-      "requestLocation": "specification/indices/resolve_index/ResolveIndexRequest.ts#L29-L101",
-      "responseLocation": "specification/indices/resolve_index/ResolveIndexResponse.ts#L23-L29",
+      "requestLocation": "specification/indices/resolve_index/ResolveIndexRequest.ts#L29-L103",
+      "responseLocation": "specification/indices/resolve_index/ResolveIndexResponse.ts#L23-L36",
       "requestExamples": {
         "ResolveIndexRequestExample1": [
           "Python",
@@ -7927,7 +7927,7 @@
       },
       "okResponseExamples": 1,
       "notInClient": [],
-      "location": "specification/indices/resolve_index/ResolveIndexRequest.ts#L29-L101",
+      "location": "specification/indices/resolve_index/ResolveIndexRequest.ts#L29-L103",
       "cells": {
         "Python": 1,
         "JavaScript": 1,
