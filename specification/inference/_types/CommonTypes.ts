@@ -1980,6 +1980,8 @@ export enum HuggingFaceServiceType {
 export class JinaAIServiceSettings {
   /**
    * A valid API key of your JinaAI account.
+   * If `url` points to a self-managed server, specify the API key that the server expects instead.
+   * The API key is required and is sent to the configured URL as a bearer token.
    *
    * IMPORTANT: You need to provide the API key only once, during the inference model creation.
    * The get inference endpoint API does not retrieve your API key.

@@ -1,7 +1,9 @@
 summary: An embedding task using a self-managed server
 description:
   Run `PUT _inference/embedding/jinaai-embeddings-self-managed` to create an inference endpoint for embedding tasks that
-  sends requests to a self-managed server that implements the JinaAI API, instead of the JinaAI service.
+  sends requests to a self-managed server that implements the JinaAI API, instead of the JinaAI service. The server must
+  accept the multimodal request format, where the inputs are a list of objects. If it accepts only a list of strings,
+  set `multimodal_model` to `false`.
 method_request: 'PUT _inference/embedding/jinaai-embeddings-self-managed'
 # type: "request"
 value: |-
