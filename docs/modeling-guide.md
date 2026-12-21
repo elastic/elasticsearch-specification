@@ -863,13 +863,21 @@ export interface Request<TDocument> extends RequestBase {
 
 #### `@index_privileges`
 
-If an endpoint has some index security prerequisites to satisfy, you can specify them here with a comma separated list.
+If an endpoint has index security prerequisites to satisfy, you can specify them here with a comma separated list.
+
+The list is an AND list: every name in it is required. It is not a way to say that one of several privileges is enough.
+
+- Do not use a comma to mean "or".
+- If the server accepts any one of several privileges, list only the least privileged name that is sufficient by itself.
+- Do not also list a broader privilege that already includes the listed one: a user who holds `manage` already satisfies a requirement of `monitor` or `create_index`.
+- List more than one name only when the operation needs all of them, such as `read` on a source index and `write` on a destination index.
+- When the sufficient privileges are not in a hierarchy, list only the minimum one; do not comma-separate those names to mean "or".
 
 ```ts
 /**
  * @rest_spec_name indices.create
  * @availability stack since=0.0.0 stability=stable
- * @index_privileges create_index, manage
+ * @index_privileges create_index
  */
 export interface Request extends RequestBase {
  ...
@@ -878,13 +886,15 @@ export interface Request extends RequestBase {
 
 #### `@cluster_privileges`
 
-If an endpoint has some cluster security prerequisites to satisfy, you can specify them here with a comma separated list.
+If an endpoint has cluster security prerequisites to satisfy, you can specify them here with a comma separated list.
+
+The list has the same AND semantics as `@index_privileges`: every name in it is required, so list only the minimum privileges the operation needs.
 
 ```ts
 /**
  * @rest_spec_name cluster.state
  * @availability stack since=1.3.0 stability=stable
- * @cluster_privileges monitor, manage
+ * @cluster_privileges monitor
  */
 export interface Request extends RequestBase {
  ...
