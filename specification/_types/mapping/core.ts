@@ -317,6 +317,7 @@ export class SemanticTextProperty {
    * Settings for chunking text into smaller passages. If specified, these will override the
    * chunking settings sent in the inference endpoint associated with inference_id. If chunking settings are updated,
    * they will not be applied to existing documents until they are reindexed.
+   * @ext_doc_id semantic-text-chunking
    */
   chunking_settings?: ChunkingSettings | null
   /**
