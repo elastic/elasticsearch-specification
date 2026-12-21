@@ -79,6 +79,7 @@ export interface Request extends RequestBase {
     allow_no_indices?: boolean
     /**
      * Filter indices by index mode - standard, lookup, time_series, etc. Comma-separated list of IndexMode. Empty means no filter.
+     * Remote clusters that cannot filter by index mode are skipped and are listed in `skipped_clusters` in the response.
      * @availability stack since=9.2.0 stability=stable
      * @availability serverless stability=stable visibility=public
      */

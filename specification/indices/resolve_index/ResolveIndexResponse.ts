@@ -25,6 +25,13 @@ export class Response {
     indices: ResolveIndexItem[]
     aliases: ResolveIndexAliasItem[]
     data_streams: ResolveIndexDataStreamsItem[]
+    /**
+     * The names of the remote clusters that are not in the results because they cannot filter by index mode.
+     * Only present when the request has a `mode` filter and at least one remote cluster is skipped.
+     * @availability stack since=9.7.0 stability=stable
+     * @availability serverless stability=stable visibility=public
+     */
+    skipped_clusters?: string[]
   }
 }
 
