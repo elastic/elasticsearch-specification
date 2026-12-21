@@ -79,7 +79,8 @@ export interface Request extends RequestBase {
     allow_no_indices?: boolean
     /**
      * Filter indices by index mode - standard, lookup, time_series, etc. Comma-separated list of IndexMode. Empty means no filter.
-     * Remote clusters that cannot filter by index mode are skipped and are listed in `skipped_clusters` in the response.
+     * When `mode` is non-empty, remote clusters that do not support filtering by index mode are skipped and listed in the response's `skipped_clusters` field.
+     * On Elastic Stack, this behavior starts in 9.7.0.
      * @availability stack since=9.2.0 stability=stable
      * @availability serverless stability=stable visibility=public
      */
