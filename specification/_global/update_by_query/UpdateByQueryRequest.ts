@@ -74,7 +74,7 @@ import { Duration } from '@_types/Time'
  *
  * If the request contains `wait_for_completion=false`, Elasticsearch
  * performs some preflight checks, launches the request, and returns a
- * [task](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-tasks) you can use to cancel or get the status of the task.
+ * [task](https://www.elastic.co/docs/api/elasticsearch/group/endpoint-tasks) you can use to cancel or get the status of the task.
  * Elasticsearch creates a record of this task as a document at `.tasks/task/${taskId}`.
  *
  * **Throttling update requests**

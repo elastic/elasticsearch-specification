@@ -1073,7 +1073,7 @@ export enum CatSegmentsColumn {
    */
   committed,
   /**
-   * If 'true', the segment is searchable. If 'false', the segment has most likely been written to disk but needs a [refresh](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-refresh) to be searchable.
+   * If 'true', the segment is searchable. If 'false', the segment has most likely been written to disk but needs a [refresh](https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-refresh) to be searchable.
    */
   searchable,
   /**
@@ -3209,7 +3209,7 @@ export enum CatShardColumn {
   'unassigned.at',
   /**
    * Details about why the shard became unassigned. This does not explain why the shard is currently unassigned. To understand why a shard
-   * is not assigned, use the [Cluster allocation explain](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cluster-allocation-explain) API.
+   * is not assigned, use the [Cluster allocation explain](https://www.elastic.co/docs/api/elasticsearch/operation/operation-cluster-allocation-explain) API.
    * @aliases ud
    */
   'unassigned.details',
@@ -3220,7 +3220,7 @@ export enum CatShardColumn {
   'unassigned.for',
   /**
    * Indicates the reason for the last change to the state of this unassigned shard. This does not explain why the shard is currently unassigned.
-   * To understand why a shard is not assigned, use the [Cluster allocation explain](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cluster-allocation-explain) API. Returned values include:
+   * To understand why a shard is not assigned, use the [Cluster allocation explain](https://www.elastic.co/docs/api/elasticsearch/operation/operation-cluster-allocation-explain) API. Returned values include:
    *
    * * `ALLOCATION_FAILED`: Unassigned as a result of a failed allocation of the shard.
    * * `CLUSTER_RECOVERED`: Unassigned as a result of a full cluster recovery.
