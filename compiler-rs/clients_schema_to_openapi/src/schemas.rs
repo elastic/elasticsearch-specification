@@ -677,7 +677,7 @@ fn lift_enum_descriptions(prop: &Property, model: &clients_schema::IndexedModel)
 
     } else {
         // No description: inline list of values, only if this wasn't a lenient array.
-        // Otherwise (enum or enum array), bump.sh will correctly output a list of possible values.
+        // Otherwise (enum or enum array), the API reference renders the list of possible values from the schema.
         if !lenient_array {
             return Ok(None);
         }
