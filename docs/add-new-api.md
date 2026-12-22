@@ -15,7 +15,8 @@ documentation the API reference needs. Check each item before you open the pull 
 - [ ] **Operation summary and description.** The first phrase of the request's doc comment is a one-line summary that
   ends with a period. Leave a blank line, then write a longer description of what the API does.
 - [ ] **Privileges.** Add `@index_privileges` and/or `@cluster_privileges` to the request. The value is a comma-separated
-  AND list of the minimum privileges the operation needs; see the [`@index_privileges`](modeling-guide.md#index_privileges)
+  list of privileges, not always an AND list. If any listed privilege is sufficient, or the authorization requirement is
+  conditional, explain that in the operation description; see the [`@index_privileges`](modeling-guide.md#index_privileges)
   section of the Modeling Guide. Omit the tags only when any authenticated user can call the API.
 - [ ] **Documentation link.** Give the endpoint a `@doc_id` and add its row to
   [`specification/_doc_ids/table.csv`](https://github.com/elastic/elasticsearch-specification/blob/main/specification/_doc_ids/table.csv).
@@ -24,8 +25,9 @@ documentation the API reference needs. Check each item before you open the pull 
   enforces (ranges, maximum lengths, mutually exclusive fields) and add `@server_default` when the server has a default.
 - [ ] **Examples.** Add one valid request example and one success response example in the endpoint's `examples` folder.
   Add an example under `examples/{status}_response` for each status in the response's `exceptions`.
-- [ ] **Availability.** Declare `@availability` for every flavor where the API exists (`stack` and/or `serverless`), with
-  the release that introduced it and its stability and visibility.
+- [ ] **Availability.** Declare `@availability` for every flavor where the API exists (`stack` and/or `serverless`).
+  Use `since` for the Stack release that introduced it; Serverless availability does not take a release version. Include
+  stability and visibility.
 
 ## rest-api-spec
 
