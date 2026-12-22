@@ -23,7 +23,7 @@ import { DateTime, EpochTime, UnitMillis } from '@_types/Time'
 import { AliasDefinition } from '@indices/_types/AliasDefinition'
 import {
   DataStreamLifecycleTemplate,
-  DataStreamLifecycleWithRollover
+  DataStreamLifecycleTemplateWithRollover
 } from '@indices/_types/DataStreamLifecycle'
 import { DataStreamOptions } from '@indices/_types/DataStreamOptions'
 import { IndexSettings } from '@indices/_types/IndexSettings'
@@ -99,5 +99,5 @@ export class ComponentTemplateNodeWithRollover
 export class ComponentTemplateSummaryRes
   implements OverloadOf<ComponentTemplateSummary>
 {
-  lifecycle?: DataStreamLifecycleWithRollover
+  lifecycle?: DataStreamLifecycleTemplateWithRollover
 }
