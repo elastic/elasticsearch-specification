@@ -44,6 +44,7 @@ export class EsqlResult {
    * The peak memory used by the query's circuit breaker, in bytes.
    * The value is the maximum across nodes, not a sum.
    * @availability stack since=9.7.0
+   * @availability serverless
    */
   search_peak_memory_bytes: long
 }
