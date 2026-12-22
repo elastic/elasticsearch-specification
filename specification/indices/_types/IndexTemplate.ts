@@ -23,7 +23,7 @@ import { long } from '@_types/Numeric'
 import { DateTime, EpochTime, UnitMillis } from '@_types/Time'
 import {
   DataStreamLifecycleTemplate,
-  DataStreamLifecycleWithRollover
+  DataStreamLifecycleTemplateWithRollover
 } from '@indices/_types/DataStreamLifecycle'
 import { DataStreamOptions } from '@indices/_types/DataStreamOptions'
 import { OverloadOf } from '@spec_utils/behaviors'
@@ -155,7 +155,7 @@ export class IndexTemplateSummary {
 export class IndexTemplateSummaryWithRollover
   implements OverloadOf<IndexTemplateSummary>
 {
-  lifecycle?: DataStreamLifecycleWithRollover
+  lifecycle?: DataStreamLifecycleTemplateWithRollover
 }
 
 export class IndexTemplateWithRollover implements OverloadOf<IndexTemplate> {
