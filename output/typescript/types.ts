@@ -14763,6 +14763,7 @@ export interface IndicesResolveIndexResponse {
   indices: IndicesResolveIndexResolveIndexItem[]
   aliases: IndicesResolveIndexResolveIndexAliasItem[]
   data_streams: IndicesResolveIndexResolveIndexDataStreamsItem[]
+  skipped_clusters?: string[]
 }
 
 export interface IndicesRolloverRequest extends RequestBase {

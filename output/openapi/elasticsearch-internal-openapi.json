@@ -155200,6 +155200,14 @@
                   "items": {
                     "$ref": "#/components/schemas/indices.resolve_index.ResolveIndexDataStreamsItem"
                   }
+                },
+                "skipped_clusters": {
+                  "description": "The configured aliases of remote clusters omitted from the results because they cannot filter by index mode.\nOnly present when the request has a `mode` filter and at least one remote cluster is skipped.",
+                  "x-state": "Generally available; Added in 9.7.0",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
                 }
               },
               "required": [
@@ -166003,7 +166011,7 @@
       "indices.resolve_index-mode": {
         "in": "query",
         "name": "mode",
-        "description": "Filter indices by index mode - standard, lookup, time_series, etc. Comma-separated list of IndexMode. Empty means no filter.",
+        "description": "Filter indices by a comma-separated list of index modes, such as `standard`, `lookup`, or `time_series`. Omit `mode` to disable filtering.\nWhen an index-mode filter is applied, remote clusters that do not support it are skipped and listed in the response's `skipped_clusters` field.\nOn Elastic Stack, this behavior starts in 9.7.0.",
         "deprecated": false,
         "schema": {
           "oneOf": [

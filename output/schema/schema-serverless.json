@@ -40358,7 +40358,7 @@
               "stability": "stable"
             }
           },
-          "description": "Filter indices by index mode - standard, lookup, time_series, etc. Comma-separated list of IndexMode. Empty means no filter.",
+          "description": "Filter indices by a comma-separated list of index modes, such as `standard`, `lookup`, or `time_series`. Omit `mode` to disable filtering.\nWhen an index-mode filter is applied, remote clusters that do not support it are skipped and listed in the response's `skipped_clusters` field.\nOn Elastic Stack, this behavior starts in 9.7.0.",
           "name": "mode",
           "required": false,
           "type": {
@@ -40385,7 +40385,7 @@
           }
         }
       ],
-      "specLocation": "indices/resolve_index/ResolveIndexRequest.ts#L29-L101"
+      "specLocation": "indices/resolve_index/ResolveIndexRequest.ts#L29-L103"
     },
     {
       "body": {
@@ -40432,6 +40432,31 @@
                 }
               }
             }
+          },
+          {
+            "availability": {
+              "serverless": {
+                "stability": "stable",
+                "visibility": "public"
+              },
+              "stack": {
+                "since": "9.7.0",
+                "stability": "stable"
+              }
+            },
+            "description": "The configured aliases of remote clusters omitted from the results because they cannot filter by index mode.\nOnly present when the request has a `mode` filter and at least one remote cluster is skipped.",
+            "name": "skipped_clusters",
+            "required": false,
+            "type": {
+              "kind": "array_of",
+              "value": {
+                "kind": "instance_of",
+                "type": {
+                  "name": "string",
+                  "namespace": "_builtins"
+                }
+              }
+            }
           }
         ]
       },
@@ -40446,7 +40471,7 @@
         "name": "Response",
         "namespace": "indices.resolve_index"
       },
-      "specLocation": "indices/resolve_index/ResolveIndexResponse.ts#L23-L29"
+      "specLocation": "indices/resolve_index/ResolveIndexResponse.ts#L23-L36"
     },
     {
       "attachedBehaviors": [
@@ -180116,7 +180141,7 @@
           }
         }
       ],
-      "specLocation": "indices/resolve_index/ResolveIndexResponse.ts#L31-L37"
+      "specLocation": "indices/resolve_index/ResolveIndexResponse.ts#L38-L44"
     },
     {
       "kind": "interface",
@@ -180148,7 +180173,7 @@
           }
         }
       ],
-      "specLocation": "indices/resolve_index/ResolveIndexResponse.ts#L39-L42"
+      "specLocation": "indices/resolve_index/ResolveIndexResponse.ts#L46-L49"
     },
     {
       "kind": "interface",
@@ -180191,7 +180216,7 @@
           }
         }
       ],
-      "specLocation": "indices/resolve_index/ResolveIndexResponse.ts#L44-L48"
+      "specLocation": "indices/resolve_index/ResolveIndexResponse.ts#L51-L55"
     },
     {
       "kind": "interface",
