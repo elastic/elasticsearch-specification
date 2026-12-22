@@ -134,3 +134,12 @@ class DataStreamLifecycleRolloverConditions {
   min_primary_shard_docs?: long
   max_primary_shard_docs?: long
 }
+
+export class DataStreamLifecycleTemplateWithRollover extends DataStreamLifecycleTemplate {
+  /**
+   * The conditions which will trigger the rollover of a backing index as configured by the cluster setting `cluster.lifecycle.default.rollover`.
+   * This property is an implementation detail and it will only be retrieved when the query param `include_defaults` is set to true.
+   * The contents of this field are subject to change.
+   */
+  rollover?: DataStreamLifecycleRolloverConditions
+}
