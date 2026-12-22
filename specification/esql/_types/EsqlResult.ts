@@ -19,7 +19,7 @@
 
 import { FieldValue, IndexName, NodeId } from '@_types/common'
 import { ErrorCause } from '@_types/Errors'
-import { integer } from '@_types/Numeric'
+import { integer, long } from '@_types/Numeric'
 import { DurationValue, UnitMillis } from '@_types/Time'
 import { Dictionary } from '@spec_utils/Dictionary'
 import { UserDefinedValue } from '@spec_utils/UserDefinedValue'
@@ -40,6 +40,13 @@ export class EsqlResult {
    * The contents of this field are currently unstable.
    */
   profile?: UserDefinedValue
+  /**
+   * The peak memory used by the query's circuit breaker, in bytes.
+   * The value is the maximum across nodes, not a sum.
+   * @availability stack since=9.7.0
+   * @availability serverless
+   */
+  search_peak_memory_bytes: long
 }
 
 export class AsyncEsqlResult extends EsqlResult {
