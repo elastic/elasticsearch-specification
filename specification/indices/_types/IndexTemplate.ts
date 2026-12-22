@@ -22,8 +22,8 @@ import { TypeMapping } from '@_types/mapping/TypeMapping'
 import { long } from '@_types/Numeric'
 import { DateTime, EpochTime, UnitMillis } from '@_types/Time'
 import {
-  DataStreamLifecycle,
-  DataStreamLifecycleWithRollover
+  DataStreamLifecycleTemplate,
+  DataStreamLifecycleTemplateWithRollover
 } from '@indices/_types/DataStreamLifecycle'
 import { DataStreamOptions } from '@indices/_types/DataStreamOptions'
 import { OverloadOf } from '@spec_utils/behaviors'
@@ -144,7 +144,7 @@ export class IndexTemplateSummary {
    * @availability stack since=8.11.0 stability=stable
    * @availability serverless stability=stable
    */
-  lifecycle?: DataStreamLifecycle
+  lifecycle?: DataStreamLifecycleTemplate
   /**
    * @availability stack since=8.19.0 stability=stable
    * @availability serverless stability=stable
@@ -155,7 +155,7 @@ export class IndexTemplateSummary {
 export class IndexTemplateSummaryWithRollover
   implements OverloadOf<IndexTemplateSummary>
 {
-  lifecycle?: DataStreamLifecycleWithRollover
+  lifecycle?: DataStreamLifecycleTemplateWithRollover
 }
 
 export class IndexTemplateWithRollover implements OverloadOf<IndexTemplate> {
