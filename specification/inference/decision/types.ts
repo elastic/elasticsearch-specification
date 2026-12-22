@@ -17,16 +17,27 @@
  * under the License.
  */
 
-import { EmbeddingContentObjectItem } from '@inference/_types/CommonTypes'
+import {
+  EmbeddingContentObject,
+  EmbeddingContentObjectItem
+} from '@inference/_types/CommonTypes'
 import { Dictionary } from '@spec_utils/Dictionary'
 
 /**
  * The input for the `decision` task.
- * Either a string, or an object. The object form additionally allows specifying images.
+ * Either a string, an object, or a `content` object.
+ * The object form additionally allows specifying images.
+ * The `content` object form allows specifying an input that is made of several parts, for example a text and an image.
+ * The parts are one input and not a batch: each question is answered once about all the parts together, in the order they are given.
+ * The `content` object form is available in Elasticsearch 9.7.0 and later.
+ * An array is not accepted as the input.
  * The `decision` task currently only supports the `text` and `image` types.
- * @codegen_names string, object
+ * @codegen_names string, object, content
  */
-export type DecisionInput = string | EmbeddingContentObjectItem
+export type DecisionInput =
+  | string
+  | EmbeddingContentObjectItem
+  | EmbeddingContentObject
 
 /**
  * The task settings of the `decision` task.

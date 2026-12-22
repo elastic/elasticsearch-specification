@@ -62,8 +62,12 @@ export interface Request extends RequestBase {
   body: {
     /**
      * The input to answer the questions about.
-     * It can be specified as a string, or as an object.
+     * It can be specified as a string, as an object, or as a `content` object.
      * The object form additionally allows specifying images.
+     * The `content` object form allows specifying an input that is made of several parts, and is available in Elasticsearch 9.7.0 and later.
+     * The parts are one input and not a batch: each question is answered once about all the parts together, in the order they are given.
+     * The `content` field cannot be empty, and the `value` of each part cannot be empty.
+     * An array is not accepted as the input.
      *
      * string example:
      * ```
@@ -75,6 +79,22 @@ export interface Request extends RequestBase {
      *   "type": "image",
      *   "format": "base64",
      *   "value": "data:image/jpeg;base64,..."
+     * }
+     * ```
+     * `content` object example:
+     * ```
+     * "input": {
+     *   "content": [
+     *     {
+     *       "type": "text",
+     *       "value": "I was charged twice for my order. The receipt is attached."
+     *     },
+     *     {
+     *       "type": "image",
+     *       "format": "base64",
+     *       "value": "data:image/jpeg;base64,..."
+     *     }
+     *   ]
      * }
      * ```
      */

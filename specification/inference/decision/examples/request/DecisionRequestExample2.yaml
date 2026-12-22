@@ -1,0 +1,21 @@
+summary: Decision task with a multi-part input
+description:
+  Run `POST _inference/decision/my-decision-endpoint` to answer the questions of the inference endpoint about an input
+  that is made of a text and an image. The parts are one input, so the response contains one answer for each question.
+method_request: 'POST _inference/decision/my-decision-endpoint'
+value: |-
+  {
+    "input": {
+      "content": [
+        {
+          "type": "text",
+          "value": "I was charged twice for my order. The receipt is attached."
+        },
+        {
+          "type": "image",
+          "format": "base64",
+          "value": "data:image/jpeg;base64,..."
+        }
+      ]
+    }
+  }
