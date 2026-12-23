@@ -72,6 +72,24 @@ export class UserManagedServiceAccount {
    */
   description?: string
   /**
+   * The display name of the account, as sent on the last PUT of the account.
+   * Absent when the account has no full name.
+   * @availability stack since=9.7.0
+   */
+  full_name?: string
+  /**
+   * The initials of the account, as sent on the last PUT of the account.
+   * Absent when the account has no initials.
+   * @availability stack since=9.7.0
+   */
+  initials?: string
+  /**
+   * The avatar color of the account, as sent on the last PUT of the account.
+   * Absent when the account has no color.
+   * @availability stack since=9.7.0
+   */
+  color?: string
+  /**
    * The user who created the account.
    * Absent for an account that was created before Elasticsearch recorded its creator.
    * @availability stack since=9.6.0

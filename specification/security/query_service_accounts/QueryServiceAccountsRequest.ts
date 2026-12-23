@@ -59,7 +59,7 @@ export interface Request extends RequestBase {
      * The query supports a subset of query types, including `match_all`, `bool`, `term`, `terms`, `match`,
      * `ids`, `prefix`, `wildcard`, `exists`, `range`, and `simple_query_string`.
      * You can query the following information associated with a service account: `username`, `roles`, `enabled`, `description`,
-     * `created_by.username`, `created_by.realm`, `created_by.realm_type`, `created_by.api_key.id`, `created_by.api_key.name`, `created_at`,
+     * `full_name`, `initials`, `color`, `created_by.username`, `created_by.realm`, `created_by.realm_type`, `created_by.api_key.id`, `created_by.api_key.name`, `created_at`,
      * `updated_by.username`, `updated_by.realm`, `updated_by.realm_type`, `updated_by.api_key.id`, `updated_by.api_key.name`, and `updated_at`.
      *
      * NOTE: The `username` of a service account is its `namespace/service` pair, so use a `prefix` query on `username` to select a namespace.
@@ -75,7 +75,7 @@ export interface Request extends RequestBase {
     from?: integer
     /**
      * The sort definition.
-     * All the fields that you can query on, other than `description`, are eligible for sorting.
+     * All the fields that you can query on, other than `description` and `full_name`, are eligible for sorting.
      * In addition, sort can also be applied to the `_doc` field to sort by index order.
      * @ext_doc_id sort-search-results
      */
