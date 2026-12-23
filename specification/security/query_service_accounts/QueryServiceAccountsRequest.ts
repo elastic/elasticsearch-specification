@@ -24,7 +24,7 @@ import { Sort, SortResults } from '@_types/sort'
 import { ServiceAccountQueryContainer } from './types'
 
 /**
- * Find user-managed service accounts with a query.
+ * Find user-managed service accounts.
  *
  * Get a paginated list of user-managed service accounts and their information.
  * You can optionally filter the results with a query.
@@ -32,8 +32,10 @@ import { ServiceAccountQueryContainer } from './types'
  * NOTE: Built-in service accounts are not stored in the security index, so this API never returns them.
  * Use the get service accounts API to list them.
  * @rest_spec_name security.query_service_accounts
- * @availability stack since=9.6.0 stability=experimental visibility=private
+ * @availability stack since=9.6.0 stability=stable
  * @cluster_privileges read_security, manage_service_account
+ * @doc_id security-api-query-service-accounts
+ * @ext_doc_id service-accounts
  */
 export interface Request extends RequestBase {
   urls: [
