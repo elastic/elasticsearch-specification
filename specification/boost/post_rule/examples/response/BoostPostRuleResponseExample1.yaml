@@ -1,0 +1,7 @@
+summary: A created boost rule
+# type: response
+value: |-
+  {
+    "acknowledged": true,
+    "name": "my-rule"
+  }

@@ -47,6 +47,15 @@ azureopenai-portal,https://portal.azure.com/#view/HubsExtension/BrowseAll,[use-d
 azureopenai-quota-limits,https://learn.microsoft.com/en-us/azure/ai-services/openai/quotas-limits,[use-doc-url],,More about quotas and limits
 behavioral-analytics-collection-event,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search-application-post-behavioral-analytics-event,,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/post-analytics-collection-event.html,About posting an analytics event
 behavioral-analytics-event-reference,https://www.elastic.co/guide/en/elasticsearch/reference/8.19/behavioral-analytics-event-reference.html,[use-doc-url],,About behavioral analytics events
+boost-delete-profile,,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-boost-delete-profile,,About deleting a boost profile
+boost-delete-rule,,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-boost-delete-rule,,About deleting a boost rule
+boost-explain,,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-boost-explain,,About explaining boost rules
+boost-get-profile,,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-boost-get-profile,,About getting boost profiles
+boost-get-rule,,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-boost-get-rule,,About getting boost rules
+boost-post-rule,,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-boost-post-rule,,About creating a boost rule
+boost-put-profile,,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-boost-put-profile,,About creating or updating a boost profile
+boost-put-rule,,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-boost-put-rule,,About creating or updating a boost rule
+boost-simulate,,https://www.elastic.co/docs/api/doc/elasticsearch-serverless/operation/operation-boost-simulate,,About simulating a boost rule or profile
 byte-units,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/api-conventions#byte-units,[use-doc-url],,About API byte size units
 bytes-processor,https://www.elastic.co/docs/reference/enrich-processor/bytes-processor,[use-doc-url],,More about bytes processors
 calendar-and-fixed-intervals,https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-datehistogram-aggregation#calendar_and_fixed_intervals,[use-doc-url],,About date histogram aggregation

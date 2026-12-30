@@ -1,0 +1,3 @@
+summary: Explain an index
+description: Run `GET /_boost/explain/my-index-000001` to get the boost profile that applies to the `my-index-000001` index and the boost rules that match it.
+method_request: GET /_boost/explain/my-index-000001

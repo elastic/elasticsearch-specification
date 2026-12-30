@@ -1,0 +1,11 @@
+summary: A boost rule with a name
+method_request: POST /_boost/rule
+description: Run `POST /_boost/rule` to create a boost rule that applies the `my-indices-profile` boost profile to the indices whose names start with `my-index-`.
+# type: request
+value: |-
+  {
+    "name": "my-rule",
+    "index_pattern": "my-index-*",
+    "boost_profile": "my-indices-profile",
+    "priority": 10
+  }

@@ -1,0 +1,7 @@
+summary: A created boost profile
+description: A successful response when the request creates the boost profile.
+# type: response
+value: |-
+  {
+    "acknowledged": true
+  }

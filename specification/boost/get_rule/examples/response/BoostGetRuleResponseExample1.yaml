@@ -1,0 +1,13 @@
+summary: A boost rule
+description: A successful response from `GET /_boost/rule/my-rule`.
+# type: response
+value: |-
+  {
+    "my-rule": {
+      "name": "my-rule",
+      "index_pattern": "my-index-*",
+      "boost_profile": "my-indices-profile",
+      "priority": 10,
+      "is_builtin": false
+    }
+  }

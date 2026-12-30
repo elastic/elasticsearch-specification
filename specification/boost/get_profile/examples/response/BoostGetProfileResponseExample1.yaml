@@ -1,0 +1,18 @@
+summary: A boost profile
+description: A successful response from `GET /_boost/profile/my-indices-profile`.
+# type: response
+value: |-
+  {
+    "my-indices-profile": {
+      "name": "my-indices-profile",
+      "type": "indices",
+      "is_builtin": false,
+      "_meta": {
+        "a-key": "a-value"
+      },
+      "min_boost": 1.0,
+      "max_boost": 4.0,
+      "prewarm": "true",
+      "pinned": "true"
+    }
+  }

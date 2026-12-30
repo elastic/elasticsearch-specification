@@ -1,0 +1,13 @@
+summary: Simulate a boost rule
+method_request: POST /_boost/simulate?storage_size=true
+description: Run `POST /_boost/simulate?storage_size=true` to get the indices that a new boost rule would apply to, and their storage sizes.
+# type: request
+value: |-
+  {
+    "rule": {
+      "name": "my-new-rule",
+      "index_pattern": "my-index-*",
+      "boost_profile": "my-other-profile",
+      "priority": 20
+    }
+  }

@@ -1,0 +1,15 @@
+summary: An indices boost profile
+method_request: PUT /_boost/profile/my-indices-profile
+description: Run `PUT /_boost/profile/my-indices-profile` to create or update a boost profile for regular indices with a boost between 1 and 4.
+# type: request
+value: |-
+  {
+    "type": "indices",
+    "min_boost": 1,
+    "max_boost": 4,
+    "prewarm": true,
+    "pinned": true,
+    "_meta": {
+      "a-key": "a-value"
+    }
+  }

@@ -1,0 +1,7 @@
+summary: A created boost rule
+description: A successful response when the request creates the boost rule.
+# type: response
+value: |-
+  {
+    "acknowledged": true
+  }

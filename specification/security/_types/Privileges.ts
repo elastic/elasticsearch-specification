@@ -220,7 +220,23 @@ export enum ClusterPrivilege {
   /**
    * @availability serverless
    */
-  manage_project_routing
+  manage_project_routing,
+  /**
+   * @availability serverless
+   */
+  read_boost_profiles,
+  /**
+   * @availability serverless
+   */
+  read_boost_rules,
+  /**
+   * @availability serverless
+   */
+  manage_boost_profiles,
+  /**
+   * @availability serverless
+   */
+  manage_boost_rules
 }
 
 /**

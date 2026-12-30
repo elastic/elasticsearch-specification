@@ -1,0 +1,65 @@
+summary: A simulated boost rule with storage sizes
+description: A successful response from `POST /_boost/simulate?storage_size=true` for a boost rule. The new rule would apply to two indices of 1 MB each.
+# type: response
+value: |-
+  {
+    "total_storage": {
+      "storage_size_in_bytes": 2097152
+    },
+    "indices": {
+      "my-index-000001": {
+        "boost_profile": "my-other-profile",
+        "matches": [
+          {
+            "name": "my-new-rule",
+            "index_pattern": "my-index-*",
+            "boost_profile": "my-other-profile",
+            "priority": 20,
+            "is_builtin": false
+          },
+          {
+            "name": "my-rule",
+            "index_pattern": "my-index-*",
+            "boost_profile": "my-indices-profile",
+            "priority": 10,
+            "is_builtin": false
+          },
+          {
+            "name": "default_indices",
+            "index_pattern": "*",
+            "boost_profile": "my-default-profile",
+            "priority": -100,
+            "is_builtin": true
+          }
+        ],
+        "storage_size_in_bytes": 1048576
+      },
+      "my-index-000002": {
+        "boost_profile": "my-other-profile",
+        "matches": [
+          {
+            "name": "my-new-rule",
+            "index_pattern": "my-index-*",
+            "boost_profile": "my-other-profile",
+            "priority": 20,
+            "is_builtin": false
+          },
+          {
+            "name": "my-rule",
+            "index_pattern": "my-index-*",
+            "boost_profile": "my-indices-profile",
+            "priority": 10,
+            "is_builtin": false
+          },
+          {
+            "name": "default_indices",
+            "index_pattern": "*",
+            "boost_profile": "my-default-profile",
+            "priority": -100,
+            "is_builtin": true
+          }
+        ],
+        "storage_size_in_bytes": 1048576
+      }
+    }
+  }

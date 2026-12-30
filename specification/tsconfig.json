@@ -22,6 +22,7 @@
       "@spec_utils/*": ["_spec_utils/*"],
       "@async_search/*": ["async_search/*"],
       "@autoscaling/*": ["autoscaling/*"],
+      "@boost/*": ["boost/*"],
       "@cat/*": ["cat/*"],
       "@ccr/*": ["ccr/*"],
       "@cluster/*": ["cluster/*"],
