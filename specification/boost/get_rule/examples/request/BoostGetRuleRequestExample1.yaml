@@ -1,0 +1,3 @@
+summary: Get a boost rule
+description: Run `GET /_boost/rule/my-rule` to get the `my-rule` boost rule.
+method_request: GET /_boost/rule/my-rule

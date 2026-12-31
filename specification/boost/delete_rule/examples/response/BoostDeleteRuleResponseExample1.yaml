@@ -1,0 +1,6 @@
+summary: A deleted boost rule
+# type: response
+value: |-
+  {
+    "acknowledged": true
+  }

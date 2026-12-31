@@ -1,0 +1,10 @@
+summary: The default indices rule
+method_request: PUT /_boost/rule/default_indices
+description: Run `PUT /_boost/rule/default_indices` to update the default rule to apply the `my-indices-profile` boost profile to the regular indices that no other rule matches.
+# type: request
+value: |-
+  {
+    "index_pattern": "*",
+    "boost_profile": "my-indices-profile",
+    "priority": -100
+  }

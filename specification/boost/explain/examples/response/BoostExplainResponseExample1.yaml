@@ -1,0 +1,25 @@
+summary: An explained index
+description: A successful response from `GET /_boost/explain/my-index-000001`. The `my-rule` rule has the highest priority, so its `my-indices-profile` boost profile applies.
+# type: response
+value: |-
+  {
+    "my-index-000001": {
+      "boost_profile": "my-indices-profile",
+      "matches": [
+        {
+          "name": "my-rule",
+          "index_pattern": "my-index-*",
+          "boost_profile": "my-indices-profile",
+          "priority": 10,
+          "is_builtin": false
+        },
+        {
+          "name": "default_indices",
+          "index_pattern": "*",
+          "boost_profile": "my-default-profile",
+          "priority": -100,
+          "is_builtin": true
+        }
+      ]
+    }
+  }

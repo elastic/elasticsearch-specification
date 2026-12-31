@@ -1,0 +1,3 @@
+summary: Get a boost profile
+description: Run `GET /_boost/profile/my-indices-profile` to get the `my-indices-profile` boost profile.
+method_request: GET /_boost/profile/my-indices-profile

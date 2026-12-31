@@ -1,0 +1,3 @@
+summary: Delete a boost profile
+description: Run `DELETE /_boost/profile/my-old-profile` to delete the `my-old-profile` boost profile, which no boost rule uses.
+method_request: DELETE /_boost/profile/my-old-profile

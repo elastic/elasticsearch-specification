@@ -1,0 +1,13 @@
+summary: Simulate a boost profile
+method_request: POST /_boost/simulate
+description: Run `POST /_boost/simulate` to get the indices that the `my-indices-profile` boost profile would apply to.
+# type: request
+value: |-
+  {
+    "profile": {
+      "name": "my-indices-profile",
+      "type": "indices",
+      "min_boost": 2,
+      "max_boost": 8
+    }
+  }

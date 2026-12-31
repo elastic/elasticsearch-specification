@@ -1,0 +1,6 @@
+summary: A deleted boost profile
+# type: response
+value: |-
+  {
+    "acknowledged": true
+  }

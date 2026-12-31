@@ -24,7 +24,12 @@ actions:
           description: >
             The behavioral analytics APIs let you create and manage analytics collections and view their data.
             Use them to analyze users’ search and click behavior, improve result relevance, and identify content gaps.
-      # C 
+        - name: boost_profiles
+          x-displayName: Boost profiles
+          description: >
+            The boost profile APIs let you manage the boost profiles and boost rules of a project, which set how much search capacity its data streams and regular indices get.
+            A boost profile sets the boost of the indices or data streams that use it, and a boost rule applies a boost profile to the indices or data streams whose names match its index pattern.
+      # C
         - name: cat
           x-displayName: Compact and aligned text (CAT)
           description: >
