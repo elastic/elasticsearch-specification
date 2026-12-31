@@ -1980,6 +1980,8 @@ export enum HuggingFaceServiceType {
 export class JinaAIServiceSettings {
   /**
    * A valid API key of your JinaAI account.
+   * If `url` points to a self-managed server, specify the API key that the server expects instead.
+   * The API key is required and is sent to the configured URL as a bearer token.
    *
    * IMPORTANT: You need to provide the API key only once, during the inference model creation.
    * The get inference endpoint API does not retrieve your API key.
@@ -2025,6 +2027,17 @@ export class JinaAIServiceSettings {
    * @server_default true
    */
   multimodal_model?: boolean
+  /**
+   * The URL endpoint to use for the requests.
+   * You can use this setting to point the endpoint at a self-managed server that implements the JinaAI API, instead of the JinaAI service.
+   * Specify the full endpoint URL, including the path, for example `https://my-host/v1/embeddings` or `https://my-host/v1/rerank`.
+   * Default value is `https://api.jina.ai/v1/embeddings` for an `embedding` or `text_embedding` task,
+   * `https://api.jina.ai/v1/rerank` for a `rerank` task.
+   * You cannot change this setting after you create the inference endpoint.
+   * @availability stack since=9.7.0
+   * @availability serverless
+   */
+  url?: string
 }
 
 export class JinaAITaskSettings {
