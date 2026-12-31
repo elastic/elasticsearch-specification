@@ -83,5 +83,25 @@ export interface Request extends RequestBase {
      * It has no meaning to Elasticsearch. Absent when the account has no description.
      */
     description?: string
+    /**
+     * A display name for the account, up to a maximum of 50 characters.
+     * It is reported as the full name of the account's user, for example by the authenticate API and in audit records, and is recorded as the creator's full name on API keys that the account creates.
+     * @availability stack since=9.7.0
+     */
+    full_name?: string | null
+    /**
+     * Initials for the account, up to a maximum of 2 characters, such as `AZ`.
+     * A character is what a person sees, so an emoji, including one with a skin tone or a flag, counts as one.
+     * It has no meaning to Elasticsearch; Kibana shows it in the account's avatar.
+     * @availability stack since=9.7.0
+     */
+    initials?: string | null
+    /**
+     * The background color of the account's avatar, as a `#` followed by 3 or 6 hexadecimal digits, such as `#E7664C`.
+     * It is stored and returned as sent, without normalizing the case of the digits.
+     * It has no meaning to Elasticsearch; Kibana shows it in the account's avatar.
+     * @availability stack since=9.7.0
+     */
+    color?: string | null
   }
 }
