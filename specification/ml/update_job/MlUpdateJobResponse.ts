@@ -24,7 +24,7 @@ import { AnalysisConfigRead, AnalysisLimits } from '@ml/_types/Analysis'
 import { Datafeed } from '@ml/_types/Datafeed'
 import { DataDescription } from '@ml/_types/Job'
 import { ModelPlotConfig } from '@ml/_types/ModelPlot'
-import { Dictionary } from '@spec_utils/Dictionary'
+import { CustomSettings } from '@ml/_types/Settings'
 
 export class Response {
   body: {
@@ -34,7 +34,7 @@ export class Response {
     background_persist_interval?: Duration
     create_time: EpochTime<UnitMillis>
     finished_time?: EpochTime<UnitMillis>
-    custom_settings?: Dictionary<string, string>
+    custom_settings?: CustomSettings
     daily_model_snapshot_retention_after_days: long
     data_description: DataDescription
     datafeed_config?: Datafeed
