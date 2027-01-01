@@ -31,7 +31,7 @@ import { long } from '@_types/Numeric'
 import { Duration } from '@_types/Time'
 import { Alias } from '@indices/_types/Alias'
 import { DataStreamVisibility } from '@indices/_types/DataStream'
-import { DataStreamLifecycle } from '@indices/_types/DataStreamLifecycle'
+import { DataStreamLifecycleTemplate } from '@indices/_types/DataStreamLifecycle'
 import { DataStreamOptionsTemplate } from '@indices/_types/DataStreamOptions'
 import { IndexSettings } from '@indices/_types/IndexSettings'
 import { Dictionary } from '@spec_utils/Dictionary'
@@ -185,7 +185,7 @@ export class IndexTemplateMapping {
    * @availability stack since=8.11.0 stability=stable
    * @availability serverless stability=stable
    */
-  lifecycle?: DataStreamLifecycle
+  lifecycle?: DataStreamLifecycleTemplate
   /**
    * @availability stack since=8.19.0 stability=stable
    * @availability serverless stability=stable

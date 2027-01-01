@@ -22,8 +22,8 @@ import { TypeMapping } from '@_types/mapping/TypeMapping'
 import { DateTime, EpochTime, UnitMillis } from '@_types/Time'
 import { AliasDefinition } from '@indices/_types/AliasDefinition'
 import {
-  DataStreamLifecycle,
-  DataStreamLifecycleWithRollover
+  DataStreamLifecycleTemplate,
+  DataStreamLifecycleTemplateWithRollover
 } from '@indices/_types/DataStreamLifecycle'
 import { DataStreamOptions } from '@indices/_types/DataStreamOptions'
 import { IndexSettings } from '@indices/_types/IndexSettings'
@@ -82,7 +82,7 @@ export class ComponentTemplateSummary {
    * @availability stack since=8.11.0 stability=stable
    * @availability serverless stability=stable
    */
-  lifecycle?: DataStreamLifecycle
+  lifecycle?: DataStreamLifecycleTemplate
   /**
    * @availability stack since=8.19.0 stability=stable
    * @availability serverless stability=stable
@@ -99,5 +99,5 @@ export class ComponentTemplateNodeWithRollover
 export class ComponentTemplateSummaryRes
   implements OverloadOf<ComponentTemplateSummary>
 {
-  lifecycle?: DataStreamLifecycleWithRollover
+  lifecycle?: DataStreamLifecycleTemplateWithRollover
 }
