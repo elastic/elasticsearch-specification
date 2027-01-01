@@ -18,6 +18,7 @@
  */
 
 import { RequestBase } from '@_types/Base'
+import { Duration } from '@_types/Time'
 import { MediaType } from '@_types/common'
 
 /**
@@ -57,5 +58,10 @@ export interface Request extends RequestBase {
      * @server_default true
      */
     local?: boolean
+    /**
+     * The period to wait for a connection to the master node.
+     * @server_default 30s
+     */
+    master_timeout?: Duration
   }
 }
